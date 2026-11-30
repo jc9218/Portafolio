@@ -256,7 +256,7 @@ export default function Hero() {
                   href="#projects"
                   className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-xs font-medium text-zinc-200 hover:text-white transition-colors"
                 >
-                  <span>{language === "es" ? "Proyectos IA" : "AI Projects"}</span>
+                  <span>{language === "es" ? "Proyectos" : "Projects"}</span>
                   <ArrowUpRight className="w-3.5 h-3.5 text-emerald-400" aria-hidden="true" />
                 </a>
               </div>
