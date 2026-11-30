@@ -43,11 +43,12 @@ export default function ExperienceTimeline() {
 
         {/* Timeline Container */}
         <div className="relative border-l border-zinc-800 ml-2.5 sm:ml-4 space-y-8 sm:space-y-10">
-          {experiences.map((exp) => (
+          {experiences.map((exp, index) => (
             <ExperienceCard
               key={exp.id}
               experience={exp}
               language={language}
+              isCurrent={index === 0}
             />
           ))}
         </div>

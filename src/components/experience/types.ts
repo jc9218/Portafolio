@@ -8,6 +8,7 @@ import { Language, JobExperience, ProjectExperience } from "@/data/portfolio";
 export interface ExperienceCardProps {
   experience: JobExperience;
   language: Language;
+  isCurrent?: boolean;
 }
 
 export interface ProjectExperienceItemProps {
