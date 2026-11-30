@@ -48,7 +48,7 @@ export default function ExperienceTimeline() {
               key={exp.id}
               experience={exp}
               language={language}
-              isCurrent={index === 0}
+              defaultExpanded={index === 0}
             />
           ))}
         </div>

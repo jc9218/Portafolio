@@ -52,7 +52,7 @@ export default function Hero() {
     {
       icon: Languages,
       label: language === "es" ? "Idiomas" : "Languages",
-      value: language === "es" ? "ES Nativo • EN B2" : "ES Native • EN B2",
+      value: language === "es" ? "ES Nativo • EN B1" : "ES Native • EN B1",
     },
     {
       icon: Layers,

@@ -66,7 +66,7 @@ export default function EducationSection() {
           {/* Languages Card */}
           <div className="space-y-4">
             {languages.map((lang, idx) => {
-              const proficiencyWidth = idx === 0 ? "w-full" : "w-3/4";
+              const proficiencyWidth = idx === 0 ? "w-full" : "w-2/3";
               return (
                 <div
                   key={idx}

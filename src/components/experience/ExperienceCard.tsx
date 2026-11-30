@@ -14,9 +14,9 @@ import { ProjectExperienceItem } from "./ProjectExperienceItem";
 export function ExperienceCard({
   experience,
   language,
-  isCurrent = false,
+  defaultExpanded = false,
 }: ExperienceCardProps) {
-  const [projectsExpanded, setProjectsExpanded] = useState(isCurrent);
+  const [projectsExpanded, setProjectsExpanded] = useState(defaultExpanded);
 
   const locationText =
     typeof experience.location === "string"
@@ -28,22 +28,10 @@ export function ExperienceCard({
   return (
     <div className="relative pl-5 sm:pl-8 group">
       {/* Timeline node marker */}
-      <div
-        className={`absolute -left-[5px] top-2.5 w-2.5 h-2.5 rounded-full transition-colors ${
-          isCurrent
-            ? "bg-emerald-400 ring-4 ring-emerald-500/20"
-            : "bg-zinc-600 group-hover:bg-emerald-400"
-        }`}
-      />
+      <div className="absolute -left-[5px] top-2.5 w-2.5 h-2.5 rounded-full bg-zinc-600 group-hover:bg-emerald-400 transition-colors" />
 
       {/* Career Role Card */}
-      <article
-        className={`card-elevated p-4 sm:p-7 rounded-2xl border transition-colors ${
-          isCurrent
-            ? "border-emerald-500/30 hover:border-emerald-500/45"
-            : "border-zinc-800/90 hover:border-zinc-700/90"
-        }`}
-      >
+      <article className="card-elevated p-4 sm:p-7 rounded-2xl border border-zinc-800/90 hover:border-zinc-700/90 transition-colors">
         {/* Top Bar: Company, Location, Role, Period */}
         <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 mb-3">
           <div>
@@ -54,12 +42,6 @@ export function ExperienceCard({
               <span className="text-xs text-zinc-400 font-mono">
                 ({locationText})
               </span>
-              {isCurrent && (
-                <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-[10px] font-mono font-medium text-emerald-300">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" aria-hidden="true" />
-                  {language === "es" ? "Actual" : "Current"}
-                </span>
-              )}
             </div>
             <p className="text-sm font-medium text-emerald-400">
               {experience.role[language]}
@@ -80,7 +62,7 @@ export function ExperienceCard({
         {/* Enterprise Client Projects & Case Studies */}
         {projectCount > 0 && (
           <div className="pt-4 border-t border-zinc-800/90">
-            {!isCurrent && (
+            {!defaultExpanded && (
               <button
                 type="button"
                 onClick={() => setProjectsExpanded((prev) => !prev)}
@@ -104,7 +86,7 @@ export function ExperienceCard({
             )}
 
             <div
-              className={`space-y-4 ${!isCurrent ? "mt-4" : ""} ${
+              className={`space-y-4 ${!defaultExpanded ? "mt-4" : ""} ${
                 projectsExpanded ? "block" : "hidden print:block"
               }`}
             >
