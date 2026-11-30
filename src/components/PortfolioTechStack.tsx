@@ -32,7 +32,7 @@ export default function PortfolioTechStack() {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="max-w-3xl mb-10 sm:mb-14">
+        <div className="max-w-3xl mb-8 sm:mb-10">
           <div className="text-xs font-mono text-emerald-500 uppercase tracking-wider mb-2">
             04 // {language === "es" ? "Arquitectura de este Sitio" : "Site Architecture"}
           </div>
@@ -49,8 +49,8 @@ export default function PortfolioTechStack() {
           </p>
         </div>
 
-        {/* Tech Stack Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+        {/* Compact Tech Stack Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
           {thisSiteTechStack.map((tech, index) => {
             const techName = typeof tech.name === "string" ? tech.name : tech.name[language];
             const hasTechIcon = Boolean(getTechIconKey(techName));
@@ -59,31 +59,31 @@ export default function PortfolioTechStack() {
             return (
               <div
                 key={typeof tech.name === "string" ? tech.name : tech.name.en}
-                className="p-4 sm:p-5 rounded-xl bg-zinc-900/50 border border-zinc-800"
+                className="card-elevated p-3.5 sm:p-4 rounded-xl border border-zinc-800/90 hover:border-zinc-700/90 transition-colors"
               >
-                <div className="flex items-center justify-between mb-3">
-                  <div className="p-2 rounded-lg bg-zinc-800 border border-zinc-700/80 text-zinc-300 flex items-center justify-center">
+                <div className="flex items-center justify-between gap-2 mb-2.5">
+                  <div className="p-1.5 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-300 flex items-center justify-center">
                     {hasTechIcon ? (
                       <TechIcon name={techName} className="w-4 h-4 text-zinc-200" />
                     ) : (
-                      <IconComponent className="w-4 h-4 text-zinc-300" aria-hidden="true" />
+                      <IconComponent className="w-4 h-4 text-emerald-400" aria-hidden="true" />
                     )}
                   </div>
-                  <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-zinc-950 border border-zinc-800 text-zinc-400">
+                  <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-zinc-950 border border-zinc-800 text-zinc-400">
                     {tech.badge}
                   </span>
                 </div>
 
-                <div className="mb-1.5">
-                  <span className="text-[10px] uppercase tracking-wider font-mono text-zinc-400">
+                <div className="mb-1">
+                  <span className="text-[10px] uppercase tracking-wider font-mono text-zinc-500">
                     {tech.category[language]}
                   </span>
-                  <h3 className="text-base font-semibold text-white">
+                  <h3 className="text-sm font-semibold text-white">
                     {techName}
                   </h3>
                 </div>
 
-                <p className="text-xs text-zinc-400 leading-relaxed">
+                <p className="text-xs text-zinc-400 leading-relaxed line-clamp-3">
                   {tech.description[language]}
                 </p>
               </div>

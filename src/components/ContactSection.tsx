@@ -3,11 +3,13 @@
 import React from "react";
 import { useLanguage } from "@/context/LanguageContext";
 import { PORTFOLIO_DATA } from "@/data/portfolio";
-import { 
-  Mail, 
-  Copy, 
-  Check, 
-  ArrowUpRight
+import {
+  Mail,
+  Copy,
+  Check,
+  ArrowUpRight,
+  Printer,
+  Clock,
 } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "@/components/Icons";
 import { useClipboard } from "@/hooks/useClipboard";
@@ -21,40 +23,62 @@ export default function ContactSection() {
     copyEmail(personal.email);
   };
 
+  const handlePrintCv = () => {
+    window.print();
+  };
+
   return (
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="scroll-mt-20 py-16 sm:py-20"
+      className="no-print scroll-mt-20 py-16 sm:py-20"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="max-w-3xl mb-10 sm:mb-12">
-          <div className="text-xs font-mono text-emerald-500 uppercase tracking-wider mb-2">
-            06 // {language === "es" ? "Contacto & Redes" : "Contact & Links"}
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 sm:mb-12">
+          <div className="max-w-2xl">
+            <div className="text-xs font-mono text-emerald-500 uppercase tracking-wider mb-2">
+              06 // {language === "es" ? "Contacto & Redes" : "Contact & Links"}
+            </div>
+            <h2
+              id="contact-heading"
+              className="text-2xl sm:text-4xl font-bold text-white tracking-tight mb-3"
+            >
+              {language === "es" ? "Contacto" : "Get in Touch"}
+            </h2>
+            <p className="text-zinc-400 text-sm sm:text-base leading-relaxed">
+              {language === "es"
+                ? "Si estás evaluando mi perfil para roles de Fullstack Developer o Technical Lead, puedes escribirme directamente por correo electrónico o conectar a través de mis redes profesionales."
+                : "If you are evaluating my profile for Fullstack Developer or Technical Lead positions, feel free to reach out directly via email or connect through my professional profiles."}
+            </p>
           </div>
-          <h2
-            id="contact-heading"
-            className="text-2xl sm:text-4xl font-bold text-white tracking-tight mb-3"
-          >
-            {language === "es" ? "Contacto" : "Get in Touch"}
-          </h2>
-          <p className="text-zinc-400 text-sm sm:text-base leading-relaxed">
-            {language === "es"
-              ? "Si estás evaluando mi perfil para roles de Fullstack Developer o Technical Lead, puedes escribirme directamente por correo electrónico o conectar a través de mis redes profesionales."
-              : "If you are evaluating my profile for Fullstack Developer or Technical Lead positions, feel free to reach out directly via email or connect through my professional profiles."}
-          </p>
+
+          {/* Quick Recruiter Bar */}
+          <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+            <span className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-zinc-900/80 border border-zinc-800 text-xs font-mono text-zinc-300">
+              <Clock className="w-3.5 h-3.5 text-emerald-400" aria-hidden="true" />
+              <span>{language === "es" ? "Respuesta < 24h • UTC-5" : "Reply < 24h • UTC-5"}</span>
+            </span>
+            <button
+              type="button"
+              onClick={handlePrintCv}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-xs font-medium text-zinc-200 hover:text-white transition-colors cursor-pointer"
+            >
+              <Printer className="w-3.5 h-3.5 text-emerald-400" aria-hidden="true" />
+              <span>{language === "es" ? "Guardar / Imprimir CV" : "Save / Print CV"}</span>
+            </button>
+          </div>
         </div>
 
         {/* 3 Contact Cards Grid */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
           {/* Email Card (Primary Contact Method) */}
-          <div className="p-5 sm:p-6 rounded-xl bg-zinc-900/50 border border-zinc-800 flex flex-col justify-between">
+          <div className="card-elevated p-5 sm:p-6 rounded-2xl border border-emerald-500/30 flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between mb-4">
-                <div className="p-2.5 rounded-lg bg-zinc-800 text-zinc-200">
+                <div className="p-2.5 rounded-lg bg-zinc-900 border border-zinc-800 text-emerald-400">
                   <Mail className="w-5 h-5" aria-hidden="true" />
                 </div>
-                <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-zinc-950 border border-zinc-800 text-emerald-400">
+                <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/25 text-emerald-300">
                   {language === "es" ? "Principal" : "Primary"}
                 </span>
               </div>
@@ -69,7 +93,7 @@ export default function ContactSection() {
             <div className="flex items-center gap-2 pt-4 border-t border-zinc-800/80">
               <a
                 href={`mailto:${personal.email}`}
-                className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-zinc-100 hover:bg-white text-zinc-950 text-xs font-medium transition-colors"
+                className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-zinc-950 text-xs font-semibold transition-colors"
               >
                 <span>{language === "es" ? "Escribir" : "Send Email"}</span>
                 <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -90,10 +114,10 @@ export default function ContactSection() {
           </div>
 
           {/* LinkedIn Card */}
-          <div className="p-5 sm:p-6 rounded-xl bg-zinc-900/50 border border-zinc-800 flex flex-col justify-between">
+          <div className="card-elevated p-5 sm:p-6 rounded-2xl border border-zinc-800/90 hover:border-zinc-700/90 transition-colors flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between mb-4">
-                <div className="p-2.5 rounded-lg bg-zinc-800 text-zinc-200">
+                <div className="p-2.5 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-200">
                   <LinkedinIcon className="w-5 h-5" />
                 </div>
                 <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-zinc-950 border border-zinc-800 text-zinc-400">
@@ -124,10 +148,10 @@ export default function ContactSection() {
           </div>
 
           {/* GitHub Card */}
-          <div className="p-5 sm:p-6 rounded-xl bg-zinc-900/50 border border-zinc-800 flex flex-col justify-between">
+          <div className="card-elevated p-5 sm:p-6 rounded-2xl border border-zinc-800/90 hover:border-zinc-700/90 transition-colors flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between mb-4">
-                <div className="p-2.5 rounded-lg bg-zinc-800 text-zinc-200">
+                <div className="p-2.5 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-200">
                   <GithubIcon className="w-5 h-5" />
                 </div>
                 <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-zinc-950 border border-zinc-800 text-zinc-400">

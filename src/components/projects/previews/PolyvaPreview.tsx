@@ -14,12 +14,12 @@ export function PolyvaPreview({ language }: ProjectPreviewProps) {
     <div className="lg:col-span-5 p-3.5 sm:p-5 rounded-lg bg-zinc-950/80 border border-zinc-800 font-mono">
       <div className="flex items-center justify-between text-xs text-zinc-400 border-b border-zinc-800/80 pb-2.5 mb-3">
         <span className="flex items-center gap-1.5 text-zinc-200 font-medium">
-          <Sparkles className="w-3.5 h-3.5 text-indigo-400" aria-hidden="true" />
+          <Sparkles className="w-3.5 h-3.5 text-emerald-400" aria-hidden="true" />
           <span>
             {language === "es" ? "TUTOR CONVERSACIONAL IA" : "AI CONVERSATIONAL TUTOR"}
           </span>
         </span>
-        <span className="text-[11px] text-indigo-400 font-semibold">
+        <span className="text-[11px] text-emerald-400 font-semibold">
           {language === "es" ? "MOTOR FSRS ACTIVO" : "FSRS ENGINE READY"}
         </span>
       </div>
@@ -38,7 +38,7 @@ export function PolyvaPreview({ language }: ProjectPreviewProps) {
           <div className="text-[9px] sm:text-[10px] text-zinc-400 truncate">
             {language === "es" ? "ROADMAP" : "ROADMAP"}
           </div>
-          <div className="text-base sm:text-lg font-semibold text-indigo-400 mt-0.5">
+          <div className="text-base sm:text-lg font-semibold text-emerald-400 mt-0.5">
             {language === "es" ? "Óptimo" : "Optimal"}
           </div>
           <div className="text-[10px] text-zinc-400">

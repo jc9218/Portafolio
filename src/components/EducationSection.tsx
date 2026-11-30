@@ -31,9 +31,9 @@ export default function EducationSection() {
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-8 items-start">
           {/* Education Card */}
-          <div className="p-4.5 sm:p-6 rounded-xl bg-zinc-900/50 border border-zinc-800">
+          <div className="card-elevated p-5 sm:p-6 rounded-2xl border border-zinc-800/90">
             <div className="flex items-center justify-between gap-4 mb-4">
-              <span className="text-xs font-mono px-2.5 py-0.5 rounded bg-zinc-950 border border-zinc-800 text-zinc-300">
+              <span className="text-xs font-mono px-2.5 py-0.5 rounded bg-zinc-950 border border-zinc-800 text-emerald-400">
                 {education.year}
               </span>
               <div className="flex items-center gap-1.5 text-xs text-zinc-400 font-mono">
@@ -43,8 +43,8 @@ export default function EducationSection() {
             </div>
 
             <div className="flex items-start gap-3.5 mb-4">
-              <div className="w-10 h-10 rounded-lg bg-zinc-800 border border-zinc-700/80 text-zinc-300 flex items-center justify-center shrink-0">
-                <GraduationCap className="w-5 h-5 text-zinc-300" aria-hidden="true" />
+              <div className="w-10 h-10 rounded-lg bg-zinc-900 border border-zinc-800 text-emerald-400 flex items-center justify-center shrink-0">
+                <GraduationCap className="w-5 h-5" aria-hidden="true" />
               </div>
               <div className="min-w-0 flex-1">
                 <h3 className="text-lg sm:text-xl font-bold text-white mb-1">
@@ -65,33 +65,44 @@ export default function EducationSection() {
 
           {/* Languages Card */}
           <div className="space-y-4">
-            {languages.map((lang, idx) => (
-              <div
-                key={idx}
-                className="p-5 rounded-xl bg-zinc-900/50 border border-zinc-800"
-              >
-                <div className="flex items-center justify-between gap-3 mb-2.5">
-                  <div className="flex items-center gap-3">
-                    <div className="w-9 h-9 rounded-lg bg-zinc-800 border border-zinc-700/80 text-zinc-300 flex items-center justify-center shrink-0">
-                      {idx === 0 ? (
-                        <Languages className="w-4.5 h-4.5 text-zinc-300" aria-hidden="true" />
-                      ) : (
-                        <Globe className="w-4.5 h-4.5 text-zinc-300" aria-hidden="true" />
-                      )}
+            {languages.map((lang, idx) => {
+              const proficiencyWidth = idx === 0 ? "w-full" : "w-3/4";
+              return (
+                <div
+                  key={idx}
+                  className="card-elevated p-5 rounded-2xl border border-zinc-800/90"
+                >
+                  <div className="flex items-center justify-between gap-3 mb-2.5">
+                    <div className="flex items-center gap-3">
+                      <div className="w-9 h-9 rounded-lg bg-zinc-900 border border-zinc-800 text-emerald-400 flex items-center justify-center shrink-0">
+                        {idx === 0 ? (
+                          <Languages className="w-4.5 h-4.5" aria-hidden="true" />
+                        ) : (
+                          <Globe className="w-4.5 h-4.5" aria-hidden="true" />
+                        )}
+                      </div>
+                      <h3 className="text-base font-semibold text-white">
+                        {lang.name[language]}
+                      </h3>
                     </div>
-                    <h3 className="text-base font-semibold text-white">
-                      {lang.name[language]}
-                    </h3>
+                    <span className="text-xs font-mono px-2.5 py-1 rounded bg-zinc-950 border border-zinc-800 text-emerald-300 shrink-0">
+                      {lang.level[language]}
+                    </span>
                   </div>
-                  <span className="text-xs font-mono px-2.5 py-1 rounded bg-zinc-950 border border-zinc-800 text-zinc-300 shrink-0">
-                    {lang.level[language]}
-                  </span>
+                  <div className="pl-0 sm:pl-12">
+                    <div
+                      aria-hidden="true"
+                      className="h-1.5 w-full rounded-full bg-zinc-950 border border-zinc-800/80 overflow-hidden mb-2.5"
+                    >
+                      <div className={`h-full rounded-full bg-emerald-500/80 ${proficiencyWidth}`} />
+                    </div>
+                    <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+                      {lang.detail[language]}
+                    </p>
+                  </div>
                 </div>
-                <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed pl-0 sm:pl-12">
-                  {lang.detail[language]}
-                </p>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </div>

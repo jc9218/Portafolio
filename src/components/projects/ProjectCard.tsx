@@ -15,7 +15,7 @@ import { ProjectPreview } from "./previews/registry";
 export function ProjectCard({ project, language }: ProjectCardProps) {
   return (
     <article
-      className="p-4.5 sm:p-8 rounded-xl bg-zinc-900/50 border border-zinc-800"
+      className="card-elevated p-4.5 sm:p-8 rounded-2xl border border-zinc-800/90 hover:border-zinc-700/90 transition-colors"
       aria-labelledby={`project-title-${project.id}`}
     >
       {/* Header row: Title, Badge and CTAs */}
