@@ -113,11 +113,10 @@ export const PORTFOLIO_DATA = {
     github: "https://github.com/jc9218",
     website: SITE_URL,
     summary: {
-      es: "Ingeniero de Sistemas con más de 10 años de experiencia en ingeniería de software, arquitectura web empresarial y liderazgo técnico en iniciativas de transformación digital. Especializado en el diseño y construcción de complejos ecosistemas modernos de comercio headless, plataformas CMS empresariales y arquitecturas desacopladas con Next.js, Ibexa DXP y Commerce Layer. Capacidad probada para liderar equipos multifuncionales (4-6 ingenieros), mitigar deuda técnica, alinear objetivos de negocio con software de alto rendimiento y desplegar canales transaccionales de pago de misión crítica para sistemas de alta disponibilidad y tráfico masivo.",
-      en: "Systems Engineer with over 10 years of experience in software engineering, enterprise web architecture, and technical leadership for digital transformation initiatives. Specialized in the design and construction of complex modern headless commerce ecosystems, enterprise-grade CMS platforms, and decoupled architectures using Next.js, Ibexa DXP, and Commerce Layer. Proven ability to lead cross-functional engineering teams (4-6 developers), mitigate technical debt, align complex business goals with high-performing software design, and deploy mission-critical transactional checkout and payment pipelines for highly available, high-traffic systems.",
+      es: "Ingeniero de Sistemas con más de 10 años de experiencia en ingeniería de software, arquitectura web empresarial y liderazgo técnico en iniciativas de transformación digital. Especializado en el diseño y construcción de complejos ecosistemas modernos de comercio headless, plataformas CMS empresariales y arquitecturas desacopladas con Next.js, Ibexa DXP y Commerce Layer. Capacidad probada para liderar equipos multifuncionales (2-4 ingenieros), mitigar deuda técnica, alinear objetivos de negocio con software de alto rendimiento y desplegar canales transaccionales de pago de misión crítica para sistemas de alta disponibilidad y tráfico masivo.",
+      en: "Systems Engineer with over 10 years of experience in software engineering, enterprise web architecture, and technical leadership for digital transformation initiatives. Specialized in the design and construction of complex modern headless commerce ecosystems, enterprise-grade CMS platforms, and decoupled architectures using Next.js, Ibexa DXP, and Commerce Layer. Proven ability to lead cross-functional engineering teams (2-4 developers), mitigate technical debt, align complex business goals with high-performing software design, and deploy mission-critical transactional checkout and payment pipelines for highly available, high-traffic systems.",
     },
   },
-
   metrics: [
     {
       value: "10+",
@@ -131,7 +130,7 @@ export const PORTFOLIO_DATA = {
       },
     },
     {
-      value: "4 - 6",
+      value: "2 - 4",
       label: {
         es: "Ingenieros Liderados",
         en: "Engineers Mentored / Led",
@@ -360,8 +359,8 @@ export const PORTFOLIO_DATA = {
             en: "Technical Leadership & Enterprise Architecture",
           },
           subtitle: {
-            es: "Dirección de equipos (4–6 ingenieros), CI/CD, SLAs y Gobierno Cloud",
-            en: "Engineering Team Lead (4–6 devs), CI/CD, SLAs & Cloud Governance",
+            es: "Dirección de equipos (2–4 ingenieros), CI/CD, SLAs y Gobierno Cloud",
+            en: "Engineering Team Lead (2–4 devs), CI/CD, SLAs & Cloud Governance",
           },
           description: {
             es: "Coordinación técnica de equipos multifuncionales, definición de estándares de arquitectura desacoplada, mentoría y automatización de despliegues en entornos críticos.",
@@ -369,12 +368,12 @@ export const PORTFOLIO_DATA = {
           },
           highlights: {
             es: [
-              "Liderazgo técnico de un equipo ágil de 4 a 6 ingenieros en plataforma de utilidad pública-privada de alto impacto, asegurando entregas bajo estrictos SLAs corporativos.",
+              "Liderazgo técnico de un equipo ágil de 2 a 4 ingenieros en plataforma de utilidad pública-privada de alto impacto, asegurando entregas bajo estrictos SLAs corporativos.",
               "Ingeniería de automatización DevOps extremo a extremo con GitHub Actions y GitLab CI/CD, reduciendo tiempos y costos de despliegue en AWS, Docker y Vercel.",
               "Revisiones continuas de arquitectura, eliminación de deuda técnica y auditoría de seguridad en pasarelas bancarias y flujos transaccionales críticos.",
             ],
             en: [
-              "Led an agile squad of 4 to 6 engineers for a high-impact public-private digital transformation platform, hitting strict corporate SLA milestones.",
+              "Led an agile squad of 2 to 4 engineers for a high-impact public-private digital transformation platform, hitting strict corporate SLA milestones.",
               "Engineered end-to-end DevOps automation with GitHub Actions and GitLab CI/CD pipelines, reducing release cycle overheads on AWS, Docker, and Vercel.",
               "Conducted continuous architecture reviews, technical debt elimination, and security remediation across high-stakes banking and payment workflows.",
             ],
@@ -586,7 +585,7 @@ export const PORTFOLIO_DATA = {
         en: "Engineering Practices & Leadership",
       },
       iconName: "Award",
-      skills: ["System Design", "Technical Leadership (4-6 devs)", "Git & GitFlow", "Rigorous Code Reviews", "Scrum / Agile", "Technical Debt Mitigation"],
+      skills: ["System Design", "Technical Leadership (2-4 devs)", "Git & GitFlow", "Rigorous Code Reviews", "Scrum / Agile", "Technical Debt Mitigation"],
     },
   ] as SkillCategory[],
 

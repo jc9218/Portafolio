@@ -148,7 +148,7 @@ Portafolio/
 │   │   ├── Icons.tsx                # Dedicated social vector SVGs (GitHub, LinkedIn)
 │   │   ├── JsonLd.tsx               # Schema.org JSON-LD structured data graph
 │   │   ├── Logo.tsx                 # Custom bicycle-chainring & code monogram SVG component
-│   │   ├── Metrics.tsx              # Quantitative impact cards (+10 yrs, 4-6 devs, 99.9% uptime)
+│   │   ├── Metrics.tsx              # Quantitative impact cards (+10 yrs, 2-4 devs, 99.9% uptime)
 │   │   ├── Navbar.tsx               # Fixed glassmorphism navbar with segmented ES/EN switcher
 │   │   ├── PortfolioTechStack.tsx   # Showcase of the technologies powering this website
 │   │   ├── SkillsSection.tsx        # Categorized technical competencies matrix
