@@ -20,7 +20,7 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version: 26
 
       - name: Enable Corepack & Yarn Berry
         run: |
@@ -30,7 +30,7 @@ jobs:
       - name: Update safe dependencies
         run: |
           yarn up "*" "@*/*"
-          yarn up "eslint@^9.39.5" "typescript@^6.0.3"
+          yarn up "typescript@^6.0.3"
           yarn install
 
       - name: Run ESLint
