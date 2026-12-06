@@ -127,9 +127,6 @@ export const metadata: Metadata = {
     "geo.position": "3.4516;-76.5320",
     ICBM: "3.4516, -76.5320",
   },
-  icons: {
-    icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
-  },
 };
 
 export default function RootLayout({
@@ -142,10 +139,8 @@ export default function RootLayout({
       lang="es"
       className={`${geistSans.variable} ${geistMono.variable} scroll-smooth dark`}
     >
-      <head>
-        <JsonLd />
-      </head>
       <body className="min-h-screen bg-[#090a0f] text-zinc-100 antialiased selection:bg-emerald-500/20 selection:text-emerald-300 font-sans">
+        <JsonLd />
         <LanguageProvider>{children}</LanguageProvider>
       </body>
     </html>
