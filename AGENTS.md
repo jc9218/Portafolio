@@ -123,11 +123,12 @@ Portafolio/
 │   ├── GRAPH_REPORT.md              # Architectural analysis & God Nodes report
 │   └── manifest.json                # Incremental AST tracking manifest
 ├── public/
-│   ├── googlecf4418c4927fee54.html  # Google Search Console ownership verification file
-│   └── icon.svg                     # Vector app icon
+│   └── googlecf4418c4927fee54.html  # Google Search Console ownership verification file
 ├── src/
 │   ├── app/
 │   │   ├── apple-icon.tsx           # Dynamic 180x180 PNG Apple Touch Icon
+│   │   ├── error.tsx                # Bilingual App Router error boundary
+│   │   ├── global-error.tsx         # Root fallback error boundary
 │   │   ├── globals.css              # Tailwind CSS v4 setup & dark theme tokens
 │   │   ├── icon.svg                 # Next.js App Router icon metadata asset
 │   │   ├── layout.tsx               # SEO metadata, Geist fonts, OpenGraph & LanguageProvider
@@ -153,30 +154,43 @@ Portafolio/
 │   │   ├── PortfolioTechStack.tsx   # Showcase of the technologies powering this website
 │   │   ├── SkillsSection.tsx        # Categorized technical competencies matrix
 │   │   ├── SkipLink.tsx             # Bilingual keyboard skip-to-content accessibility link
-│   │   ├── TechIcon.tsx             # Inline SVG registry for 45+ official technology brand logos
+│   │   ├── TechIcon.tsx             # Server-compatible SVG icon renderer
 │   │   ├── experience/              # Modular SOLID experience timeline components
 │   │   │   ├── ExperienceCard.tsx   # Milestone card presentation (SRP / ISP)
 │   │   │   ├── ProjectExperienceItem.tsx # Enterprise client deliverable highlight
 │   │   │   └── types.ts             # Segregated interfaces for experience components
-│   │   └── projects/                # Modular SOLID project showcase components
-│   │       ├── ProjectActions.tsx   # Action CTAs (repo on left, app on right)
-│   │       ├── ProjectCard.tsx      # Single responsibility project card layout
-│   │       ├── ProjectFeatures.tsx  # Key capabilities checklist (ISP)
-│   │       ├── ProjectTechStack.tsx # Technology badge list (ISP)
-│   │       ├── types.ts             # Segregated interfaces for project components
-│   │       └── previews/            # Open/Closed preview registry & widgets
-│   │           ├── KomTrainerPreview.tsx # Banister model telemetry widget (LSP)
-│   │           ├── MultimodalRagPreview.tsx # Multimodal RAG pipeline widget (LSP)
-│   │           ├── PolyvaPreview.tsx    # AI conversational tutor & FSRS widget (LSP)
-│   │           └── registry.tsx         # Open/Closed registry host component (OCP / DIP)
+│   │   ├── icons/                   # Declarative technology SVG definitions & matcher rules
+│   │   │   └── tech-icons.data.ts   # SVG path definitions and regex-based icon matchers
+│   │   ├── projects/                # Modular SOLID project showcase components
+│   │   │   ├── ProjectActions.tsx   # Action CTAs (repo on left, app on right)
+│   │   │   ├── ProjectCard.tsx      # Single responsibility project card layout
+│   │   │   ├── ProjectFeatures.tsx  # Key capabilities checklist (ISP)
+│   │   │   ├── ProjectTechStack.tsx # Technology badge list (ISP)
+│   │   │   ├── types.ts             # Segregated interfaces for project components
+│   │   │   └── previews/            # Open/Closed preview registry & widgets
+│   │   │       ├── KomTrainerPreview.tsx # Banister model telemetry widget (LSP)
+│   │   │       ├── MultimodalRagPreview.tsx # Multimodal RAG pipeline widget (LSP)
+│   │   │       ├── PolyvaPreview.tsx    # AI conversational tutor & FSRS widget (LSP)
+│   │   │       ├── ProjectPreviewWidget.tsx # Shared telemetry/architecture preview shell
+│   │   │       └── registry.tsx         # Open/Closed registry host component (OCP / DIP)
+│   │   └── ui/                      # Shared UI primitives
+│   │       ├── LanguageSwitcher.tsx # Reusable segmented ES/EN language switcher
+│   │       ├── SectionHeader.tsx    # Shared section kicker, heading & description
+│   │       └── TechBadge.tsx        # Reusable technology pill with brand icon
 │   ├── config/
-│   │   └── site.ts                  # Single source of truth for canonical site URL
+│   │   └── site.ts                  # Single source of truth for canonical site URL & dates
 │   ├── context/
 │   │   └── LanguageContext.tsx      # Global bilingual state with localStorage persistence
 │   ├── data/
-│   │   └── portfolio.ts             # Single source of truth for all bilingual content (ES/EN)
+│   │   ├── experience.ts            # Career trajectory & enterprise deliverables
+│   │   ├── personal.ts              # Personal info, metrics, education & languages
+│   │   ├── portfolio.ts             # Typed barrel aggregating all portfolio domain data
+│   │   ├── projects.ts              # Featured personal projects
+│   │   ├── site-stack.ts            # Technologies powering this portfolio site
+│   │   ├── skills.ts                # Categorized technical skills
+│   │   └── types.ts                 # Strict domain interfaces and literal union types
 │   └── hooks/
-│       └── useClipboard.ts          # Decoupled clipboard copy hook & confetti feedback (DIP / SRP)
+│       └── useClipboard.ts          # Decoupled clipboard hook, fallback & lazy confetti (DIP / SRP)
 ├── .env.example                     # Template for environment variables (NEXT_PUBLIC_SITE_URL)
 ├── .yarnrc.yml                      # Yarn Berry configuration (nodeLinker: node-modules)
 ├── AGENTS.md                        # Engineering standards, git hygiene & AI agent rules

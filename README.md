@@ -2,7 +2,7 @@
 
 [![Live Website](https://img.shields.io/badge/Live_Website-jclopezespitia.sytes.net-10b981?style=flat-square&logo=vercel&logoColor=white)](https://jclopezespitia.sytes.net/)
 [![CI Quality Gate](https://img.shields.io/github/actions/workflow/status/jc9218/Portafolio/ci.yml?branch=main&style=flat-square&label=CI%20Quality%20Gate)](https://github.com/jc9218/Portafolio/actions/workflows/ci.yml)
-[![Next.js](https://img.shields.io/badge/Next.js-16.4-000000?style=flat-square&logo=next.js&logoColor=white)](https://nextjs.org/)
+[![Next.js](https://img.shields.io/badge/Next.js-16.5-000000?style=flat-square&logo=next.js&logoColor=white)](https://nextjs.org/)
 [![React](https://img.shields.io/badge/React-19.3-149eca?style=flat-square&logo=react&logoColor=white)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-6.0-3178c6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4.3-06b6d4?style=flat-square&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
@@ -58,11 +58,12 @@ Portafolio/
 │   ├── GRAPH_REPORT.md              # Architectural analysis & God Nodes report
 │   └── manifest.json                # Incremental AST tracking manifest
 ├── public/
-│   ├── googlecf4418c4927fee54.html  # Google Search Console ownership verification file
-│   └── icon.svg                     # App icon vector asset
+│   └── googlecf4418c4927fee54.html  # Google Search Console ownership verification file
 ├── src/
 │   ├── app/
 │   │   ├── apple-icon.tsx           # Dynamic 180x180 PNG Apple Touch Icon
+│   │   ├── error.tsx                # Bilingual App Router error boundary
+│   │   ├── global-error.tsx         # Root fallback error boundary
 │   │   ├── globals.css              # Tailwind CSS v4 imports and dark editorial theme tokens
 │   │   ├── icon.svg                 # Next.js App Router dynamic icon metadata
 │   │   ├── layout.tsx               # Root layout, Geist typography, OpenGraph & LanguageProvider
@@ -88,30 +89,43 @@ Portafolio/
 │   │   ├── PortfolioTechStack.tsx   # Architectural overview of the technologies powering this site
 │   │   ├── SkillsSection.tsx        # Categorized technical competencies matrix
 │   │   ├── SkipLink.tsx             # Bilingual keyboard skip-to-content accessibility link
-│   │   ├── TechIcon.tsx             # Inline SVG path registry for 45+ official technology brand logos
+│   │   ├── TechIcon.tsx             # Server-compatible SVG icon renderer
 │   │   ├── experience/              # Modular SOLID experience timeline components
 │   │   │   ├── ExperienceCard.tsx   # Milestone card presentation (SRP / ISP)
 │   │   │   ├── ProjectExperienceItem.tsx # Enterprise client deliverable highlight
 │   │   │   └── types.ts             # Segregated interfaces for experience components
-│   │   └── projects/                # Modular SOLID project showcase components
-│   │       ├── ProjectActions.tsx   # Action CTAs (repo on left, app on right)
-│   │       ├── ProjectCard.tsx      # Single responsibility project card layout
-│   │       ├── ProjectFeatures.tsx  # Key capabilities checklist (ISP)
-│   │       ├── ProjectTechStack.tsx # Technology badge list (ISP)
-│   │       ├── types.ts             # Segregated interfaces for project components
-│   │       └── previews/            # Open/Closed preview registry & widgets
-│   │           ├── KomTrainerPreview.tsx # Banister model telemetry widget (LSP)
-│   │           ├── MultimodalRagPreview.tsx # Multimodal RAG pipeline widget (LSP)
-│   │           ├── PolyvaPreview.tsx    # AI conversational tutor & FSRS widget (LSP)
-│   │           └── registry.tsx         # Open/Closed registry host component (OCP / DIP)
+│   │   ├── icons/                   # Declarative technology SVG definitions & matcher rules
+│   │   │   └── tech-icons.data.ts   # SVG path definitions and regex-based icon matchers
+│   │   ├── projects/                # Modular SOLID project showcase components
+│   │   │   ├── ProjectActions.tsx   # Action CTAs (repo on left, app on right)
+│   │   │   ├── ProjectCard.tsx      # Single responsibility project card layout
+│   │   │   ├── ProjectFeatures.tsx  # Key capabilities checklist (ISP)
+│   │   │   ├── ProjectTechStack.tsx # Technology badge list (ISP)
+│   │   │   ├── types.ts             # Segregated interfaces for project components
+│   │   │   └── previews/            # Open/Closed preview registry & widgets
+│   │   │       ├── KomTrainerPreview.tsx # Banister model telemetry widget (LSP)
+│   │   │       ├── MultimodalRagPreview.tsx # Multimodal RAG pipeline widget (LSP)
+│   │   │       ├── PolyvaPreview.tsx    # AI conversational tutor & FSRS widget (LSP)
+│   │   │       ├── ProjectPreviewWidget.tsx # Shared telemetry/architecture preview shell
+│   │   │       └── registry.tsx         # Open/Closed registry host component (OCP / DIP)
+│   │   └── ui/                      # Shared UI primitives
+│   │       ├── LanguageSwitcher.tsx # Reusable segmented ES/EN language switcher
+│   │       ├── SectionHeader.tsx    # Shared section kicker, heading & description
+│   │       └── TechBadge.tsx        # Reusable technology pill with brand icon
 │   ├── config/
-│   │   └── site.ts                  # Single source of truth for canonical domain & environment config
+│   │   └── site.ts                  # Single source of truth for canonical domain & stable dates
 │   ├── context/
 │   │   └── LanguageContext.tsx      # Reactive bilingual state provider with localStorage sync
 │   ├── data/
-│   │   └── portfolio.ts             # Strongly-typed single source of truth for all ES/EN content
+│   │   ├── experience.ts            # Career trajectory & enterprise deliverables
+│   │   ├── personal.ts              # Personal info, metrics, education & languages
+│   │   ├── portfolio.ts             # Typed barrel aggregating all portfolio domain data
+│   │   ├── projects.ts              # Featured personal projects
+│   │   ├── site-stack.ts            # Technologies powering this portfolio site
+│   │   ├── skills.ts                # Categorized technical skills
+│   │   └── types.ts                 # Strict domain interfaces and literal union types
 │   └── hooks/
-│       └── useClipboard.ts          # Decoupled clipboard copy hook & confetti feedback (DIP / SRP)
+│       └── useClipboard.ts          # Decoupled clipboard hook, fallback & lazy confetti (DIP / SRP)
 ├── .env.example                     # Environment variable template (NEXT_PUBLIC_SITE_URL)
 ├── .yarnrc.yml                      # Yarn 4 configuration (nodeLinker: node-modules)
 ├── AGENTS.md                        # Engineering standards, git hygiene & AI agent rules
@@ -136,7 +150,7 @@ refresh the graph after architectural changes.
 
 ### Prerequisites
 
-- **Node.js** `>= 22.0.0`
+- **Node.js** `>= 26.0.0` (LTS)
 - **Yarn 4 (Berry)** (enabled via Corepack: `corepack enable`)
 
 ### Local Development
