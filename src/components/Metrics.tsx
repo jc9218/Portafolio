@@ -28,11 +28,11 @@ export default function Metrics() {
                 key={index}
                 className="card-elevated group p-4 sm:p-5 rounded-xl border border-zinc-800/90 hover:border-emerald-500/35 transition-colors"
               >
-                <div className="flex items-center justify-between mb-2">
-                  <div className="text-2xl sm:text-4xl font-semibold text-white font-mono tracking-tight tabular-nums group-hover:text-emerald-300 transition-colors">
+                <div className="flex items-center justify-between gap-2 mb-2 min-w-0">
+                  <div className="text-base sm:text-3xl lg:text-4xl font-semibold text-white font-mono tracking-tight tabular-nums group-hover:text-emerald-300 transition-colors min-w-0 truncate">
                     {typeof metric.value === "string" ? metric.value : metric.value[language]}
                   </div>
-                  <div className="p-2 rounded-lg bg-zinc-900 border border-zinc-800 text-emerald-400/90 shrink-0">
+                  <div className="p-1.5 sm:p-2 rounded-lg bg-zinc-900 border border-zinc-800 text-emerald-400/90 shrink-0">
                     <Icon className="w-4 h-4" aria-hidden="true" />
                   </div>
                 </div>

@@ -29,6 +29,10 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     document.documentElement.lang = language;
+    document.title =
+      language === "es"
+        ? "Juan Camilo López Espitia | Desarrollador Full Stack & Tech Lead"
+        : "Juan Camilo López Espitia | Fullstack Developer & Technical Lead";
   }, [language]);
 
   const handleSetLanguage = (lang: Language) => {

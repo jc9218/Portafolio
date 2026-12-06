@@ -57,7 +57,7 @@ export default function Hero() {
     {
       icon: Layers,
       label: language === "es" ? "Especialidad" : "Core Focus",
-      value: "Next.js, Headless, IA & AWS",
+      value: language === "es" ? "Next.js, Headless, IA & AWS" : "Next.js, Headless, AI & AWS",
     },
   ];
 

@@ -620,8 +620,8 @@ export const PORTFOLIO_DATA = {
         en: "English",
       },
       level: {
-        es: "B1 Intermedio (Intermediate)",
-        en: "B1 Level (Intermediate)",
+        es: "B1 Intermedio",
+        en: "B1 Intermediate",
       },
       detail: {
         es: "Comprensión fluida de documentación técnica, comunicación escrita asíncrona en equipos globales y participación en reuniones de seguimiento.",

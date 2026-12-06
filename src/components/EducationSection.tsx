@@ -72,8 +72,8 @@ export default function EducationSection() {
                   key={idx}
                   className="card-elevated p-5 rounded-2xl border border-zinc-800/90"
                 >
-                  <div className="flex items-center justify-between gap-3 mb-2.5">
-                    <div className="flex items-center gap-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2.5 mb-2.5">
+                    <div className="flex items-center gap-3 min-w-0">
                       <div className="w-9 h-9 rounded-lg bg-zinc-900 border border-zinc-800 text-emerald-400 flex items-center justify-center shrink-0">
                         {idx === 0 ? (
                           <Languages className="w-4.5 h-4.5" aria-hidden="true" />
@@ -85,7 +85,7 @@ export default function EducationSection() {
                         {lang.name[language]}
                       </h3>
                     </div>
-                    <span className="text-xs font-mono px-2.5 py-1 rounded bg-zinc-950 border border-zinc-800 text-emerald-300 shrink-0">
+                    <span className="text-xs font-mono px-2.5 py-1 rounded bg-zinc-950 border border-zinc-800 text-emerald-300">
                       {lang.level[language]}
                     </span>
                   </div>
