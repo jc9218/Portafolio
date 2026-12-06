@@ -1,8 +1,6 @@
-"use client";
-
 import React from "react";
 import { CheckCircle } from "lucide-react";
-import { TechIcon } from "@/components/TechIcon";
+import { TechBadge } from "@/components/ui/TechBadge";
 import { ProjectExperienceItemProps } from "./types";
 
 /**
@@ -41,13 +39,12 @@ export function ProjectExperienceItem({ project, language }: ProjectExperienceIt
       {/* Project Technologies */}
       <div className="flex flex-wrap gap-1.5">
         {project.technologies.map((tech) => (
-          <span
+          <TechBadge
             key={tech}
+            name={tech}
             className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-zinc-900 border border-zinc-800 text-[11px] font-mono text-zinc-300"
-          >
-            <TechIcon name={tech} className="w-3 h-3 text-zinc-400 shrink-0" />
-            <span>{tech}</span>
-          </span>
+            iconClassName="w-3 h-3 text-zinc-400 shrink-0"
+          />
         ))}
       </div>
     </div>

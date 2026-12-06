@@ -1,0 +1,47 @@
+"use client";
+
+import React from "react";
+import { useLanguage } from "@/context/LanguageContext";
+
+interface LanguageSwitcherProps {
+  compactMobile?: boolean;
+}
+
+export function LanguageSwitcher({ compactMobile = false }: LanguageSwitcherProps) {
+  const { language, setLanguage } = useLanguage();
+
+  const buttonBase = compactMobile
+    ? "min-h-[40px] min-w-[40px] md:min-h-0 md:min-w-0 px-2.5 py-1 rounded-md text-xs md:text-[11px] font-mono font-medium transition-all cursor-pointer"
+    : "px-2.5 py-1 rounded-md text-[11px] font-mono font-medium transition-all cursor-pointer";
+
+  return (
+    <div className="flex items-center p-0.5 rounded-lg bg-zinc-900/90 border border-zinc-800">
+      <button
+        type="button"
+        onClick={() => setLanguage("es")}
+        aria-label="Cambiar idioma a Español"
+        aria-pressed={language === "es"}
+        className={`${buttonBase} ${
+          language === "es"
+            ? "bg-zinc-800 text-zinc-100 shadow-sm"
+            : "text-zinc-400 hover:text-zinc-200"
+        }`}
+      >
+        ES
+      </button>
+      <button
+        type="button"
+        onClick={() => setLanguage("en")}
+        aria-label="Switch language to English"
+        aria-pressed={language === "en"}
+        className={`${buttonBase} ${
+          language === "en"
+            ? "bg-zinc-800 text-zinc-100 shadow-sm"
+            : "text-zinc-400 hover:text-zinc-200"
+        }`}
+      >
+        EN
+      </button>
+    </div>
+  );
+}

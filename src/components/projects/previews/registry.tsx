@@ -1,4 +1,5 @@
 import React from "react";
+import { PersonalProjectId } from "@/data/portfolio";
 import { ProjectPreviewProps } from "../types";
 import { KomTrainerPreview } from "./KomTrainerPreview";
 import { PolyvaPreview } from "./PolyvaPreview";
@@ -16,7 +17,7 @@ import { MultimodalRagPreview } from "./MultimodalRagPreview";
  *   to support additional or redesigned project previews.
  */
 export const PROJECT_PREVIEW_REGISTRY: Record<
-  string,
+  PersonalProjectId,
   React.ComponentType<ProjectPreviewProps>
 > = {
   "kom-trainer": KomTrainerPreview,
@@ -25,7 +26,7 @@ export const PROJECT_PREVIEW_REGISTRY: Record<
 };
 
 export interface ProjectPreviewHostProps extends ProjectPreviewProps {
-  projectId: string;
+  projectId: PersonalProjectId;
 }
 
 /**

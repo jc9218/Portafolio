@@ -1,7 +1,5 @@
-"use client";
-
 import React from "react";
-import { TechIcon } from "@/components/TechIcon";
+import { TechBadge } from "@/components/ui/TechBadge";
 import { ProjectTechStackProps } from "./types";
 
 /**
@@ -17,13 +15,11 @@ export function ProjectTechStack({ technologies }: ProjectTechStackProps) {
         Stack:
       </span>
       {technologies.map((tech) => (
-        <span
+        <TechBadge
           key={tech}
+          name={tech}
           className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-zinc-800 border border-zinc-700/60 text-xs text-zinc-300 font-mono"
-        >
-          <TechIcon name={tech} className="w-3.5 h-3.5 text-zinc-400 shrink-0" />
-          <span>{tech}</span>
-        </span>
+        />
       ))}
     </div>
   );

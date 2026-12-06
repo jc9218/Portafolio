@@ -4,6 +4,7 @@ import React from "react";
 import { useLanguage } from "@/context/LanguageContext";
 import { PORTFOLIO_DATA } from "@/data/portfolio";
 import { MapPin, GraduationCap, Languages, Globe } from "lucide-react";
+import { SectionHeader } from "./ui/SectionHeader";
 
 export default function EducationSection() {
   const { language } = useLanguage();
@@ -16,18 +17,11 @@ export default function EducationSection() {
       className="scroll-mt-20 py-16 sm:py-20 border-b border-zinc-800/80"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="max-w-3xl mb-10 sm:mb-14">
-          <div className="text-xs font-mono text-emerald-500 uppercase tracking-wider mb-2">
-            05 // {language === "es" ? "Formación & Comunicación" : "Education & Languages"}
-          </div>
-          <h2
-            id="education-heading"
-            className="text-2xl sm:text-4xl font-bold text-white tracking-tight mb-3"
-          >
-            {language === "es" ? "Educación & Idiomas" : "Education & Languages"}
-          </h2>
-        </div>
+        <SectionHeader
+          kicker={`05 // ${language === "es" ? "Formación & Comunicación" : "Education & Languages"}`}
+          headingId="education-heading"
+          title={language === "es" ? "Educación & Idiomas" : "Education & Languages"}
+        />
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-8 items-start">
           {/* Education Card */}
@@ -37,7 +31,7 @@ export default function EducationSection() {
                 {education.year}
               </span>
               <div className="flex items-center gap-1.5 text-xs text-zinc-400 font-mono">
-                <MapPin className="w-3.5 h-3.5 text-zinc-500" aria-hidden="true" />
+                <MapPin className="w-3.5 h-3.5 text-zinc-400" aria-hidden="true" />
                 <span>{education.location}</span>
               </div>
             </div>

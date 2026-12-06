@@ -3,7 +3,8 @@
 import React, { useState } from "react";
 import { useLanguage } from "@/context/LanguageContext";
 import { PORTFOLIO_DATA, SkillIconName } from "@/data/portfolio";
-import { TechIcon } from "@/components/TechIcon";
+import { SectionHeader } from "@/components/ui/SectionHeader";
+import { TechBadge } from "@/components/ui/TechBadge";
 import {
   Code2,
   Server,
@@ -46,23 +47,17 @@ export default function SkillsSection() {
       className="scroll-mt-20 py-16 sm:py-20 border-b border-zinc-800/80"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="max-w-3xl mb-8 sm:mb-10">
-          <div className="text-xs font-mono text-emerald-500 uppercase tracking-wider mb-2">
-            03 // {language === "es" ? "Stack & Competencias" : "Stack & Competencies"}
-          </div>
-          <h2
-            id="skills-heading"
-            className="text-2xl sm:text-4xl font-bold text-white tracking-tight mb-3"
-          >
-            {language === "es" ? "Competencias Técnicas" : "Core Competencies"}
-          </h2>
-          <p className="text-zinc-400 text-sm sm:text-base leading-relaxed">
-            {language === "es"
+        <SectionHeader
+          kicker={`03 // ${language === "es" ? "Stack & Competencias" : "Stack & Competencies"}`}
+          headingId="skills-heading"
+          title={language === "es" ? "Competencias Técnicas" : "Core Competencies"}
+          description={
+            language === "es"
               ? "Dominio integral del ciclo de vida de desarrollo de software empresarial, arquitecturas desacopladas y flujos de ingeniería asistidos por agentes."
-              : "Comprehensive mastery across enterprise software lifecycles, decoupled architectures, and agentic engineering workflows."}
-          </p>
-        </div>
+              : "Comprehensive mastery across enterprise software lifecycles, decoupled architectures, and agentic engineering workflows."
+          }
+          className="max-w-3xl mb-8 sm:mb-10"
+        />
 
         {/* Interactive Category Filter Pills */}
         <div
@@ -74,7 +69,7 @@ export default function SkillsSection() {
             type="button"
             onClick={() => setSelectedCategory("all")}
             aria-pressed={selectedCategory === "all"}
-            className={`px-3 py-1.5 rounded-lg text-xs font-mono transition-colors cursor-pointer border ${
+            className={`px-3 py-2 sm:py-1.5 min-h-[40px] sm:min-h-0 rounded-lg text-xs font-mono transition-colors cursor-pointer border ${
               selectedCategory === "all"
                 ? "bg-emerald-500/15 border-emerald-500/40 text-emerald-300 font-medium"
                 : "bg-zinc-900/70 border-zinc-800 text-zinc-400 hover:text-zinc-200 hover:border-zinc-700"
@@ -90,7 +85,7 @@ export default function SkillsSection() {
                 type="button"
                 onClick={() => setSelectedCategory(cat.title.en)}
                 aria-pressed={active}
-                className={`px-3 py-1.5 rounded-lg text-xs font-mono transition-colors cursor-pointer border ${
+                className={`px-3 py-2 sm:py-1.5 min-h-[40px] sm:min-h-0 rounded-lg text-xs font-mono transition-colors cursor-pointer border ${
                   active
                     ? "bg-emerald-500/15 border-emerald-500/40 text-emerald-300 font-medium"
                     : "bg-zinc-900/70 border-zinc-800 text-zinc-400 hover:text-zinc-200 hover:border-zinc-700"
@@ -131,20 +126,18 @@ export default function SkillsSection() {
                       {category.title[language]}
                     </h3>
                   </div>
-                  <span className="text-[11px] font-mono text-zinc-500 tabular-nums">
+                  <span className="text-[11px] font-mono text-zinc-400 tabular-nums">
                     {category.skills.length}
                   </span>
                 </div>
 
                 <div className="flex flex-wrap gap-1.5">
                   {category.skills.map((skill) => (
-                    <span
+                    <TechBadge
                       key={skill}
+                      name={skill}
                       className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-zinc-950/90 border border-zinc-800/90 text-[11px] sm:text-xs font-mono text-zinc-300 hover:border-emerald-500/35 transition-colors"
-                    >
-                      <TechIcon name={skill} className="w-3.5 h-3.5 text-zinc-400 shrink-0" />
-                      <span>{skill}</span>
-                    </span>
+                    />
                   ))}
                 </div>
               </div>

@@ -1,5 +1,3 @@
-"use client";
-
 import React from "react";
 import { ProjectCardProps } from "./types";
 import { ProjectActions } from "./ProjectActions";

@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "@/components/Icons";
 import { useClipboard } from "@/hooks/useClipboard";
+import { SectionHeader } from "@/components/ui/SectionHeader";
 
 export default function ContactSection() {
   const { language } = useLanguage();
@@ -35,22 +36,17 @@ export default function ContactSection() {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 sm:mb-12">
-          <div className="max-w-2xl">
-            <div className="text-xs font-mono text-emerald-500 uppercase tracking-wider mb-2">
-              06 // {language === "es" ? "Contacto & Redes" : "Contact & Links"}
-            </div>
-            <h2
-              id="contact-heading"
-              className="text-2xl sm:text-4xl font-bold text-white tracking-tight mb-3"
-            >
-              {language === "es" ? "Contacto" : "Get in Touch"}
-            </h2>
-            <p className="text-zinc-400 text-sm sm:text-base leading-relaxed">
-              {language === "es"
+          <SectionHeader
+            kicker={`06 // ${language === "es" ? "Contacto & Redes" : "Contact & Links"}`}
+            headingId="contact-heading"
+            title={language === "es" ? "Contacto" : "Get in Touch"}
+            description={
+              language === "es"
                 ? "Si estás evaluando mi perfil para roles de Fullstack Developer o Technical Lead, puedes escribirme directamente por correo electrónico o conectar a través de mis redes profesionales."
-                : "If you are evaluating my profile for Fullstack Developer or Technical Lead positions, feel free to reach out directly via email or connect through my professional profiles."}
-            </p>
-          </div>
+                : "If you are evaluating my profile for Fullstack Developer or Technical Lead positions, feel free to reach out directly via email or connect through my professional profiles."
+            }
+            className="max-w-2xl"
+          />
 
           {/* Quick Recruiter Bar */}
           <div className="flex flex-wrap items-center gap-2.5 shrink-0">
