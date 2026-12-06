@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useCallback, useRef, useEffect } from "react";
-import confetti from "canvas-confetti";
 
 export interface UseClipboardOptions {
   timeout?: number;
@@ -10,17 +9,37 @@ export interface UseClipboardOptions {
 
 export interface UseClipboardReturn {
   copied: boolean;
+  error: boolean;
   copy: (text: string) => Promise<boolean>;
-  reset: () => void;
+}
+
+function legacyCopyText(text: string): boolean {
+  if (typeof document === "undefined") return false;
+  const textarea = document.createElement("textarea");
+  textarea.value = text;
+  textarea.setAttribute("readonly", "");
+  textarea.style.position = "fixed";
+  textarea.style.opacity = "0";
+  textarea.style.pointerEvents = "none";
+  document.body.appendChild(textarea);
+  textarea.select();
+  try {
+    return document.execCommand("copy");
+  } catch {
+    return false;
+  } finally {
+    document.body.removeChild(textarea);
+  }
 }
 
 /**
- * Single Responsibility Hook: Manages clipboard copying, feedback state,
- * and optional interaction feedback (confetti).
+ * Single Responsibility Hook: Manages clipboard copying with legacy fallback,
+ * error/copied feedback state, and lazy-loaded confetti feedback.
  */
 export function useClipboard(options: UseClipboardOptions = {}): UseClipboardReturn {
   const { timeout = 2000, enableConfetti = true } = options;
   const [copied, setCopied] = useState<boolean>(false);
+  const [error, setError] = useState<boolean>(false);
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
@@ -31,55 +50,67 @@ export function useClipboard(options: UseClipboardOptions = {}): UseClipboardRet
     };
   }, []);
 
-  const copy = useCallback(
-    async (text: string): Promise<boolean> => {
-      if (typeof window === "undefined" || !navigator?.clipboard) {
-        return false;
-      }
-
-      try {
-        await navigator.clipboard.writeText(text);
-        setCopied(true);
-
-        if (enableConfetti) {
-          try {
-            confetti({
-              particleCount: 28,
-              spread: 60,
-              origin: { y: 0.85 },
-              colors: ["#10b981", "#34d399", "#6ee7b7", "#a7f3d0"],
-              ticks: 120,
-              disableForReducedMotion: true,
-            });
-          } catch {
-            // Graceful fallback if canvas is unsupported
-          }
-        }
-
-        if (timeoutRef.current) {
-          clearTimeout(timeoutRef.current);
-        }
-        timeoutRef.current = setTimeout(() => {
-          setCopied(false);
-          timeoutRef.current = null;
-        }, timeout);
-        return true;
-      } catch (err) {
-        console.error("Failed to copy text to clipboard:", err);
-        setCopied(false);
-        return false;
-      }
-    },
-    [timeout, enableConfetti]
-  );
-
-  const reset = useCallback(() => {
+  const scheduleReset = useCallback(() => {
     if (timeoutRef.current) {
       clearTimeout(timeoutRef.current);
-      timeoutRef.current = null;
     }
-    setCopied(false);
-  }, []);
+    timeoutRef.current = setTimeout(() => {
+      setCopied(false);
+      setError(false);
+      timeoutRef.current = null;
+    }, timeout);
+  }, [timeout]);
 
-  return { copied, copy, reset };
+  const copy = useCallback(
+    async (text: string): Promise<boolean> => {
+      if (typeof window === "undefined") {
+        return false;
+      }
+
+      let success = false;
+
+      try {
+        if (navigator?.clipboard?.writeText) {
+          await navigator.clipboard.writeText(text);
+          success = true;
+        } else {
+          success = legacyCopyText(text);
+        }
+      } catch {
+        success = legacyCopyText(text);
+      }
+
+      if (!success) {
+        setCopied(false);
+        setError(true);
+        scheduleReset();
+        return false;
+      }
+
+      setError(false);
+      setCopied(true);
+      scheduleReset();
+
+      if (enableConfetti) {
+        try {
+          const { default: confetti } = await import("canvas-confetti");
+          confetti({
+            particleCount: 28,
+            spread: 60,
+            origin: { y: 0.85 },
+            colors: ["#10b981", "#34d399", "#6ee7b7", "#a7f3d0"],
+            ticks: 120,
+            disableForReducedMotion: true,
+          });
+        } catch {
+          // Graceful fallback if canvas is unsupported
+        }
+      }
+
+      return true;
+    },
+    [enableConfetti, scheduleReset]
+  );
+
+  return { copied, error, copy };
 }

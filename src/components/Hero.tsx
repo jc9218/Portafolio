@@ -23,7 +23,7 @@ import { useClipboard } from "@/hooks/useClipboard";
 export default function Hero() {
   const { language } = useLanguage();
   const { personal } = PORTFOLIO_DATA;
-  const { copied, copy } = useClipboard();
+  const { copied, error: copyError, copy } = useClipboard();
 
   const handleCopyEmail = () => {
     void copy(personal.email);
@@ -92,7 +92,7 @@ export default function Hero() {
               </span>
 
               <span className="inline-flex items-center gap-1.5 text-xs text-zinc-400 font-mono">
-                <MapPin className="w-3.5 h-3.5 text-zinc-500" aria-hidden="true" />
+                <MapPin className="w-3.5 h-3.5 text-zinc-400" aria-hidden="true" />
                 <span>{personal.location}</span>
               </span>
             </div>
@@ -148,7 +148,7 @@ export default function Hero() {
               {/* Primary Action: Email */}
               <a
                 href={`mailto:${personal.email}`}
-                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-semibold text-sm transition-colors shadow-sm w-full sm:w-auto"
+                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-semibold text-sm transition-colors shadow-sm w-full sm:w-auto min-h-[44px]"
               >
                 <Mail className="w-4 h-4 text-zinc-950" aria-hidden="true" />
                 <span>{language === "es" ? "Contactar por Correo" : "Contact via Email"}</span>
@@ -157,8 +157,9 @@ export default function Hero() {
 
               {/* Copy Email Button */}
               <button
+                type="button"
                 onClick={handleCopyEmail}
-                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-300 hover:text-white text-xs font-mono transition-colors w-full sm:w-auto min-w-0 cursor-pointer"
+                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-300 hover:text-white text-xs font-mono transition-colors w-full sm:w-auto min-w-0 min-h-[44px] cursor-pointer"
               >
                 {copied ? (
                   <>
@@ -167,6 +168,10 @@ export default function Hero() {
                       {language === "es" ? "Copiado" : "Copied"}
                     </span>
                   </>
+                ) : copyError ? (
+                  <span className="text-amber-300 font-medium">
+                    {language === "es" ? "No se pudo copiar" : "Copy failed"}
+                  </span>
                 ) : (
                   <>
                     <Copy className="w-3.5 h-3.5 text-zinc-400 shrink-0" aria-hidden="true" />
@@ -174,11 +179,23 @@ export default function Hero() {
                   </>
                 )}
               </button>
+              <span role="status" aria-live="polite" className="sr-only">
+                {copied
+                  ? language === "es"
+                    ? "Correo copiado al portapapeles"
+                    : "Email copied to clipboard"
+                  : copyError
+                    ? language === "es"
+                      ? "No se pudo copiar el correo"
+                      : "Failed to copy email"
+                    : ""}
+              </span>
 
               {/* Save / Print CV Button */}
               <button
+                type="button"
                 onClick={handlePrintCv}
-                className="inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-lg bg-zinc-900/80 hover:bg-zinc-800 border border-zinc-800 text-zinc-300 hover:text-white text-xs font-medium transition-colors w-full sm:w-auto cursor-pointer"
+                className="inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-lg bg-zinc-900/80 hover:bg-zinc-800 border border-zinc-800 text-zinc-300 hover:text-white text-xs font-medium transition-colors w-full sm:w-auto min-h-[44px] cursor-pointer"
                 title={language === "es" ? "Imprimir o guardar perfil como PDF" : "Print or save profile as PDF"}
               >
                 <Printer className="w-3.5 h-3.5 text-emerald-400" aria-hidden="true" />
