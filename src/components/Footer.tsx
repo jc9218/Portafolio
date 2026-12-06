@@ -14,7 +14,13 @@ export default function Footer() {
   const { personal } = PORTFOLIO_DATA;
 
   const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    const prefersReducedMotion =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({
+      top: 0,
+      behavior: prefersReducedMotion ? "auto" : "smooth",
+    });
   };
 
   return (
@@ -38,8 +44,9 @@ export default function Footer() {
 
             {/* Back to top on mobile (top-right aligned) */}
             <button
+              type="button"
               onClick={scrollToTop}
-              className="md:hidden p-2 rounded-lg bg-zinc-900 border border-zinc-800 hover:border-zinc-700 text-zinc-400 hover:text-white transition-colors flex items-center justify-center shrink-0"
+              className="md:hidden min-h-[44px] min-w-[44px] p-2 rounded-lg bg-zinc-900 border border-zinc-800 hover:border-zinc-700 text-zinc-400 hover:text-white transition-colors flex items-center justify-center shrink-0 cursor-pointer"
               aria-label={language === "es" ? "Subir al inicio" : "Back to top"}
               title={language === "es" ? "Subir al inicio" : "Back to top"}
             >
@@ -53,7 +60,7 @@ export default function Footer() {
               href={personal.linkedin}
               target="_blank"
               rel="me noopener noreferrer"
-              className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-zinc-900/90 hover:bg-zinc-800 border border-zinc-800 text-zinc-300 hover:text-white transition-colors"
+              className="flex-1 sm:flex-initial min-h-[44px] sm:min-h-0 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-zinc-900/90 hover:bg-zinc-800 border border-zinc-800 text-zinc-300 hover:text-white transition-colors"
             >
               <LinkedinIcon className="w-3.5 h-3.5" />
               <span>LinkedIn</span>
@@ -62,14 +69,14 @@ export default function Footer() {
               href={personal.github}
               target="_blank"
               rel="me noopener noreferrer"
-              className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-zinc-900/90 hover:bg-zinc-800 border border-zinc-800 text-zinc-300 hover:text-white transition-colors"
+              className="flex-1 sm:flex-initial min-h-[44px] sm:min-h-0 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-zinc-900/90 hover:bg-zinc-800 border border-zinc-800 text-zinc-300 hover:text-white transition-colors"
             >
               <GithubIcon className="w-3.5 h-3.5" />
               <span>GitHub</span>
             </a>
             <a
               href={`mailto:${personal.email}`}
-              className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-zinc-900/90 hover:bg-zinc-800 border border-zinc-800 text-zinc-300 hover:text-white transition-colors"
+              className="flex-1 sm:flex-initial min-h-[44px] sm:min-h-0 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-zinc-900/90 hover:bg-zinc-800 border border-zinc-800 text-zinc-300 hover:text-white transition-colors"
             >
               <Mail className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Email</span>
@@ -77,8 +84,9 @@ export default function Footer() {
 
             {/* Desktop Back to Top Button */}
             <button
+              type="button"
               onClick={scrollToTop}
-              className="hidden md:inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-400 hover:text-white transition-colors ml-2"
+              className="hidden md:inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-400 hover:text-white transition-colors ml-2 cursor-pointer"
               aria-label={language === "es" ? "Subir al inicio" : "Back to top"}
             >
               <span>{language === "es" ? "Subir" : "Top"}</span>

@@ -158,7 +158,7 @@ export default function OpenGraphImage() {
           <div
             style={{
               fontSize: "20px",
-              color: "#71717a",
+              color: "#a1a1aa",
             }}
           >
             {siteHost}

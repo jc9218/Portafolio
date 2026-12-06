@@ -5,12 +5,16 @@ import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import Logo from "@/components/Logo";
+import { LanguageSwitcher } from "@/components/ui/LanguageSwitcher";
 
 export default function NotFound() {
   const { language } = useLanguage();
 
   return (
-    <div className="min-h-screen bg-[#090a0f] text-zinc-100 flex flex-col items-center justify-center px-4 text-center">
+    <div className="relative min-h-screen bg-[#090a0f] text-zinc-100 flex flex-col items-center justify-center px-4 text-center">
+      <div className="absolute top-4 right-4 sm:top-6 sm:right-8">
+        <LanguageSwitcher compactMobile />
+      </div>
       <Logo className="w-12 h-12 mb-6" />
       <p className="text-xs font-mono text-emerald-500 uppercase tracking-widest mb-2">
         404 // {language === "es" ? "Página no encontrada" : "Page Not Found"}
