@@ -3,6 +3,7 @@
 import React from "react";
 import { useLanguage } from "@/context/LanguageContext";
 import { PORTFOLIO_DATA } from "@/data/portfolio";
+import { COPYRIGHT_YEAR } from "@/config/site";
 import { ArrowUp, Mail } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "@/components/Icons";
 import { TechIcon } from "@/components/TechIcon";
@@ -90,7 +91,7 @@ export default function Footer() {
         <div className="pt-6 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-zinc-400 font-mono text-center md:text-left">
           <div>
             <p>
-              © {new Date().getFullYear()} Juan Camilo López Espitia. {language === "es" ? "Todos los derechos reservados." : "All rights reserved."}
+              © {COPYRIGHT_YEAR} Juan Camilo López Espitia. {language === "es" ? "Todos los derechos reservados." : "All rights reserved."}
             </p>
             <p className="text-zinc-400 text-[11px] mt-1">
               {personal.location}

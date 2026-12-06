@@ -19,6 +19,9 @@ function parseSiteUrl(rawUrl: string | undefined): string {
  */
 export const SITE_URL = parseSiteUrl(process.env.NEXT_PUBLIC_SITE_URL);
 
+export const SITE_LAST_UPDATED = "2026-12-06";
+export const COPYRIGHT_YEAR = 2026;
+
 /**
  * Helper to construct absolute canonical URLs for SEO, OpenGraph, sitemap, and assets.
  */

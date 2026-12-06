@@ -1,12 +1,11 @@
 "use client";
 
-import React, { createContext, useContext, useState, useEffect } from "react";
+import React, { createContext, useContext, useState, useEffect, useCallback, useMemo } from "react";
 import { Language } from "@/data/portfolio";
 
 interface LanguageContextType {
   language: Language;
   setLanguage: (lang: Language) => void;
-  toggleLanguage: () => void;
 }
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
@@ -35,22 +34,22 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
         : "Juan Camilo López Espitia | Fullstack Developer & Technical Lead";
   }, [language]);
 
-  const handleSetLanguage = (lang: Language) => {
+  const handleSetLanguage = useCallback((lang: Language) => {
     setLanguage(lang);
     try {
       localStorage.setItem("portfolio_lang", lang);
     } catch {
       // Ignore storage write errors in restricted privacy contexts
     }
-  };
+  }, []);
 
-  const toggleLanguage = () => {
-    const nextLang = language === "es" ? "en" : "es";
-    handleSetLanguage(nextLang);
-  };
+  const contextValue = useMemo(
+    () => ({ language, setLanguage: handleSetLanguage }),
+    [language, handleSetLanguage]
+  );
 
   return (
-    <LanguageContext.Provider value={{ language, setLanguage: handleSetLanguage, toggleLanguage }}>
+    <LanguageContext.Provider value={contextValue}>
       {children}
     </LanguageContext.Provider>
   );

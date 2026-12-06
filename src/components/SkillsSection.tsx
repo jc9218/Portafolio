@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { useLanguage } from "@/context/LanguageContext";
-import { PORTFOLIO_DATA } from "@/data/portfolio";
+import { PORTFOLIO_DATA, SkillIconName } from "@/data/portfolio";
 import { TechIcon } from "@/components/TechIcon";
 import {
   Code2,
@@ -14,31 +14,24 @@ import {
   Bot,
 } from "lucide-react";
 
+const SKILL_ICON_MAP: Record<SkillIconName, React.ComponentType<{ className?: string }>> = {
+  Layout: Code2,
+  Server,
+  ShoppingBag,
+  Cloud,
+  Database,
+  Award,
+  Bot,
+};
+
 export default function SkillsSection() {
   const { language } = useLanguage();
   const { skillCategories } = PORTFOLIO_DATA;
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
 
-  const getIcon = (iconName: string) => {
-    const iconClass = "w-4 h-4 text-emerald-400";
-    switch (iconName) {
-      case "Layout":
-        return <Code2 className={iconClass} aria-hidden="true" />;
-      case "Server":
-        return <Server className={iconClass} aria-hidden="true" />;
-      case "ShoppingBag":
-        return <ShoppingBag className={iconClass} aria-hidden="true" />;
-      case "Cloud":
-        return <Cloud className={iconClass} aria-hidden="true" />;
-      case "Database":
-        return <Database className={iconClass} aria-hidden="true" />;
-      case "Award":
-        return <Award className={iconClass} aria-hidden="true" />;
-      case "Bot":
-        return <Bot className={iconClass} aria-hidden="true" />;
-      default:
-        return <Code2 className={iconClass} aria-hidden="true" />;
-    }
+  const getIcon = (iconName: SkillIconName) => {
+    const Icon = SKILL_ICON_MAP[iconName];
+    return <Icon className="w-4 h-4 text-emerald-400" aria-hidden="true" />;
   };
 
   const visibleCategories =

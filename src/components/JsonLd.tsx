@@ -1,8 +1,8 @@
 import React from "react";
-import { SITE_URL } from "@/config/site";
-import { PORTFOLIO_DATA } from "@/data/portfolio";
+import { SITE_URL, SITE_LAST_UPDATED, getAbsoluteUrl } from "@/config/site";
+import { PORTFOLIO_DATA, PersonalProjectId } from "@/data/portfolio";
 
-const PROJECT_CATEGORIES: Record<string, string> = {
+const PROJECT_CATEGORIES: Record<PersonalProjectId, string> = {
   "kom-trainer": "SportsApplication, HealthApplication",
   polyva: "EducationalApplication",
   "multimodal-rag": "DeveloperApplication",
@@ -34,7 +34,7 @@ export default function JsonLd() {
         email: `mailto:${personal.email}`,
         image: {
           "@type": "ImageObject",
-          url: `${SITE_URL}/opengraph-image`,
+          url: getAbsoluteUrl("/opengraph-image"),
           width: 1200,
           height: 630,
         },
@@ -170,7 +170,7 @@ export default function JsonLd() {
           "@id": `${SITE_URL}/#person`,
         },
         dateCreated: "2026-01-01",
-        dateModified: new Date().toISOString().split("T")[0],
+        dateModified: SITE_LAST_UPDATED,
       },
       {
         "@type": "BreadcrumbList",

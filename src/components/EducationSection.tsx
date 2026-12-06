@@ -66,10 +66,9 @@ export default function EducationSection() {
           {/* Languages Card */}
           <div className="space-y-4">
             {languages.map((lang, idx) => {
-              const proficiencyWidth = idx === 0 ? "w-full" : "w-2/3";
               return (
                 <div
-                  key={idx}
+                  key={lang.name.en}
                   className="card-elevated p-5 rounded-2xl border border-zinc-800/90"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2.5 mb-2.5">
@@ -94,7 +93,10 @@ export default function EducationSection() {
                       aria-hidden="true"
                       className="h-1.5 w-full rounded-full bg-zinc-950 border border-zinc-800/80 overflow-hidden mb-2.5"
                     >
-                      <div className={`h-full rounded-full bg-emerald-500/80 ${proficiencyWidth}`} />
+                      <div
+                        className="h-full rounded-full bg-emerald-500/80"
+                        style={{ width: `${lang.proficiencyPercent}%` }}
+                      />
                     </div>
                     <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed">
                       {lang.detail[language]}
