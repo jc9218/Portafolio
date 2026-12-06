@@ -4,25 +4,24 @@ import React from "react";
 import { useLanguage } from "@/context/LanguageContext";
 import { PORTFOLIO_DATA } from "@/data/portfolio";
 import { TechIcon, getTechIconKey } from "@/components/TechIcon";
-import { 
-  Cpu, 
-  Layers, 
-  Code2, 
-  Palette, 
-  Package, 
-  Bot, 
-  Cloud, 
-  Zap,
-  ShieldCheck
+import {
+  Shapes,
+  Type,
+  Search,
+  Cpu,
 } from "lucide-react";
+
+const FALLBACK_SITE_ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
+  "Lucide React & Custom SVG": Shapes,
+  "Geist Sans & Mono": Type,
+  "Schema.org JSON-LD & SEO": Search,
+};
 
 export default function PortfolioTechStack() {
   const { language } = useLanguage();
   const { thisSiteTechStack } = PORTFOLIO_DATA;
 
   if (!thisSiteTechStack || thisSiteTechStack.length === 0) return null;
-
-  const icons = [Cpu, Layers, Code2, Palette, Package, Zap, Bot, Cloud, ShieldCheck];
 
   return (
     <section
@@ -51,14 +50,16 @@ export default function PortfolioTechStack() {
 
         {/* Compact Tech Stack Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
-          {thisSiteTechStack.map((tech, index) => {
+          {thisSiteTechStack.map((tech) => {
             const techName = typeof tech.name === "string" ? tech.name : tech.name[language];
-            const hasTechIcon = Boolean(getTechIconKey(techName));
-            const IconComponent = icons[index % icons.length];
+            const techKey = typeof tech.name === "string" ? tech.name : tech.name.en;
+            const ExplicitLucideIcon = FALLBACK_SITE_ICONS[techKey];
+            const hasTechIcon = !ExplicitLucideIcon && Boolean(getTechIconKey(techName));
+            const IconComponent = ExplicitLucideIcon || Cpu;
 
             return (
               <div
-                key={typeof tech.name === "string" ? tech.name : tech.name.en}
+                key={techKey}
                 className="card-elevated p-3.5 sm:p-4 rounded-xl border border-zinc-800/90 hover:border-zinc-700/90 transition-colors"
               >
                 <div className="flex items-center justify-between gap-2 mb-2.5">
