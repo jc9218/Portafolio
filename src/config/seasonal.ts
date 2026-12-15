@@ -114,6 +114,24 @@ export function getSeasonalTheme(date: Date = new Date()): SeasonalThemeId {
   return "default";
 }
 
+export function getSeasonalPaletteById(id: SeasonalThemeId): SeasonalPalette {
+  return SEASONAL_PALETTES[id];
+}
+
 export function getSeasonalPalette(date: Date = new Date()): SeasonalPalette {
   return SEASONAL_PALETTES[getSeasonalTheme(date)];
+}
+
+/**
+ * Resolves the seasonal theme on the client, allowing a private `?season=<id>`
+ * URL query override for owner preview without exposing any public UI switcher.
+ */
+export function resolveClientSeasonalTheme(): SeasonalThemeId {
+  if (typeof window !== "undefined") {
+    const param = new URLSearchParams(window.location.search).get("season");
+    if (param && param in SEASONAL_PALETTES) {
+      return param as SeasonalThemeId;
+    }
+  }
+  return getSeasonalTheme();
 }

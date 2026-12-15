@@ -1,7 +1,12 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { getSeasonalPalette, SeasonalPalette, SeasonalThemeId } from "@/config/seasonal";
+import {
+  getSeasonalPaletteById,
+  resolveClientSeasonalTheme,
+  SeasonalPalette,
+  SeasonalThemeId,
+} from "@/config/seasonal";
 
 const emptySubscribe = () => () => {};
 
@@ -12,9 +17,9 @@ const emptySubscribe = () => () => {};
 export function useSeasonalPalette(): SeasonalPalette {
   const seasonId = useSyncExternalStore<SeasonalThemeId>(
     emptySubscribe,
-    () => getSeasonalPalette().id,
+    () => resolveClientSeasonalTheme(),
     () => "default"
   );
 
-  return seasonId === "default" ? getSeasonalPalette(new Date(2026, 4, 15)) : getSeasonalPalette();
+  return getSeasonalPaletteById(seasonId);
 }
