@@ -11,13 +11,13 @@ export default function Metrics() {
   return (
     <section
       aria-labelledby="metrics-heading"
-      className="border-b border-zinc-800/80 bg-[#0d0f15]"
+      className="border-b border-[var(--border-subtle)] bg-[var(--surface)]"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <h2 id="metrics-heading" className="sr-only">
           {language === "es" ? "Métricas de impacto" : "Impact metrics"}
         </h2>
-        <dl className="grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-7 py-8 lg:py-0 lg:gap-0 lg:divide-x divide-zinc-800/80">
+        <dl className="grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-7 py-8 lg:py-0 lg:gap-0 lg:divide-x divide-[var(--border-subtle)]">
           {metrics.map((metric, index) => (
             <div
               key={index}

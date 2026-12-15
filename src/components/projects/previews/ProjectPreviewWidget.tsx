@@ -32,7 +32,7 @@ export function ProjectPreviewWidget({
   details,
 }: ProjectPreviewWidgetProps) {
   return (
-    <div className="p-5 sm:p-6 rounded-xl bg-[#11131a] border border-zinc-800/90">
+    <div className="p-5 sm:p-6 rounded-xl bg-[var(--surface-elevated)] border border-[var(--border-subtle)]">
       <div className="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-zinc-800/80">
         <span className="flex items-center gap-2 text-[length:var(--text-body)] text-zinc-100 font-semibold">
           {icon}

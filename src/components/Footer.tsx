@@ -22,9 +22,9 @@ export default function Footer() {
   };
 
   return (
-    <footer className="no-print border-t border-zinc-800/80 bg-[#090a0f] py-10 sm:py-12">
+    <footer className="relative z-10 no-print border-t border-[var(--border-subtle)] bg-[var(--background)] py-10 sm:py-12">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-8 border-b border-zinc-800/80">
+        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-8 border-b border-[var(--border-subtle)]">
           <div className="flex items-center gap-3">
             <Logo className="w-8 h-8 shrink-0" />
             <div>

@@ -20,7 +20,7 @@ export default function AppIcon() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          backgroundColor: "#090d16",
+          backgroundColor: palette.background,
           borderRadius: "14px",
           border: `3px solid ${palette.accent}`,
           fontFamily: "sans-serif",

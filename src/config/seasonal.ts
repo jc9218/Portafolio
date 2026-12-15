@@ -1,16 +1,29 @@
-export type SeasonalThemeId = "default" | "christmas" | "new-year" | "autumn";
+export type SeasonalThemeId =
+  | "default"
+  | "christmas"
+  | "new-year"
+  | "halloween"
+  | "valentine";
 
 export interface SeasonalPalette {
   id: SeasonalThemeId;
+  background: string;
+  surface: string;
   accent: string;
   accentSoft: string;
   accentTint: string;
   confettiColors: string[];
+  greeting?: {
+    es: string;
+    en: string;
+  };
 }
 
 const SEASONAL_PALETTES: Record<SeasonalThemeId, SeasonalPalette> = {
   default: {
     id: "default",
+    background: "#090a0f",
+    surface: "#11131a",
     accent: "#10b981",
     accentSoft: "#34d399",
     accentTint: "rgba(16, 185, 129, 0.16)",
@@ -18,37 +31,77 @@ const SEASONAL_PALETTES: Record<SeasonalThemeId, SeasonalPalette> = {
   },
   christmas: {
     id: "christmas",
-    accent: "#d4af37",
-    accentSoft: "#ebd078",
-    accentTint: "rgba(212, 175, 55, 0.16)",
-    confettiColors: ["#d4af37", "#ebd078", "#10b981", "#f4f4f5"],
+    background: "#06120d",
+    surface: "#0b1e16",
+    accent: "#e5be53",
+    accentSoft: "#f5d882",
+    accentTint: "rgba(229, 190, 83, 0.18)",
+    confettiColors: ["#e5be53", "#f5d882", "#10b981", "#ef4444", "#ffffff"],
+    greeting: {
+      es: "Edición de Navidad · Felices fiestas",
+      en: "Christmas Edition · Happy Holidays",
+    },
   },
   "new-year": {
     id: "new-year",
-    accent: "#e2e8f0",
-    accentSoft: "#f8fafc",
-    accentTint: "rgba(226, 232, 240, 0.14)",
-    confettiColors: ["#e2e8f0", "#f8fafc", "#f3d37a", "#94a3b8"],
+    background: "#070914",
+    surface: "#0f1326",
+    accent: "#f5d061",
+    accentSoft: "#fef08a",
+    accentTint: "rgba(245, 208, 97, 0.18)",
+    confettiColors: ["#f5d061", "#fef08a", "#e2e8f0", "#ffffff"],
+    greeting: {
+      es: "Edición de Año Nuevo · Próspero año",
+      en: "New Year Edition · Best wishes ahead",
+    },
   },
-  autumn: {
-    id: "autumn",
-    accent: "#f59e0b",
-    accentSoft: "#fbbf24",
-    accentTint: "rgba(245, 158, 11, 0.16)",
-    confettiColors: ["#f59e0b", "#fbbf24", "#fcd34d", "#fde68a"],
+  halloween: {
+    id: "halloween",
+    background: "#0e0712",
+    surface: "#180d20",
+    accent: "#f97316",
+    accentSoft: "#fb923c",
+    accentTint: "rgba(249, 115, 22, 0.18)",
+    confettiColors: ["#f97316", "#fb923c", "#a855f7", "#fde047"],
+    greeting: {
+      es: "Edición de Halloween",
+      en: "Halloween Edition",
+    },
+  },
+  valentine: {
+    id: "valentine",
+    background: "#12070c",
+    surface: "#1d0c14",
+    accent: "#fb7185",
+    accentSoft: "#fda4af",
+    accentTint: "rgba(251, 113, 133, 0.18)",
+    confettiColors: ["#fb7185", "#fda4af", "#f43f5e", "#ffe4e6"],
+    greeting: {
+      es: "Edición de San Valentín",
+      en: "Valentine's Edition",
+    },
   },
 };
 
 /**
- * Resolves a restrained, elegant seasonal palette from the current date.
- * - Dec 1 - Dec 26: "christmas" (Pine & Champagne Gold)
- * - Dec 27 - Jan 6: "new-year" (Midnight Platinum & Champagne)
- * - Oct 24 - Nov 2: "autumn" (Obsidian & Warm Amber)
- * - Remainder of year: "default" (Architectural Emerald)
+ * Resolves the active seasonal theme automatically from the current calendar date:
+ * - Feb 10 - Feb 16: "valentine"
+ * - Oct 20 - Nov 2:  "halloween"
+ * - Dec 1  - Dec 26: "christmas"
+ * - Dec 27 - Jan 6:  "new-year"
+ * - Remainder:       "default"
  */
 export function getSeasonalTheme(date: Date = new Date()): SeasonalThemeId {
-  const month = date.getMonth() + 1; // 1-12
-  const day = date.getDate(); // 1-31
+  const month = date.getMonth() + 1;
+  const day = date.getDate();
+
+  if (month === 2 && day >= 10 && day <= 16) {
+    return "valentine";
+  }
+
+  if ((month === 10 && day >= 20) || (month === 11 && day <= 2)) {
+    return "halloween";
+  }
 
   if (month === 12 && day >= 1 && day <= 26) {
     return "christmas";
@@ -56,10 +109,6 @@ export function getSeasonalTheme(date: Date = new Date()): SeasonalThemeId {
 
   if ((month === 12 && day >= 27) || (month === 1 && day <= 6)) {
     return "new-year";
-  }
-
-  if ((month === 10 && day >= 24) || (month === 11 && day <= 2)) {
-    return "autumn";
   }
 
   return "default";

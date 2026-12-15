@@ -52,7 +52,7 @@ export function ExperienceCard({
                 type="button"
                 onClick={() => setProjectsExpanded((prev) => !prev)}
                 aria-expanded={projectsExpanded}
-                className="no-print inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-[#11131a] hover:bg-zinc-900 border border-zinc-800 text-[length:var(--text-sm)] font-medium text-zinc-200 hover:text-white transition-colors duration-150 cursor-pointer min-h-[44px]"
+                className="no-print inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-[var(--surface-elevated)] hover:bg-[var(--surface)] border border-[var(--border-subtle)] text-[length:var(--text-sm)] font-medium text-zinc-200 hover:text-[var(--accent-soft)] transition-colors duration-150 cursor-pointer min-h-[44px]"
               >
                 <span>
                   {language === "es"

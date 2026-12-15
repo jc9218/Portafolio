@@ -61,7 +61,7 @@ export default function ContactSection() {
               <button
                 type="button"
                 onClick={handleCopyEmail}
-                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-[#11131a] hover:bg-zinc-900 border border-zinc-800 text-[length:var(--text-sm)] text-zinc-300 hover:text-white transition-colors duration-150 cursor-pointer min-h-[44px]"
+                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-[var(--surface-elevated)] hover:bg-[var(--surface)] border border-[var(--border-subtle)] text-[length:var(--text-sm)] text-zinc-300 hover:text-[var(--accent-soft)] transition-colors duration-150 cursor-pointer min-h-[44px]"
                 aria-label={
                   language === "es"
                     ? "Copiar correo electrónico al portapapeles"

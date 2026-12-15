@@ -9,15 +9,17 @@ import PortfolioTechStack from "@/components/PortfolioTechStack";
 import EducationSection from "@/components/EducationSection";
 import ContactSection from "@/components/ContactSection";
 import Footer from "@/components/Footer";
+import { SeasonalBackdrop } from "@/components/SeasonalBackdrop";
 
 export default function Home() {
   return (
-    <div className="relative min-h-screen bg-[#090a0f] text-zinc-100 flex flex-col selection:bg-[var(--accent-tint)] selection:text-[var(--accent-soft)]">
+    <div className="relative min-h-screen bg-[var(--background)] text-zinc-100 flex flex-col selection:bg-[var(--accent-tint)] selection:text-[var(--accent-soft)]">
+      <SeasonalBackdrop />
       <SkipLink />
 
       <Navbar />
 
-      <main id="main-content" className="flex-1">
+      <main id="main-content" className="relative z-10 flex-1">
         <Hero />
         <Metrics />
         <ExperienceTimeline />

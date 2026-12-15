@@ -2,47 +2,157 @@
 
 :root {
   --background: #090a0f;
-  --surface: #11131a;
-  --border-subtle: rgba(255, 255, 255, 0.09);
+  --surface: #0d0f15;
+  --surface-elevated: #11131a;
+  --border-subtle: rgba(39, 39, 42, 0.85);
   --foreground: #f4f4f5;
   --muted: #a1a1aa;
   --accent: #10b981;
   --accent-soft: #34d399;
   --accent-tint: rgba(16, 185, 129, 0.16);
   --accent-contrast: #090a0f;
-  --hero-glow: rgba(16, 185, 129, 0.07);
+  --hero-glow: rgba(16, 185, 129, 0.08);
   --hero-glow-secondary: rgba(16, 185, 129, 0.03);
+  --grid-color: rgba(255, 255, 255, 0.03);
   --text-heading: clamp(1.75rem, 2.8vw, 2.375rem);
   --text-body: 1rem;
   --text-sm: 0.875rem;
 }
 
-/* Sober seasonal palettes: shift accent & ambient glow without kitsch */
+/* Festive seasonal themes: transform background, surfaces, borders, and atmosphere */
 html[data-season="christmas"] {
-  --accent: #d4af37;
-  --accent-soft: #ebd078;
-  --accent-tint: rgba(212, 175, 55, 0.16);
-  --accent-contrast: #090a0f;
-  --hero-glow: rgba(212, 175, 55, 0.08);
-  --hero-glow-secondary: rgba(16, 185, 129, 0.05);
+  --background: #06120d;
+  --surface: #091a13;
+  --surface-elevated: #0d231a;
+  --border-subtle: rgba(229, 190, 83, 0.22);
+  --accent: #e5be53;
+  --accent-soft: #f5d882;
+  --accent-tint: rgba(229, 190, 83, 0.18);
+  --accent-contrast: #06120d;
+  --hero-glow: rgba(229, 190, 83, 0.18);
+  --hero-glow-secondary: rgba(220, 38, 38, 0.12);
+  --grid-color: rgba(229, 190, 83, 0.045);
 }
 
 html[data-season="new-year"] {
-  --accent: #e2e8f0;
-  --accent-soft: #f8fafc;
-  --accent-tint: rgba(226, 232, 240, 0.14);
-  --accent-contrast: #090a0f;
-  --hero-glow: rgba(243, 211, 122, 0.08);
-  --hero-glow-secondary: rgba(148, 163, 184, 0.06);
+  --background: #070914;
+  --surface: #0b0f20;
+  --surface-elevated: #111730;
+  --border-subtle: rgba(245, 208, 97, 0.24);
+  --accent: #f5d061;
+  --accent-soft: #fef08a;
+  --accent-tint: rgba(245, 208, 97, 0.18);
+  --accent-contrast: #070914;
+  --hero-glow: rgba(245, 208, 97, 0.2);
+  --hero-glow-secondary: rgba(148, 163, 184, 0.14);
+  --grid-color: rgba(245, 208, 97, 0.045);
 }
 
-html[data-season="autumn"] {
-  --accent: #f59e0b;
-  --accent-soft: #fbbf24;
-  --accent-tint: rgba(245, 158, 11, 0.16);
-  --accent-contrast: #090a0f;
-  --hero-glow: rgba(245, 158, 11, 0.08);
-  --hero-glow-secondary: rgba(217, 119, 6, 0.04);
+html[data-season="halloween"] {
+  --background: #0e0712;
+  --surface: #140a1a;
+  --surface-elevated: #1c0f24;
+  --border-subtle: rgba(249, 115, 22, 0.26);
+  --accent: #f97316;
+  --accent-soft: #fb923c;
+  --accent-tint: rgba(249, 115, 22, 0.18);
+  --accent-contrast: #0e0712;
+  --hero-glow: rgba(249, 115, 22, 0.2);
+  --hero-glow-secondary: rgba(168, 85, 247, 0.16);
+  --grid-color: rgba(249, 115, 22, 0.045);
+}
+
+html[data-season="valentine"] {
+  --background: #12070c;
+  --surface: #190a11;
+  --surface-elevated: #220e17;
+  --border-subtle: rgba(251, 113, 133, 0.24);
+  --accent: #fb7185;
+  --accent-soft: #fda4af;
+  --accent-tint: rgba(251, 113, 133, 0.18);
+  --accent-contrast: #12070c;
+  --hero-glow: rgba(251, 113, 133, 0.18);
+  --hero-glow-secondary: rgba(244, 63, 94, 0.12);
+  --grid-color: rgba(251, 113, 133, 0.04);
+}
+
+@keyframes seasonal-fall {
+  0% {
+    transform: translate3d(0, -8vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.75;
+  }
+  88% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translate3d(18px, 105vh, 0) rotate(180deg);
+    opacity: 0;
+  }
+}
+
+@keyframes seasonal-rise {
+  0% {
+    transform: translate3d(0, 12vh, 0) scale(0.8);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.7;
+  }
+  80% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate3d(-12px, -95vh, 0) scale(1.15);
+    opacity: 0;
+  }
+}
+
+@keyframes seasonal-twinkle {
+  0%,
+  100% {
+    opacity: 0.2;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.15);
+  }
+}
+
+@keyframes seasonal-firework {
+  0% {
+    transform: scale(0.2);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.9;
+  }
+  75% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: scale(1.25);
+    opacity: 0;
+  }
+}
+
+.seasonal-fall {
+  animation: seasonal-fall linear infinite;
+}
+
+.seasonal-rise {
+  animation: seasonal-rise linear infinite;
+}
+
+.seasonal-twinkle {
+  animation: seasonal-twinkle ease-in-out infinite;
+}
+
+.seasonal-firework {
+  animation: seasonal-firework ease-out infinite;
 }
 
 @theme inline {
@@ -87,8 +197,8 @@ button:focus-visible {
 
 .bg-grid-subtle {
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    linear-gradient(to right, var(--grid-color) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-color) 1px, transparent 1px);
   background-size: 48px 48px;
 }
 

@@ -20,7 +20,7 @@ export default function AppleIcon() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          backgroundColor: "#090a0f",
+          backgroundColor: palette.background,
           borderRadius: "36px",
           border: `4px solid ${palette.accent}`,
           fontFamily: "sans-serif",

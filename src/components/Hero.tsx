@@ -3,7 +3,8 @@
 import React from "react";
 import { useLanguage } from "@/context/LanguageContext";
 import { PORTFOLIO_DATA } from "@/data/portfolio";
-import { Copy, Check, Mail, ArrowUpRight, Printer } from "lucide-react";
+import { useSeasonalPalette } from "@/hooks/useSeasonalPalette";
+import { Copy, Check, Mail, ArrowUpRight, Printer, Snowflake, Sparkles, Moon, Heart } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "@/components/Icons";
 import { useClipboard } from "@/hooks/useClipboard";
 
@@ -11,6 +12,8 @@ export default function Hero() {
   const { language } = useLanguage();
   const { personal } = PORTFOLIO_DATA;
   const { copied, error: copyError, copy } = useClipboard();
+  const palette = useSeasonalPalette();
+  const seasonPalette = palette.id === "default" ? null : palette;
 
   const handleCopyEmail = () => {
     void copy(personal.email);
@@ -25,10 +28,21 @@ export default function Hero() {
       ? "Arquitecturas web desacopladas, comercio headless y sistemas cloud de alta disponibilidad con más de 10 años de experiencia."
       : "Decoupled web architectures, headless commerce, and high-availability cloud systems backed by 10+ years of experience.";
 
+  const SeasonIcon =
+    seasonPalette?.id === "christmas"
+      ? Snowflake
+      : seasonPalette?.id === "new-year"
+        ? Sparkles
+        : seasonPalette?.id === "halloween"
+          ? Moon
+          : seasonPalette?.id === "valentine"
+            ? Heart
+            : null;
+
   return (
     <section
       aria-labelledby="hero-heading"
-      className="relative overflow-hidden pt-28 pb-14 sm:pt-36 sm:pb-20 border-b border-zinc-800/80"
+      className="relative overflow-hidden pt-28 pb-14 sm:pt-36 sm:pb-20 border-b border-[var(--border-subtle)]"
     >
       {/* Subtle architectural grid & radial spotlight bleeding to y=0 */}
       <div
@@ -43,6 +57,13 @@ export default function Hero() {
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-5xl">
+          {seasonPalette?.greeting && SeasonIcon && (
+            <p className="no-print inline-flex items-center gap-2 text-[length:var(--text-sm)] font-medium text-[var(--accent-soft)] mb-4">
+              <SeasonIcon className="w-4 h-4 shrink-0" aria-hidden="true" />
+              <span>{seasonPalette.greeting[language]}</span>
+            </p>
+          )}
+
           {/* Full-width monumental display H1 */}
           <h1
             id="hero-heading"

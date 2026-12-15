@@ -15,7 +15,7 @@ export function LanguageSwitcher({ compactMobile = false }: LanguageSwitcherProp
     : "px-2.5 py-1 rounded-md text-[13px] font-medium transition-[background-color,color,box-shadow] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer";
 
   return (
-    <div className="flex items-center p-0.5 rounded-lg bg-zinc-900/90 border border-zinc-800">
+    <div className="flex items-center p-0.5 rounded-lg bg-[var(--surface)] border border-[var(--border-subtle)]">
       <button
         type="button"
         onClick={() => setLanguage("es")}
@@ -23,7 +23,7 @@ export function LanguageSwitcher({ compactMobile = false }: LanguageSwitcherProp
         aria-pressed={language === "es"}
         className={`${buttonBase} ${
           language === "es"
-            ? "bg-zinc-800 text-zinc-100 shadow-sm"
+            ? "bg-[var(--surface-elevated)] text-[var(--accent-soft)] shadow-sm"
             : "text-zinc-400 hover:text-zinc-200"
         }`}
       >
@@ -36,7 +36,7 @@ export function LanguageSwitcher({ compactMobile = false }: LanguageSwitcherProp
         aria-pressed={language === "en"}
         className={`${buttonBase} ${
           language === "en"
-            ? "bg-zinc-800 text-zinc-100 shadow-sm"
+            ? "bg-[var(--surface-elevated)] text-[var(--accent-soft)] shadow-sm"
             : "text-zinc-400 hover:text-zinc-200"
         }`}
       >

@@ -76,7 +76,7 @@ export default function Navbar() {
       <header
         className={`no-print fixed top-0 left-0 right-0 z-50 transition-[background-color,border-color,box-shadow] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] ${
           scrolled
-            ? "bg-[#090a0f]/92 backdrop-blur-xl border-b border-zinc-800/80 shadow-[0_8px_30px_rgba(0,0,0,0.45)]"
+            ? "bg-[var(--background)]/92 backdrop-blur-xl border-b border-[var(--border-subtle)] shadow-[0_8px_30px_rgba(0,0,0,0.45)]"
             : "bg-transparent border-b border-transparent"
         }`}
       >
@@ -111,7 +111,7 @@ export default function Navbar() {
                   className={`relative py-1 text-sm font-medium transition-colors duration-150 ${
                     isActive
                       ? "text-[var(--accent-soft)]"
-                      : "text-zinc-400 hover:text-zinc-100"
+                      : "text-zinc-300 hover:text-[var(--accent-soft)]"
                   }`}
                 >
                   {link.label}
@@ -148,7 +148,7 @@ export default function Navbar() {
             <button
               type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="min-h-[44px] min-w-[44px] p-2 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-300 hover:text-white flex items-center justify-center cursor-pointer"
+              className="min-h-[44px] min-w-[44px] p-2 rounded-lg bg-[var(--surface-elevated)] border border-[var(--border-subtle)] text-zinc-200 hover:text-[var(--accent-soft)] flex items-center justify-center cursor-pointer transition-colors duration-150"
               aria-label={
                 language === "es"
                   ? mobileMenuOpen
@@ -175,20 +175,20 @@ export default function Navbar() {
           <nav
             id="mobile-menu"
             aria-label={language === "es" ? "Navegación móvil" : "Mobile navigation"}
-            className="md:hidden bg-[#090a0f]/98 backdrop-blur-2xl border-b border-zinc-800 px-5 py-4 space-y-1"
+            className="md:hidden bg-[var(--background)]/98 backdrop-blur-2xl border-b border-[var(--border-subtle)] px-5 py-4 space-y-1"
           >
             {navLinks.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
                 onClick={() => setMobileMenuOpen(false)}
-                className="flex items-center justify-between text-sm text-zinc-300 hover:text-white font-medium min-h-[44px] py-2.5 px-3 rounded-lg hover:bg-zinc-900/60 transition-colors"
+                className="flex items-center justify-between text-sm text-zinc-200 hover:text-[var(--accent-soft)] font-medium min-h-[44px] py-2.5 px-3 rounded-lg hover:bg-[var(--surface-elevated)] transition-colors"
               >
                 <span>{link.label}</span>
-                <ArrowUpRight className="w-3.5 h-3.5 text-zinc-400" aria-hidden="true" />
+                <ArrowUpRight className="w-3.5 h-3.5 text-[var(--accent-soft)]" aria-hidden="true" />
               </a>
             ))}
-            <div className="pt-3 mt-2 border-t border-zinc-800/80">
+            <div className="pt-3 mt-2 border-t border-[var(--border-subtle)]">
               <a
                 href="#contact"
                 onClick={() => setMobileMenuOpen(false)}

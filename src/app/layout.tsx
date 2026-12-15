@@ -140,7 +140,7 @@ export default function RootLayout({
       lang="es"
       className={`${geistSans.variable} ${geistMono.variable} scroll-smooth dark`}
     >
-      <body className="min-h-screen bg-[#090a0f] text-zinc-100 antialiased selection:bg-[var(--accent-tint)] selection:text-[var(--accent-soft)] font-sans">
+      <body className="min-h-screen bg-[var(--background)] text-zinc-100 antialiased selection:bg-[var(--accent-tint)] selection:text-[var(--accent-soft)] font-sans">
         <SeasonalTheme />
         <JsonLd />
         <LanguageProvider>{children}</LanguageProvider>
