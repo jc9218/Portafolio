@@ -112,6 +112,7 @@ Portafolio/
 ├── .github/
 │   ├── dependabot.yml               # Grouped monthly dependency & GitHub Actions updates
 │   ├── skills/
+│   │   ├── gemini-frontend-design/  # UI/UX craft, typography, layout & visual critique rules
 │   │   └── solid-principles/        # SOLID architectural principles & refactoring guidelines
 │   └── workflows/
 │       ├── ci.yml                   # Quality Gate on push/PR (lint, typecheck, build)
