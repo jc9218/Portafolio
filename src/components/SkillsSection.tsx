@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import { useLanguage } from "@/context/LanguageContext";
 import { PORTFOLIO_DATA, SkillIconName } from "@/data/portfolio";
 import { SectionHeader } from "@/components/ui/SectionHeader";
-import { TechBadge } from "@/components/ui/TechBadge";
+import { TechIcon } from "@/components/TechIcon";
 import {
   Code2,
   Server,
@@ -32,7 +32,7 @@ export default function SkillsSection() {
 
   const getIcon = (iconName: SkillIconName) => {
     const Icon = SKILL_ICON_MAP[iconName];
-    return <Icon className="w-4 h-4 text-emerald-400" aria-hidden="true" />;
+    return <Icon className="w-4 h-4 text-[var(--accent-soft)] shrink-0" aria-hidden="true" />;
   };
 
   const visibleCategories =
@@ -44,13 +44,12 @@ export default function SkillsSection() {
     <section
       id="skills"
       aria-labelledby="skills-heading"
-      className="scroll-mt-20 py-16 sm:py-20 border-b border-zinc-800/80"
+      className="scroll-mt-20 py-16 sm:py-24 border-b border-zinc-800/80"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeader
-          kicker={`03 // ${language === "es" ? "Stack & Competencias" : "Stack & Competencies"}`}
           headingId="skills-heading"
-          title={language === "es" ? "Competencias Técnicas" : "Core Competencies"}
+          title={language === "es" ? "Competencias técnicas" : "Core competencies"}
           description={
             language === "es"
               ? "Dominio integral del ciclo de vida de desarrollo de software empresarial, arquitecturas desacopladas y flujos de ingeniería asistidos por agentes."
@@ -59,93 +58,91 @@ export default function SkillsSection() {
           className="max-w-3xl mb-8 sm:mb-10"
         />
 
-        {/* Interactive Category Filter Pills */}
+        {/* Connected underline tablist (scrolls cleanly on mobile, fits without clipping on desktop) */}
         <div
-          role="group"
+          role="tablist"
           aria-label={language === "es" ? "Filtrar competencias por área" : "Filter competencies by domain"}
-          className="no-print flex flex-wrap gap-2 mb-7 sm:mb-9"
+          className="no-print no-scrollbar flex items-center gap-5 lg:flex-wrap lg:overflow-visible overflow-x-auto border-b border-zinc-800/80 mb-8 pb-px"
         >
           <button
             type="button"
+            role="tab"
+            aria-selected={selectedCategory === "all"}
             onClick={() => setSelectedCategory("all")}
-            aria-pressed={selectedCategory === "all"}
-            className={`px-3 py-2 sm:py-1.5 min-h-[40px] sm:min-h-0 rounded-lg text-xs font-mono transition-colors cursor-pointer border ${
+            className={`relative whitespace-nowrap py-3 text-[length:var(--text-sm)] font-medium transition-colors duration-150 cursor-pointer shrink-0 ${
               selectedCategory === "all"
-                ? "bg-emerald-500/15 border-emerald-500/40 text-emerald-300 font-medium"
-                : "bg-zinc-900/70 border-zinc-800 text-zinc-400 hover:text-zinc-200 hover:border-zinc-700"
+                ? "text-[var(--accent-soft)]"
+                : "text-zinc-400 hover:text-zinc-200"
             }`}
           >
             {language === "es" ? "Todas" : "All"} ({skillCategories.length})
+            {selectedCategory === "all" && (
+              <span
+                aria-hidden="true"
+                className="absolute bottom-0 left-0 right-0 h-0.5 bg-[var(--accent-soft)]"
+              />
+            )}
           </button>
+
           {skillCategories.map((cat) => {
             const active = selectedCategory === cat.title.en;
             return (
               <button
                 key={cat.title.en}
                 type="button"
+                role="tab"
+                aria-selected={active}
                 onClick={() => setSelectedCategory(cat.title.en)}
-                aria-pressed={active}
-                className={`px-3 py-2 sm:py-1.5 min-h-[40px] sm:min-h-0 rounded-lg text-xs font-mono transition-colors cursor-pointer border ${
+                className={`relative whitespace-nowrap py-3 text-[length:var(--text-sm)] font-medium transition-colors duration-150 cursor-pointer shrink-0 ${
                   active
-                    ? "bg-emerald-500/15 border-emerald-500/40 text-emerald-300 font-medium"
-                    : "bg-zinc-900/70 border-zinc-800 text-zinc-400 hover:text-zinc-200 hover:border-zinc-700"
+                    ? "text-[var(--accent-soft)]"
+                    : "text-zinc-400 hover:text-zinc-200"
                 }`}
               >
                 {cat.title[language]}
+                {active && (
+                  <span
+                    aria-hidden="true"
+                    className="absolute bottom-0 left-0 right-0 h-0.5 bg-[var(--accent-soft)]"
+                  />
+                )}
               </button>
             );
           })}
         </div>
 
-        {/* Categories Grid */}
-        <div
-          className={`grid gap-4 sm:gap-5 ${
-            selectedCategory === "all"
-              ? "grid-cols-1 md:grid-cols-2 lg:grid-cols-3"
-              : "grid-cols-1 max-w-3xl"
-          }`}
-        >
-          {visibleCategories.map((category, index) => {
-            const isOrphanLast =
-              selectedCategory === "all" &&
-              index === visibleCategories.length - 1 &&
-              visibleCategories.length % 3 === 1;
-            return (
-              <div
-                key={category.title.en}
-                className={`card-elevated p-4 sm:p-5 rounded-2xl border border-zinc-800/90 hover:border-zinc-700/90 transition-colors${
-                  isOrphanLast ? " md:col-span-2 lg:col-span-3" : ""
-                }`}
-              >
-                <div className="flex items-center justify-between gap-2.5 mb-4">
-                  <div className="flex items-center gap-2.5">
-                    <div className="p-2 rounded-lg bg-zinc-900 border border-zinc-800">
-                      {getIcon(category.iconName)}
-                    </div>
-                    <h3 className="text-sm font-semibold text-white">
-                      {category.title[language]}
-                    </h3>
-                  </div>
-                  <span className="text-[11px] font-mono text-zinc-400 tabular-nums">
-                    {category.skills.length}
-                  </span>
-                </div>
-
-                <div className="flex flex-wrap gap-1.5">
-                  {category.skills.map((skill) => (
-                    <TechBadge
-                      key={skill}
-                      name={skill}
-                      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-zinc-950/90 border border-zinc-800/90 text-[11px] sm:text-xs font-mono text-zinc-300 hover:border-emerald-500/35 transition-colors"
-                    />
-                  ))}
-                </div>
+        {/* 1px-divided editorial directory */}
+        <div className="divide-y divide-zinc-800/80">
+          {visibleCategories.map((category) => (
+            <div
+              key={category.title.en}
+              className="py-6 sm:py-7 first:pt-2 last:pb-0 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-10 items-baseline"
+            >
+              <div className="lg:col-span-4 flex items-center justify-between gap-3">
+                <h3 className="flex items-center gap-2.5 text-[length:var(--text-body)] font-semibold text-white">
+                  {getIcon(category.iconName)}
+                  <span>{category.title[language]}</span>
+                </h3>
+                <span className="text-[length:var(--text-sm)] text-zinc-400 tabular-nums">
+                  {category.skills.length}
+                </span>
               </div>
-            );
-          })}
+
+              <ul className="lg:col-span-8 flex flex-wrap gap-x-5 gap-y-2.5">
+                {category.skills.map((skill) => (
+                  <li
+                    key={skill}
+                    className="inline-flex items-center gap-2 text-[length:var(--text-body)] text-zinc-300"
+                  >
+                    <TechIcon name={skill} className="w-4 h-4 text-zinc-400 shrink-0" />
+                    <span>{skill}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
       </div>
     </section>
   );
 }
-

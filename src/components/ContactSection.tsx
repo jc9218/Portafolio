@@ -3,14 +3,7 @@
 import React from "react";
 import { useLanguage } from "@/context/LanguageContext";
 import { PORTFOLIO_DATA } from "@/data/portfolio";
-import {
-  Mail,
-  Copy,
-  Check,
-  ArrowUpRight,
-  Printer,
-  Clock,
-} from "lucide-react";
+import { Mail, Copy, Check, ArrowUpRight, Printer } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "@/components/Icons";
 import { useClipboard } from "@/hooks/useClipboard";
 import { SectionHeader } from "@/components/ui/SectionHeader";
@@ -32,86 +25,68 @@ export default function ContactSection() {
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="no-print scroll-mt-20 py-16 sm:py-20"
+      className="no-print scroll-mt-20 py-16 sm:py-24"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 sm:mb-12">
-          <SectionHeader
-            kicker={`06 // ${language === "es" ? "Contacto & Redes" : "Contact & Links"}`}
-            headingId="contact-heading"
-            title={language === "es" ? "Contacto" : "Get in Touch"}
-            description={
-              language === "es"
-                ? "Si estás evaluando mi perfil para roles de Fullstack Developer o Technical Lead, puedes escribirme directamente por correo electrónico o conectar a través de mis redes profesionales."
-                : "If you are evaluating my profile for Fullstack Developer or Technical Lead positions, feel free to reach out directly via email or connect through my professional profiles."
-            }
-            className="max-w-2xl"
-          />
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          <div className="lg:col-span-7">
+            <SectionHeader
+              headingId="contact-heading"
+              title={language === "es" ? "Contacto" : "Get in touch"}
+              description={
+                language === "es"
+                  ? "Si estás evaluando mi perfil para roles de Fullstack Developer o Technical Lead, puedes escribirme directamente por correo electrónico o conectar en mis perfiles profesionales."
+                  : "If you are evaluating my profile for Fullstack Developer or Technical Lead positions, reach out directly via email or connect through my professional profiles."
+              }
+              className="max-w-2xl mb-6"
+            />
 
-          {/* Quick Recruiter Bar */}
-          <div className="flex flex-wrap items-center gap-2.5 shrink-0">
-            <span className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-zinc-900/80 border border-zinc-800 text-xs font-mono text-zinc-300">
-              <Clock className="w-3.5 h-3.5 text-emerald-400" aria-hidden="true" />
-              <span>{language === "es" ? "Respuesta < 24h • UTC-5" : "Reply < 24h • UTC-5"}</span>
-            </span>
-            <button
-              type="button"
-              onClick={handlePrintCv}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-xs font-medium text-zinc-200 hover:text-white transition-colors cursor-pointer min-h-[44px]"
-            >
-              <Printer className="w-3.5 h-3.5 text-emerald-400" aria-hidden="true" />
-              <span>{language === "es" ? "Guardar / Imprimir CV" : "Save / Print CV"}</span>
-            </button>
-          </div>
-        </div>
+            <p className="text-[length:var(--text-sm)] text-zinc-400 mb-7 tabular-nums">
+              {language === "es"
+                ? `${personal.email} · Respuesta en menos de 24h (UTC-5)`
+                : `${personal.email} · Reply within 24h (UTC-5)`}
+            </p>
 
-        {/* 3 Contact Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
-          {/* Email Card (Primary Contact Method) */}
-          <div className="card-elevated p-5 sm:p-6 rounded-2xl border border-emerald-500/30 flex flex-col justify-between">
-            <div>
-              <div className="flex items-center justify-between mb-4">
-                <div className="p-2.5 rounded-lg bg-zinc-900 border border-zinc-800 text-emerald-400">
-                  <Mail className="w-5 h-5" aria-hidden="true" />
-                </div>
-                <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/25 text-emerald-300">
-                  {language === "es" ? "Principal" : "Primary"}
-                </span>
-              </div>
-              <h3 className="text-base font-semibold text-white mb-1">
-                {language === "es" ? "Correo Electrónico" : "Direct Email"}
-              </h3>
-              <p className="text-xs text-zinc-400 font-mono mb-4 break-all">
-                {personal.email}
-              </p>
-            </div>
-
-            <div className="flex items-center gap-2 pt-4 border-t border-zinc-800/80">
+            {/* Single Primary CTA + compact copy button */}
+            <div className="flex flex-wrap items-center gap-4">
               <a
                 href={`mailto:${personal.email}`}
-                className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-zinc-950 text-xs font-semibold transition-colors min-h-[44px]"
+                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-[var(--accent)] hover:bg-[var(--accent-soft)] text-[var(--accent-contrast)] text-sm font-semibold transition-colors duration-150 shadow-sm min-h-[44px]"
               >
-                <span>{language === "es" ? "Escribir" : "Send Email"}</span>
-                <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                <Mail className="w-4 h-4" aria-hidden="true" />
+                <span>{language === "es" ? "Escribir por correo" : "Send email"}</span>
+                <ArrowUpRight className="w-4 h-4 opacity-80" aria-hidden="true" />
               </a>
+
               <button
                 type="button"
                 onClick={handleCopyEmail}
-                className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 border border-zinc-700/60 text-xs font-mono text-zinc-300 hover:text-white transition-colors cursor-pointer min-h-[44px] min-w-[44px]"
-                title={language === "es" ? "Copiar correo" : "Copy email"}
-                aria-label={language === "es" ? "Copiar correo electrónico al portapapeles" : "Copy email address to clipboard"}
+                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-[#11131a] hover:bg-zinc-900 border border-zinc-800 text-[length:var(--text-sm)] text-zinc-300 hover:text-white transition-colors duration-150 cursor-pointer min-h-[44px]"
+                aria-label={
+                  language === "es"
+                    ? "Copiar correo electrónico al portapapeles"
+                    : "Copy email address to clipboard"
+                }
               >
                 {copiedEmail ? (
                   <>
-                    <Check className="w-3.5 h-3.5 text-emerald-400" aria-hidden="true" />
-                    <span className="text-emerald-400">{language === "es" ? "Copiado" : "Copied"}</span>
+                    <Check className="w-4 h-4 text-[var(--accent-soft)]" aria-hidden="true" />
+                    <span className="text-[var(--accent-soft)] font-medium">
+                      {language === "es" ? "Copiado" : "Copied"}
+                    </span>
                   </>
                 ) : copyError ? (
-                  <span className="text-amber-300">{language === "es" ? "Error" : "Failed"}</span>
+                  <span className="text-amber-300">
+                    {language === "es" ? "No se pudo copiar" : "Copy failed"}
+                  </span>
                 ) : (
-                  <Copy className="w-3.5 h-3.5" aria-hidden="true" />
+                  <>
+                    <Copy className="w-4 h-4 text-zinc-400" aria-hidden="true" />
+                    <span>{language === "es" ? "Copiar correo" : "Copy email"}</span>
+                  </>
                 )}
               </button>
+
               <span role="status" aria-live="polite" className="sr-only">
                 {copiedEmail
                   ? language === "es"
@@ -126,72 +101,45 @@ export default function ContactSection() {
             </div>
           </div>
 
-          {/* LinkedIn Card */}
-          <div className="card-elevated p-5 sm:p-6 rounded-2xl border border-zinc-800/90 hover:border-zinc-700/90 transition-colors flex flex-col justify-between">
-            <div>
-              <div className="flex items-center justify-between mb-4">
-                <div className="p-2.5 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-200">
-                  <LinkedinIcon className="w-5 h-5" />
-                </div>
-                <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-zinc-950 border border-zinc-800 text-zinc-400">
-                  {language === "es" ? "Red Profesional" : "Network"}
-                </span>
-              </div>
-              <h3 className="text-base font-semibold text-white mb-1">
-                LinkedIn
-              </h3>
-              <p className="text-xs text-zinc-400 leading-relaxed mb-4">
-                {language === "es"
-                  ? "Trayectoria profesional completa, experiencia corporativa y red de contactos."
-                  : "Comprehensive professional trajectory, corporate track, and career background."}
-              </p>
-            </div>
+          {/* Direct Links Ledger */}
+          <div className="lg:col-span-5 divide-y divide-zinc-800/80 border-t border-b border-zinc-800/80">
+            <a
+              href={personal.linkedin}
+              target="_blank"
+              rel="me noopener noreferrer"
+              className="flex items-center justify-between gap-4 py-4 group text-[length:var(--text-body)] text-zinc-200 hover:text-white transition-colors duration-150"
+            >
+              <span className="flex items-center gap-3 font-medium">
+                <LinkedinIcon className="w-4 h-4 text-zinc-400 group-hover:text-[var(--accent-soft)] transition-colors duration-150" />
+                <span>LinkedIn</span>
+              </span>
+              <ArrowUpRight className="w-4 h-4 text-zinc-400 group-hover:text-white transition-colors duration-150" aria-hidden="true" />
+            </a>
 
-            <div className="pt-4 border-t border-zinc-800/80">
-              <a
-                href={personal.linkedin}
-                target="_blank"
-                rel="me noopener noreferrer"
-                className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-zinc-800 hover:bg-zinc-700 border border-zinc-700/80 text-zinc-200 hover:text-white text-xs font-medium transition-colors"
-              >
-                <span>{language === "es" ? "Ver Perfil en LinkedIn" : "View LinkedIn Profile"}</span>
-                <ArrowUpRight className="w-3.5 h-3.5 text-zinc-400" aria-hidden="true" />
-              </a>
-            </div>
-          </div>
+            <a
+              href={personal.github}
+              target="_blank"
+              rel="me noopener noreferrer"
+              className="flex items-center justify-between gap-4 py-4 group text-[length:var(--text-body)] text-zinc-200 hover:text-white transition-colors duration-150"
+            >
+              <span className="flex items-center gap-3 font-medium">
+                <GithubIcon className="w-4 h-4 text-zinc-400 group-hover:text-[var(--accent-soft)] transition-colors duration-150" />
+                <span>GitHub</span>
+              </span>
+              <ArrowUpRight className="w-4 h-4 text-zinc-400 group-hover:text-white transition-colors duration-150" aria-hidden="true" />
+            </a>
 
-          {/* GitHub Card */}
-          <div className="card-elevated p-5 sm:p-6 rounded-2xl border border-zinc-800/90 hover:border-zinc-700/90 transition-colors flex flex-col justify-between">
-            <div>
-              <div className="flex items-center justify-between mb-4">
-                <div className="p-2.5 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-200">
-                  <GithubIcon className="w-5 h-5" />
-                </div>
-                <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-zinc-950 border border-zinc-800 text-zinc-400">
-                  {language === "es" ? "Código" : "Code"}
-                </span>
-              </div>
-              <h3 className="text-base font-semibold text-white mb-1">
-                GitHub
-              </h3>
-              <p className="text-xs text-zinc-400 leading-relaxed mb-4">
-                {language === "es"
-                  ? "Repositorios de código, proyectos personales, experimentación y contribuciones técnicas."
-                  : "Source code repositories, personal projects, experiments, and technical contributions."}
-              </p>
-            </div>
-
-            <div className="pt-4 border-t border-zinc-800/80">
-              <a
-                href={personal.github}
-                target="_blank"
-                rel="me noopener noreferrer"
-                className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-zinc-800 hover:bg-zinc-700 border border-zinc-700/80 text-zinc-200 hover:text-white text-xs font-medium transition-colors"
-              >
-                <span>{language === "es" ? "Ver Perfil en GitHub" : "View GitHub Profile"}</span>
-                <ArrowUpRight className="w-3.5 h-3.5 text-zinc-400" aria-hidden="true" />
-              </a>
-            </div>
+            <button
+              type="button"
+              onClick={handlePrintCv}
+              className="w-full flex items-center justify-between gap-4 py-4 group text-[length:var(--text-body)] text-zinc-200 hover:text-white transition-colors duration-150 cursor-pointer text-left"
+            >
+              <span className="flex items-center gap-3 font-medium">
+                <Printer className="w-4 h-4 text-[var(--accent-soft)]" aria-hidden="true" />
+                <span>{language === "es" ? "Guardar o imprimir CV" : "Save or print CV"}</span>
+              </span>
+              <ArrowUpRight className="w-4 h-4 text-zinc-400 group-hover:text-white transition-colors duration-150" aria-hidden="true" />
+            </button>
           </div>
         </div>
       </div>

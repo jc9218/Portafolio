@@ -2,14 +2,12 @@
 
 import React, { useState, useEffect } from "react";
 import { useLanguage } from "@/context/LanguageContext";
-import { PORTFOLIO_DATA } from "@/data/portfolio";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 import Logo from "@/components/Logo";
 import { LanguageSwitcher } from "@/components/ui/LanguageSwitcher";
 
 export default function Navbar() {
   const { language } = useLanguage();
-  const { personal } = PORTFOLIO_DATA;
   const [scrolled, setScrolled] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
   const [activeSection, setActiveSection] = useState<string>("");
@@ -76,37 +74,32 @@ export default function Navbar() {
   return (
     <>
       <header
-        className={`no-print fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        className={`no-print fixed top-0 left-0 right-0 z-50 transition-[background-color,border-color,box-shadow] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] ${
           scrolled
-            ? "bg-[#090a0f]/90 backdrop-blur-xl border-b border-zinc-800/80 shadow-[0_8px_30px_rgba(0,0,0,0.45)]"
+            ? "bg-[#090a0f]/92 backdrop-blur-xl border-b border-zinc-800/80 shadow-[0_8px_30px_rgba(0,0,0,0.45)]"
             : "bg-transparent border-b border-transparent"
         }`}
       >
         {/* Reading Progress Bar */}
         <div
           aria-hidden="true"
-          className="absolute bottom-0 left-0 h-[2px] bg-gradient-to-r from-emerald-500/80 via-emerald-400 to-emerald-300 transition-[width] duration-150 ease-out"
+          className="absolute bottom-0 left-0 h-[2px] bg-[var(--accent)] transition-[width,opacity] duration-150 ease-out"
           style={{ width: `${scrollProgress}%`, opacity: scrolled ? 1 : 0 }}
         />
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-18 flex items-center justify-between">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-18 flex items-center justify-between gap-6">
           {/* Brand */}
-          <a href="#" className="flex items-center gap-2.5 sm:gap-3 group min-w-0">
-            <Logo className="w-8 h-8 shrink-0 group-hover:scale-105 transition-transform" />
-            <div className="flex flex-col min-w-0">
-              <span className="font-medium text-zinc-100 tracking-tight text-xs sm:text-sm group-hover:text-white transition-colors truncate">
-                Juan Camilo López
-              </span>
-              <span className="text-[10px] sm:text-[11px] text-zinc-400 truncate hidden sm:block">
-                {personal.title[language]}
-              </span>
-            </div>
+          <a href="#" className="flex items-center gap-2 sm:gap-3 group min-w-0">
+            <Logo className="w-7 h-7 sm:w-8 sm:h-8 shrink-0 group-hover:scale-105 transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]" />
+            <span className="font-semibold text-white tracking-tight text-[15px] sm:text-lg group-hover:text-[var(--accent-soft)] transition-colors duration-200 truncate">
+              Juan Camilo López
+            </span>
           </a>
 
           {/* Desktop Nav */}
           <nav
             aria-label={language === "es" ? "Navegación principal" : "Primary navigation"}
-            className="hidden md:flex items-center gap-6"
+            className="hidden md:flex items-center gap-7"
           >
             {navLinks.map((link) => {
               const isActive = activeSection === link.href;
@@ -115,9 +108,9 @@ export default function Navbar() {
                   key={link.href}
                   href={link.href}
                   aria-current={isActive ? "location" : undefined}
-                  className={`relative py-1 text-xs tracking-wide font-medium transition-colors ${
+                  className={`relative py-1 text-sm font-medium transition-colors duration-150 ${
                     isActive
-                      ? "text-emerald-400"
+                      ? "text-[var(--accent-soft)]"
                       : "text-zinc-400 hover:text-zinc-100"
                   }`}
                 >
@@ -125,7 +118,7 @@ export default function Navbar() {
                   {isActive && (
                     <span
                       aria-hidden="true"
-                      className="absolute -bottom-0.5 left-0 right-0 h-px bg-emerald-400/80 rounded-full"
+                      className="absolute -bottom-0.5 left-0 right-0 h-px bg-[var(--accent-soft)] rounded-full"
                     />
                   )}
                 </a>
@@ -134,17 +127,17 @@ export default function Navbar() {
           </nav>
 
           {/* Actions */}
-          <div className="hidden md:flex items-center gap-3">
+          <div className="hidden md:flex items-center gap-3 shrink-0">
             <LanguageSwitcher />
 
             {/* Contact CTA Button */}
             <a
               href="#contact"
               aria-current={activeSection === "#contact" ? "location" : undefined}
-              className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-semibold text-xs transition-colors shadow-sm"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[var(--accent)] hover:bg-[var(--accent-soft)] text-[var(--accent-contrast)] font-semibold text-sm transition-colors duration-150 shadow-sm"
             >
               <span>{language === "es" ? "Contacto" : "Contact"}</span>
-              <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+              <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
             </a>
           </div>
 

@@ -1,15 +1,14 @@
 "use client";
 
 import React, { useState } from "react";
-import { Calendar, ChevronDown, ChevronUp, Layers } from "lucide-react";
-import { TechIcon } from "@/components/TechIcon";
+import { ChevronDown, ChevronUp } from "lucide-react";
 import { ExperienceCardProps } from "./types";
 import { ProjectExperienceItem } from "./ProjectExperienceItem";
 
 /**
  * Single Responsibility Principle (SRP) & Interface Segregation Principle (ISP):
- * Renders an individual career trajectory milestone, including organizational details,
- * narrative summary, enterprise project deliverables, and technology stack.
+ * Renders an individual career milestone in an asymmetric 2-column editorial split,
+ * eliminating nested card cages and duplicate stack pill rows.
  */
 export function ExperienceCard({
   experience,
@@ -26,56 +25,39 @@ export function ExperienceCard({
   const projectCount = experience.projects.length;
 
   return (
-    <div className="relative pl-5 sm:pl-8 group">
-      {/* Timeline node marker */}
-      <div className="absolute -left-[5px] top-2.5 w-2.5 h-2.5 rounded-full bg-zinc-600 group-hover:bg-emerald-400 transition-colors" />
+    <article className="py-10 sm:py-12 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-start">
+      {/* Left Column: Organization, Role, Period & Location */}
+      <div className="lg:col-span-4 lg:sticky lg:top-24">
+        <h3 className="text-[length:var(--text-body)] font-bold text-white mb-1">
+          {experience.company}
+        </h3>
+        <p className="text-[length:var(--text-body)] font-medium text-emerald-400 mb-2">
+          {experience.role[language]}
+        </p>
+        <p className="text-[length:var(--text-sm)] text-zinc-400 tabular-nums">
+          {experience.period[language]} · {locationText}
+        </p>
+      </div>
 
-      {/* Career Role Card */}
-      <article className="card-elevated p-4 sm:p-7 rounded-2xl border border-zinc-800/90 hover:border-zinc-700/90 transition-colors">
-        {/* Top Bar: Company, Location, Role, Period */}
-        <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 mb-3">
-          <div>
-            <div className="flex flex-wrap items-center gap-2 mb-0.5">
-              <h3 className="text-lg sm:text-xl font-bold text-white">
-                {experience.company}
-              </h3>
-              <span className="text-xs text-zinc-400 font-mono">
-                ({locationText})
-              </span>
-            </div>
-            <p className="text-sm font-medium text-emerald-400">
-              {experience.role[language]}
-            </p>
-          </div>
-
-          <div className="flex items-center gap-1.5 text-xs font-mono text-zinc-400 shrink-0">
-            <Calendar className="w-3.5 h-3.5 text-zinc-500" aria-hidden="true" />
-            <span>{experience.period[language]}</span>
-          </div>
-        </div>
-
-        {/* Executive Summary */}
-        <p className="text-sm text-zinc-300 leading-relaxed mb-5">
+      {/* Right Column: Summary & Deliverables */}
+      <div className="lg:col-span-8">
+        <p className="text-[length:var(--text-body)] text-zinc-300 leading-relaxed max-w-[65ch] mb-6">
           {experience.summary[language]}
         </p>
 
-        {/* Enterprise Client Projects & Case Studies */}
         {projectCount > 0 && (
-          <div className="pt-4 border-t border-zinc-800/90">
+          <div>
             {!defaultExpanded && (
               <button
                 type="button"
                 onClick={() => setProjectsExpanded((prev) => !prev)}
                 aria-expanded={projectsExpanded}
-                className="no-print w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-lg bg-zinc-950/70 hover:bg-zinc-900 border border-zinc-800 text-xs font-mono text-zinc-300 hover:text-white transition-colors cursor-pointer"
+                className="no-print inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-[#11131a] hover:bg-zinc-900 border border-zinc-800 text-[length:var(--text-sm)] font-medium text-zinc-200 hover:text-white transition-colors duration-150 cursor-pointer min-h-[44px]"
               >
-                <span className="flex items-center gap-2">
-                  <Layers className="w-3.5 h-3.5 text-emerald-400" aria-hidden="true" />
-                  <span>
-                    {language === "es"
-                      ? `${projectsExpanded ? "Ocultar" : "Ver"} ${projectCount} ${projectCount === 1 ? "proyecto clave" : "proyectos clave"}`
-                      : `${projectsExpanded ? "Hide" : "View"} ${projectCount} key ${projectCount === 1 ? "project" : "projects"}`}
-                  </span>
+                <span>
+                  {language === "es"
+                    ? `${projectsExpanded ? "Ocultar" : "Ver"} ${projectCount} ${projectCount === 1 ? "proyecto clave" : "proyectos clave"}`
+                    : `${projectsExpanded ? "Hide" : "View"} ${projectCount} key ${projectCount === 1 ? "project" : "projects"}`}
                 </span>
                 {projectsExpanded ? (
                   <ChevronUp className="w-4 h-4 text-zinc-400" aria-hidden="true" />
@@ -86,7 +68,7 @@ export function ExperienceCard({
             )}
 
             <div
-              className={`space-y-4 ${!defaultExpanded ? "mt-4" : ""} ${
+              className={`divide-y divide-zinc-800/70 ${!defaultExpanded ? "mt-6" : ""} ${
                 projectsExpanded ? "block" : "hidden print:block"
               }`}
             >
@@ -100,24 +82,7 @@ export function ExperienceCard({
             </div>
           </div>
         )}
-
-        {/* Overall Company Tech Stack */}
-        <div className="mt-5 pt-3.5 border-t border-zinc-800/90 flex flex-wrap items-center gap-1.5">
-          <span className="text-xs text-zinc-400 font-mono mr-1">
-            Stack:
-          </span>
-          {experience.technologies.map((tech) => (
-            <span
-              key={tech}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-zinc-900 border border-zinc-800 text-xs text-zinc-300 font-mono"
-            >
-              <TechIcon name={tech} className="w-3.5 h-3.5 text-zinc-400 shrink-0" />
-              <span>{tech}</span>
-            </span>
-          ))}
-        </div>
-      </article>
-    </div>
+      </div>
+    </article>
   );
 }
-

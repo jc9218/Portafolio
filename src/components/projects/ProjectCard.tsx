@@ -7,33 +7,29 @@ import { ProjectPreview } from "./previews/registry";
 
 /**
  * Single Responsibility Principle (SRP) & Interface Segregation Principle (ISP):
- * Encapsulates the presentation structure of an individual personal project showcase card.
- * Delegates specialized concerns (CTAs, previews, features, tech stack) to focused subcomponents.
+ * Encapsulates the presentation structure of an individual personal project showcase
+ * with alternating asymmetric splits and zero decorative badge clutter.
  */
-export function ProjectCard({ project, language }: ProjectCardProps) {
+export function ProjectCard({ project, language, reversed = false }: ProjectCardProps) {
   return (
     <article
-      className="card-elevated p-4.5 sm:p-8 rounded-2xl border border-zinc-800/90 hover:border-zinc-700/90 transition-colors"
+      className="py-12 sm:py-16 first:pt-10 last:pb-2"
       aria-labelledby={`project-title-${project.id}`}
     >
-      {/* Header row: Title, Badge and CTAs */}
-      <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-3 mb-4">
+      {/* Header row: Title & Actions */}
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
         <div>
-          <div className="flex items-center gap-2 mb-1">
-            <span className="w-2 h-2 rounded-full bg-emerald-500" />
-            <span className="text-xs font-mono text-zinc-400">
-              {project.badge[language]}
-            </span>
-          </div>
           <h3
             id={`project-title-${project.id}`}
-            className="text-xl sm:text-3xl font-bold text-white tracking-tight"
+            className="text-[length:var(--text-heading)] font-bold text-white tracking-[-0.025em] leading-[1.15]"
           >
             {project.name}
           </h3>
+          <p className="text-[length:var(--text-body)] text-zinc-300 font-medium max-w-[65ch] mt-2">
+            {project.tagline[language]}
+          </p>
         </div>
 
-        {/* Action CTAs (Repo on left, Visit App on right) */}
         <ProjectActions
           githubUrl={project.githubUrl}
           liveUrl={project.liveUrl}
@@ -42,44 +38,27 @@ export function ProjectCard({ project, language }: ProjectCardProps) {
         />
       </div>
 
-      {/* Tagline */}
-      <p className="text-sm sm:text-base text-zinc-300 font-medium mb-6">
-        {project.tagline[language]}
-      </p>
-
-      {/* Two Column details: Narrative & Architecture Preview Widget */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-6">
-        <div className="lg:col-span-7 space-y-4 text-sm text-zinc-300 leading-relaxed">
-          <div>
-            <h4 className="text-xs uppercase tracking-wider text-zinc-400 font-mono mb-1">
-              {language === "es" ? "Utilidad & Propósito:" : "Utility & Purpose:"}
-            </h4>
-            <p className="text-zinc-300">
-              {project.utility[language]}
-            </p>
-          </div>
-
-          <div>
-            <h4 className="text-xs uppercase tracking-wider text-zinc-400 font-mono mb-1">
-              {language === "es" ? "Enfoque Arquitectónico:" : "Architecture Approach:"}
-            </h4>
-            <p className="text-zinc-400">
-              {project.description[language]}
-            </p>
-          </div>
+      {/* Alternating 12-column split: Narrative & Domain Visual */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start mb-8">
+        <div
+          className={`lg:col-span-7 space-y-4 text-[length:var(--text-body)] text-zinc-400 leading-relaxed max-w-[65ch] ${
+            reversed ? "lg:order-2" : "lg:order-1"
+          }`}
+        >
+          <p className="text-zinc-300">{project.utility[language]}</p>
+          <p>{project.description[language]}</p>
         </div>
 
-        {/* Dynamic Project Preview Widget resolved via OCP Registry */}
-        <ProjectPreview projectId={project.id} language={language} />
+        <div className={`lg:col-span-5 ${reversed ? "lg:order-1" : "lg:order-2"}`}>
+          <ProjectPreview projectId={project.id} language={language} />
+        </div>
       </div>
 
-      {/* Key Capabilities */}
       <ProjectFeatures
         features={project.features[language]}
         language={language}
       />
 
-      {/* Tech Stack */}
       <ProjectTechStack technologies={project.technologies} />
     </article>
   );

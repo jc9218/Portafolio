@@ -16,9 +16,6 @@ export default function NotFound() {
         <LanguageSwitcher compactMobile />
       </div>
       <Logo className="w-12 h-12 mb-6" />
-      <p className="text-xs font-mono text-emerald-500 uppercase tracking-widest mb-2">
-        404 // {language === "es" ? "Página no encontrada" : "Page Not Found"}
-      </p>
       <h1 className="text-3xl sm:text-4xl font-bold text-white tracking-tight mb-3">
         {language === "es"
           ? "Esta ruta no existe"

@@ -18,6 +18,7 @@ interface ProjectPreviewWidgetProps {
   icon: React.ReactNode;
   title: string;
   status: string;
+  visual?: React.ReactNode;
   metrics: PreviewMetricBox[];
   details: PreviewDetailRow[];
 }
@@ -26,28 +27,28 @@ export function ProjectPreviewWidget({
   icon,
   title,
   status,
+  visual,
   metrics,
   details,
 }: ProjectPreviewWidgetProps) {
   return (
-    <div className="lg:col-span-5 p-3.5 sm:p-5 rounded-lg bg-zinc-950/80 border border-zinc-800 font-mono">
-      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-zinc-400 border-b border-zinc-800/80 pb-2.5 mb-3">
-        <span className="flex items-center gap-1.5 text-zinc-200 font-medium">
+    <div className="p-5 sm:p-6 rounded-xl bg-[#11131a] border border-zinc-800/90">
+      <div className="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-zinc-800/80">
+        <span className="flex items-center gap-2 text-[length:var(--text-body)] text-zinc-100 font-semibold">
           {icon}
           <span>{title}</span>
         </span>
-        <span className="text-[11px] text-emerald-400 font-semibold">
+        <span className="text-[length:var(--text-sm)] text-emerald-400 font-medium tabular-nums">
           {status}
         </span>
       </div>
 
-      <div className="grid grid-cols-3 gap-1.5 sm:gap-2 mb-3 text-center">
+      {visual && <div className="mb-4">{visual}</div>}
+
+      <div className="grid grid-cols-3 divide-x divide-zinc-800/80 border-y border-zinc-800/80 py-3 mb-4 text-center">
         {metrics.map((m) => (
-          <div
-            key={m.label}
-            className="p-2 sm:p-2.5 rounded-md bg-zinc-900 border border-zinc-800 min-w-0"
-          >
-            <div className="text-[9px] sm:text-[10px] text-zinc-400">
+          <div key={m.label} className="px-2 min-w-0">
+            <div className="text-[length:var(--text-sm)] text-zinc-400 truncate">
               {m.shortLabel ? (
                 <>
                   <span className="sm:hidden">{m.shortLabel}</span>
@@ -58,30 +59,32 @@ export function ProjectPreviewWidget({
               )}
             </div>
             <div
-              className={`text-base sm:text-lg font-semibold mt-0.5 ${
-                m.highlight ? "text-emerald-400" : "text-zinc-100"
+              className={`text-[length:var(--text-body)] font-bold tabular-nums mt-0.5 ${
+                m.highlight ? "text-emerald-400" : "text-white"
               }`}
             >
               {m.value}
             </div>
-            <div className="text-[10px] text-zinc-400">{m.sublabel}</div>
+            <div className="text-[length:var(--text-sm)] text-zinc-400 truncate">
+              {m.sublabel}
+            </div>
           </div>
         ))}
       </div>
 
-      <div className="space-y-1 text-[11px] sm:text-xs text-zinc-300">
+      <dl className="divide-y divide-zinc-800/60 text-[length:var(--text-sm)]">
         {details.map((row) => (
           <div
             key={row.label}
-            className="flex flex-col sm:flex-row sm:justify-between sm:items-center py-1 border-t border-zinc-900 gap-0.5"
+            className="flex flex-col sm:flex-row sm:justify-between sm:items-center py-2 first:pt-0 last:pb-0 gap-0.5"
           >
-            <span className="text-zinc-400">{row.label}</span>
-            <span className={`text-zinc-200 ${row.bold ? "font-medium" : ""}`}>
+            <dt className="text-zinc-400">{row.label}</dt>
+            <dd className={`text-zinc-200 ${row.bold ? "font-semibold" : ""}`}>
               {row.value}
-            </span>
+            </dd>
           </div>
         ))}
-      </div>
+      </dl>
     </div>
   );
 }

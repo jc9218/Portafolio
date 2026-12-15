@@ -16,9 +16,6 @@ export default function GlobalError({
   return (
     <html lang="es" className="dark">
       <body className="min-h-screen bg-[#090a0f] text-zinc-100 antialiased flex flex-col items-center justify-center px-4 text-center font-sans">
-        <p className="text-xs font-mono text-emerald-500 uppercase tracking-widest mb-2">
-          500 // Critical Error
-        </p>
         <h1 className="text-3xl font-bold text-white tracking-tight mb-3">
           Ocurrió un error crítico / Critical Error
         </h1>

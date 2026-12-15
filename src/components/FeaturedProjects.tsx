@@ -9,7 +9,7 @@ import { SectionHeader } from "./ui/SectionHeader";
 /**
  * Single Responsibility Principle (SRP):
  * Orchestrates the "Featured Projects" section layout and renders the list of
- * personal projects by delegating presentation to the modular ProjectCard component.
+ * personal projects separated by clean 1px editorial dividers.
  */
 export default function FeaturedProjects() {
   const { language } = useLanguage();
@@ -21,13 +21,12 @@ export default function FeaturedProjects() {
     <section
       id="projects"
       aria-labelledby="projects-heading"
-      className="scroll-mt-20 py-16 sm:py-20 border-b border-zinc-800/80"
+      className="scroll-mt-20 py-16 sm:py-24 border-b border-zinc-800/80"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeader
-          kicker={`02 // ${language === "es" ? "Proyectos Destacados" : "Featured Projects"}`}
           headingId="projects-heading"
-          title={language === "es" ? "Proyectos Personales" : "Personal Projects"}
+          title={language === "es" ? "Proyectos personales" : "Personal projects"}
           description={
             language === "es"
               ? "Desarrollo independiente de sistemas complejos integrando modelos matemáticos de rendimiento, procesamiento de telemetría y arquitecturas modernas."
@@ -35,13 +34,13 @@ export default function FeaturedProjects() {
           }
         />
 
-        {/* Projects Showcase List */}
-        <div className="space-y-8 sm:space-y-10">
-          {personalProjects.map((project) => (
+        <div className="divide-y divide-zinc-800/80 border-t border-zinc-800/80">
+          {personalProjects.map((project, index) => (
             <ProjectCard
               key={project.id}
               project={project}
               language={language}
+              reversed={index % 2 === 1}
             />
           ))}
         </div>

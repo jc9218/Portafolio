@@ -28,4 +28,5 @@ export interface ProjectTechStackProps {
 export interface ProjectCardProps {
   project: PersonalProject;
   language: Language;
+  reversed?: boolean;
 }

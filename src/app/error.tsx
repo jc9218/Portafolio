@@ -22,9 +22,6 @@ export default function ErrorPage({
   return (
     <div className="min-h-screen bg-[#090a0f] text-zinc-100 flex flex-col items-center justify-center px-4 text-center">
       <Logo className="w-12 h-12 mb-6" />
-      <p className="text-xs font-mono text-emerald-500 uppercase tracking-widest mb-2">
-        500 // {language === "es" ? "Error inesperado" : "Unexpected Error"}
-      </p>
       <h1 className="text-3xl sm:text-4xl font-bold text-white tracking-tight mb-3">
         {language === "es"
           ? "Algo salió mal al cargar esta vista"
