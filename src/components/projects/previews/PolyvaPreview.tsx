@@ -11,7 +11,7 @@ import { ProjectPreviewWidget } from "./ProjectPreviewWidget";
 export function PolyvaPreview({ language }: ProjectPreviewProps) {
   return (
     <ProjectPreviewWidget
-      icon={<Sparkles className="w-4 h-4 text-emerald-400" aria-hidden="true" />}
+      icon={<Sparkles className="w-4 h-4 text-[var(--accent-soft)]" aria-hidden="true" />}
       title={language === "es" ? "Tutor conversacional IA" : "AI conversational tutor"}
       status="FSRS"
       visual={
@@ -30,14 +30,14 @@ export function PolyvaPreview({ language }: ProjectPreviewProps) {
           <path
             d="M 6 16 Q 42 22 68 44 L 68 14 Q 112 18 148 34 L 148 12 Q 204 15 244 26 L 244 10 Q 282 12 314 16"
             fill="none"
-            stroke="#34d399"
+            stroke="var(--accent-soft)"
             strokeWidth="2"
             strokeLinecap="round"
             strokeLinejoin="round"
           />
-          <circle cx="68" cy="14" r="3" fill="#34d399" />
-          <circle cx="148" cy="12" r="3" fill="#34d399" />
-          <circle cx="244" cy="10" r="3" fill="#34d399" />
+          <circle cx="68" cy="14" r="3" fill="var(--accent-soft)" />
+          <circle cx="148" cy="12" r="3" fill="var(--accent-soft)" />
+          <circle cx="244" cy="10" r="3" fill="var(--accent-soft)" />
         </svg>
       }
       metrics={[

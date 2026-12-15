@@ -31,7 +31,7 @@ export function ExperienceCard({
         <h3 className="text-[length:var(--text-body)] font-bold text-white mb-1">
           {experience.company}
         </h3>
-        <p className="text-[length:var(--text-body)] font-medium text-emerald-400 mb-2">
+        <p className="text-[length:var(--text-body)] font-medium text-[var(--accent-soft)] mb-2">
           {experience.role[language]}
         </p>
         <p className="text-[length:var(--text-sm)] text-zinc-400 tabular-nums">

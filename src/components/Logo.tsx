@@ -21,7 +21,7 @@ export default function Logo({
       <path
         d="M 51.5 19.7 L 56.7 6.5 L 71.3 6.5 L 76.5 19.7 L 86.5 23.9 L 99.5 18.2 L 109.8 28.5 L 104.1 41.5 L 108.3 51.5 L 121.5 56.7 L 121.5 71.3 L 108.3 76.5 L 104.1 86.5 L 109.8 99.5 L 99.5 109.8 L 86.5 104.1 L 76.5 108.3 L 71.3 121.5 L 56.7 121.5 L 51.5 108.3 L 41.5 104.1 L 28.5 109.8 L 18.2 99.5 L 23.9 86.5 L 19.7 76.5 L 6.5 71.3 L 6.5 56.7 L 19.7 51.5 L 23.9 41.5 L 18.2 28.5 L 28.5 18.2 L 41.5 23.9 Z"
         fill="#090d16"
-        stroke="#10b981"
+        stroke="var(--accent)"
         strokeWidth="5"
         strokeLinejoin="round"
       />
@@ -30,7 +30,7 @@ export default function Logo({
       <path
         d="M 34 51 L 23 64 L 34 77"
         fill="none"
-        stroke="#10b981"
+        stroke="var(--accent)"
         strokeWidth="6"
         strokeLinecap="round"
         strokeLinejoin="round"
@@ -60,7 +60,7 @@ export default function Logo({
       <path
         d="M 94 51 L 105 64 L 94 77"
         fill="none"
-        stroke="#10b981"
+        stroke="var(--accent)"
         strokeWidth="6"
         strokeLinecap="round"
         strokeLinejoin="round"

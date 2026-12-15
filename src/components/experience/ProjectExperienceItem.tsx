@@ -32,7 +32,7 @@ export function ProjectExperienceItem({ project, language }: ProjectExperienceIt
           >
             <span
               aria-hidden="true"
-              className="mt-2.5 w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0"
+              className="mt-2.5 w-1.5 h-1.5 rounded-full bg-[var(--accent-soft)] shrink-0"
             />
             <span>{highlight}</span>
           </li>

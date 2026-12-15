@@ -11,7 +11,7 @@ import { ProjectPreviewWidget } from "./ProjectPreviewWidget";
 export function MultimodalRagPreview({ language }: ProjectPreviewProps) {
   return (
     <ProjectPreviewWidget
-      icon={<Cpu className="w-4 h-4 text-emerald-400" aria-hidden="true" />}
+      icon={<Cpu className="w-4 h-4 text-[var(--accent-soft)]" aria-hidden="true" />}
       title={language === "es" ? "Pipeline RAG multimodal" : "Multimodal RAG pipeline"}
       status={language === "es" ? "47/47 tests" : "47/47 tests"}
       visual={
@@ -27,7 +27,7 @@ export function MultimodalRagPreview({ language }: ProjectPreviewProps) {
         >
           {/* PDF spatial bounding box */}
           <rect x="8" y="10" width="64" height="52" rx="4" fill="none" stroke="#3f3f46" strokeWidth="1.5" />
-          <rect x="15" y="18" width="28" height="16" rx="2" fill="none" stroke="#34d399" strokeWidth="1.5" />
+          <rect x="15" y="18" width="28" height="16" rx="2" fill="none" stroke="var(--accent-soft)" strokeWidth="1.5" />
           <line x1="15" y1="42" x2="64" y2="42" stroke="#71717a" strokeWidth="1.5" />
           <line x1="15" y1="50" x2="54" y2="50" stroke="#71717a" strokeWidth="1.5" />
 
@@ -45,9 +45,9 @@ export function MultimodalRagPreview({ language }: ProjectPreviewProps) {
           </text>
 
           {/* Fusion connector to RRF */}
-          <path d="M 198 20 L 240 36 M 198 52 L 240 36" stroke="#34d399" strokeWidth="1.5" />
-          <rect x="240" y="22" width="72" height="28" rx="4" fill="#064e3b" fillOpacity="0.35" stroke="#34d399" strokeWidth="1.5" />
-          <text x="276" y="40" textAnchor="middle" fill="#6ee7b7" fontSize="11" fontWeight="600" fontFamily="sans-serif">
+          <path d="M 198 20 L 240 36 M 198 52 L 240 36" stroke="var(--accent-soft)" strokeWidth="1.5" />
+          <rect x="240" y="22" width="72" height="28" rx="4" fill="var(--accent-tint)" stroke="var(--accent-soft)" strokeWidth="1.5" />
+          <text x="276" y="40" textAnchor="middle" fill="var(--accent-soft)" fontSize="11" fontWeight="600" fontFamily="sans-serif">
             RRF k=60
           </text>
         </svg>

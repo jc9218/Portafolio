@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import { getSeasonalPalette } from "@/config/seasonal";
 
 export const size = {
   width: 180,
@@ -8,6 +9,8 @@ export const size = {
 export const contentType = "image/png";
 
 export default function AppleIcon() {
+  const palette = getSeasonalPalette();
+
   return new ImageResponse(
     (
       <div
@@ -19,7 +22,7 @@ export default function AppleIcon() {
           justifyContent: "center",
           backgroundColor: "#090a0f",
           borderRadius: "36px",
-          border: "4px solid #10b981",
+          border: `4px solid ${palette.accent}`,
           fontFamily: "sans-serif",
         }}
       >
@@ -34,9 +37,9 @@ export default function AppleIcon() {
             color: "#ffffff",
           }}
         >
-          <span style={{ color: "#10b981", fontSize: "52px" }}>&lt;</span>
+          <span style={{ color: palette.accent, fontSize: "52px" }}>&lt;</span>
           <span>JL</span>
-          <span style={{ color: "#10b981", fontSize: "52px" }}>&gt;</span>
+          <span style={{ color: palette.accent, fontSize: "52px" }}>&gt;</span>
         </div>
       </div>
     ),

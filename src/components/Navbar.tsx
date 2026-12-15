@@ -192,7 +192,7 @@ export default function Navbar() {
               <a
                 href="#contact"
                 onClick={() => setMobileMenuOpen(false)}
-                className="flex items-center justify-center gap-1.5 w-full min-h-[44px] py-2.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-semibold text-sm transition-colors"
+                className="flex items-center justify-center gap-1.5 w-full min-h-[44px] py-2.5 rounded-lg bg-[var(--accent)] hover:bg-[var(--accent-soft)] text-[var(--accent-contrast)] font-semibold text-sm transition-colors"
               >
                 <span>{language === "es" ? "Contacto" : "Contact"}</span>
                 <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />

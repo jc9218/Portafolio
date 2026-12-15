@@ -125,7 +125,7 @@ Portafolio/
 │   │   ├── error.tsx                # Bilingual App Router error boundary
 │   │   ├── global-error.tsx         # Root fallback error boundary
 │   │   ├── globals.css              # Tailwind CSS v4 setup & dark theme tokens
-│   │   ├── icon.svg                 # Next.js App Router icon metadata asset
+│   │   ├── icon.tsx                 # Dynamic seasonal 64x64 PNG app icon route
 │   │   ├── layout.tsx               # SEO metadata, Geist fonts, OpenGraph & LanguageProvider
 │   │   ├── manifest.ts              # Dynamic Web App Manifest route
 │   │   ├── not-found.tsx            # Branded bilingual 404 Not Found page

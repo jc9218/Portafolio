@@ -11,7 +11,7 @@ import { ProjectPreviewWidget } from "./ProjectPreviewWidget";
 export function KomTrainerPreview({ language }: ProjectPreviewProps) {
   return (
     <ProjectPreviewWidget
-      icon={<Activity className="w-4 h-4 text-emerald-400" aria-hidden="true" />}
+      icon={<Activity className="w-4 h-4 text-[var(--accent-soft)]" aria-hidden="true" />}
       title={language === "es" ? "Modelo Banister" : "Banister model"}
       status="v1.21.0"
       visual={
@@ -35,15 +35,15 @@ export function KomTrainerPreview({ language }: ProjectPreviewProps) {
             strokeWidth="1.75"
             strokeDasharray="4 3"
           />
-          {/* CTL Fitness solid emerald curve */}
+          {/* CTL Fitness solid seasonal curve */}
           <path
             d="M 4 54 C 52 50, 96 42, 148 36 C 200 30, 256 22, 316 14"
             fill="none"
-            stroke="#34d399"
+            stroke="var(--accent-soft)"
             strokeWidth="2.25"
             strokeLinecap="round"
           />
-          <circle cx="316" cy="14" r="3.5" fill="#34d399" />
+          <circle cx="316" cy="14" r="3.5" fill="var(--accent-soft)" />
         </svg>
       }
       metrics={[

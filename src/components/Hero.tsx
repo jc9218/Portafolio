@@ -80,8 +80,8 @@ export default function Hero() {
               >
                 {copied ? (
                   <>
-                    <Check className="w-4 h-4 text-emerald-400" aria-hidden="true" />
-                    <span className="text-emerald-400 font-medium">
+                    <Check className="w-4 h-4 text-[var(--accent-soft)]" aria-hidden="true" />
+                    <span className="text-[var(--accent-soft)] font-medium">
                       {language === "es" ? "Correo copiado" : "Email copied"}
                     </span>
                   </>
@@ -114,7 +114,7 @@ export default function Hero() {
                 className="inline-flex items-center gap-1.5 py-2 hover:text-white transition-colors duration-150 cursor-pointer min-h-[44px]"
                 title={language === "es" ? "Imprimir o guardar perfil como PDF" : "Print or save profile as PDF"}
               >
-                <Printer className="w-4 h-4 text-emerald-400" aria-hidden="true" />
+                <Printer className="w-4 h-4 text-[var(--accent-soft)]" aria-hidden="true" />
                 <span>{language === "es" ? "Guardar CV" : "Save CV"}</span>
               </button>
 

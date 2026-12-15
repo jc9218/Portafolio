@@ -1,5 +1,6 @@
 import { ImageResponse } from "next/og";
 import { SITE_URL } from "@/config/site";
+import { getSeasonalPalette } from "@/config/seasonal";
 
 export const alt =
   "Juan Camilo López Espitia | Desarrollador Full Stack & Líder Técnico";
@@ -14,6 +15,8 @@ export const contentType = "image/png";
 const siteHost = new URL(SITE_URL).host;
 
 export default function OpenGraphImage() {
+  const palette = getSeasonalPalette();
+
   return new ImageResponse(
     (
       <div
@@ -27,8 +30,7 @@ export default function OpenGraphImage() {
           color: "#f4f4f5",
           padding: "64px 72px",
           fontFamily: "sans-serif",
-          backgroundImage:
-            "radial-gradient(circle at 85% 15%, rgba(16, 185, 129, 0.16), transparent 45%), radial-gradient(circle at 15% 85%, rgba(16, 185, 129, 0.08), transparent 40%)",
+          backgroundImage: `radial-gradient(circle at 85% 15%, ${palette.accentTint}, transparent 45%), radial-gradient(circle at 15% 85%, ${palette.accentTint}, transparent 40%)`,
         }}
       >
         {/* Top Row: Location & Availability Badge */}
@@ -57,7 +59,7 @@ export default function OpenGraphImage() {
                 width: "10px",
                 height: "10px",
                 borderRadius: "999px",
-                backgroundColor: "#10b981",
+                backgroundColor: palette.accent,
               }}
             />
             <span>Cali, Colombia · Remoto</span>
@@ -66,7 +68,7 @@ export default function OpenGraphImage() {
           <div
             style={{
               fontSize: "20px",
-              color: "#10b981",
+              color: palette.accent,
               fontWeight: 600,
               letterSpacing: "0.06em",
             }}

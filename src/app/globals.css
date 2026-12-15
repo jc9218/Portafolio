@@ -8,6 +8,7 @@
   --muted: #a1a1aa;
   --accent: #10b981;
   --accent-soft: #34d399;
+  --accent-tint: rgba(16, 185, 129, 0.16);
   --accent-contrast: #090a0f;
   --hero-glow: rgba(16, 185, 129, 0.07);
   --hero-glow-secondary: rgba(16, 185, 129, 0.03);
@@ -20,6 +21,7 @@
 html[data-season="christmas"] {
   --accent: #d4af37;
   --accent-soft: #ebd078;
+  --accent-tint: rgba(212, 175, 55, 0.16);
   --accent-contrast: #090a0f;
   --hero-glow: rgba(212, 175, 55, 0.08);
   --hero-glow-secondary: rgba(16, 185, 129, 0.05);
@@ -28,6 +30,7 @@ html[data-season="christmas"] {
 html[data-season="new-year"] {
   --accent: #e2e8f0;
   --accent-soft: #f8fafc;
+  --accent-tint: rgba(226, 232, 240, 0.14);
   --accent-contrast: #090a0f;
   --hero-glow: rgba(243, 211, 122, 0.08);
   --hero-glow-secondary: rgba(148, 163, 184, 0.06);
@@ -36,6 +39,7 @@ html[data-season="new-year"] {
 html[data-season="autumn"] {
   --accent: #f59e0b;
   --accent-soft: #fbbf24;
+  --accent-tint: rgba(245, 158, 11, 0.16);
   --accent-contrast: #090a0f;
   --hero-glow: rgba(245, 158, 11, 0.08);
   --hero-glow-secondary: rgba(217, 119, 6, 0.04);

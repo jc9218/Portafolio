@@ -38,7 +38,7 @@ export function ProjectPreviewWidget({
           {icon}
           <span>{title}</span>
         </span>
-        <span className="text-[length:var(--text-sm)] text-emerald-400 font-medium tabular-nums">
+        <span className="text-[length:var(--text-sm)] text-[var(--accent-soft)] font-medium tabular-nums">
           {status}
         </span>
       </div>
@@ -60,7 +60,7 @@ export function ProjectPreviewWidget({
             </div>
             <div
               className={`text-[length:var(--text-body)] font-bold tabular-nums mt-0.5 ${
-                m.highlight ? "text-emerald-400" : "text-white"
+                m.highlight ? "text-[var(--accent-soft)]" : "text-white"
               }`}
             >
               {m.value}
