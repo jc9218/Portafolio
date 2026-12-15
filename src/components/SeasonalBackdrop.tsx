@@ -189,41 +189,50 @@ export function SeasonalBackdrop() {
             <path d="M 0 34 Q 104 54 122 160" />
           </svg>
 
-          {/* Rising amber & violet embers */}
-          {EMBERS.map((ember, idx) => (
-            <span
+          {/* Rising subtle Halloween bats */}
+          {EMBERS.map((bat, idx) => (
+            <svg
               key={idx}
-              className="seasonal-rise absolute bottom-0 rounded-full"
+              viewBox="0 0 32 18"
+              width={bat.size * 3.2}
+              height={bat.size * 1.8}
+              className="seasonal-rise absolute bottom-0"
               style={{
-                left: ember.left,
-                width: `${ember.size}px`,
-                height: `${ember.size}px`,
-                background: idx % 2 === 0 ? "var(--accent-soft)" : "#a855f7",
-                animationDuration: ember.duration,
-                animationDelay: ember.delay,
-                opacity: ember.opacity,
+                left: bat.left,
+                color: idx % 2 === 0 ? "var(--accent-soft)" : "#a855f7",
+                animationDuration: bat.duration,
+                animationDelay: bat.delay,
+                opacity: bat.opacity * 0.85,
               }}
-            />
+              fill="currentColor"
+            >
+              <path d="M16 11c-2.2 0-3.5-1.5-5-3-2.5 2-6 1.5-10-3 1.5 4.5 4 7 7.5 7.5 1.5.2 3 1 4.5 2.5 1-1.2 2-2 3-2 1 0 2 .8 3 2 1.5-1.5 3-2.3 4.5-2.5C27 12 29.5 9.5 31 5c-4 4.5-7.5 5-10 3-1.5 1.5-2.8 3-5 3z" />
+            </svg>
           ))}
         </>
       )}
 
       {season === "valentine" && (
         <>
-          {EMBERS.map((mote, idx) => (
-            <span
+          {/* Floating Valentine hearts */}
+          {EMBERS.map((heart, idx) => (
+            <svg
               key={idx}
-              className="seasonal-rise absolute bottom-0 rounded-full"
+              viewBox="0 0 24 24"
+              width={heart.size * 2.4}
+              height={heart.size * 2.4}
+              className="seasonal-rise absolute bottom-0"
               style={{
-                left: mote.left,
-                width: `${mote.size}px`,
-                height: `${mote.size}px`,
-                background: "var(--accent-soft)",
-                animationDuration: mote.duration,
-                animationDelay: mote.delay,
-                opacity: mote.opacity,
+                left: heart.left,
+                color: idx % 2 === 0 ? "var(--accent)" : "var(--accent-soft)",
+                animationDuration: heart.duration,
+                animationDelay: heart.delay,
+                opacity: heart.opacity,
               }}
-            />
+              fill="currentColor"
+            >
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+            </svg>
           ))}
         </>
       )}
