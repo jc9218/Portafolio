@@ -43,5 +43,6 @@ next-env.d.ts
 
 # AI agent local scratch & internal tooling
 /.agent/
-/.agents/
+/.agents/*
+!/.agents/rules/
 /CLAUDE.md
