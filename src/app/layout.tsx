@@ -4,6 +4,7 @@ import "./globals.css";
 import { LanguageProvider } from "@/context/LanguageContext";
 import { SITE_URL } from "@/config/site";
 import JsonLd from "@/components/JsonLd";
+import { SeasonalTheme } from "@/components/SeasonalTheme";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -105,7 +106,7 @@ export const metadata: Metadata = {
     description:
       "Desarrollador Full Stack & Líder Técnico (+10 años) en Next.js, React, comercio headless (Ibexa DXP, Commerce Layer), IA y cloud en AWS y Vercel.",
     url: SITE_URL,
-    siteName: "Juan Camilo López Espitia — Portafolio Profesional",
+    siteName: "Juan Camilo López Espitia | Portafolio Profesional",
     type: "profile",
     firstName: "Juan Camilo",
     lastName: "López Espitia",
@@ -140,6 +141,7 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} scroll-smooth dark`}
     >
       <body className="min-h-screen bg-[#090a0f] text-zinc-100 antialiased selection:bg-emerald-500/20 selection:text-emerald-300 font-sans">
+        <SeasonalTheme />
         <JsonLd />
         <LanguageProvider>{children}</LanguageProvider>
       </body>
