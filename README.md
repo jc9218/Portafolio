@@ -44,6 +44,8 @@
 
 ```text
 Portafolio/
+├── .agents/
+│   └── rules/                       # Modular Antigravity rules (frontend-ui, data-seo-config, git-workflow)
 ├── .github/
 │   ├── dependabot.yml               # Grouped monthly dependency & GitHub Actions security updates
 │   ├── skills/
@@ -125,6 +127,7 @@ Portafolio/
 │   └── hooks/
 │       ├── useClipboard.ts
 │       └── useSeasonalPalette.ts          # Decoupled clipboard hook, fallback & lazy confetti (DIP / SRP)
+├── .antigravityignore               # Context exclusions for AI agents (node_modules, .next, lockfiles, binaries)
 ├── .env.example                     # Environment variable template (NEXT_PUBLIC_SITE_URL)
 ├── .yarnrc.yml                      # Yarn 4 configuration (nodeLinker: node-modules)
 ├── AGENTS.md                        # Engineering standards, git hygiene & AI agent rules
