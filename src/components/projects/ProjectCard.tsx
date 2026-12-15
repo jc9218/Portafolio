@@ -3,14 +3,13 @@ import { ProjectCardProps } from "./types";
 import { ProjectActions } from "./ProjectActions";
 import { ProjectFeatures } from "./ProjectFeatures";
 import { ProjectTechStack } from "./ProjectTechStack";
-import { ProjectPreview } from "./previews/registry";
 
 /**
  * Single Responsibility Principle (SRP) & Interface Segregation Principle (ISP):
  * Encapsulates the presentation structure of an individual personal project showcase
- * with alternating asymmetric splits and zero decorative badge clutter.
+ * with a clean editorial layout and zero mocked telemetry clutter.
  */
-export function ProjectCard({ project, language, reversed = false }: ProjectCardProps) {
+export function ProjectCard({ project, language }: ProjectCardProps) {
   return (
     <article
       className="py-12 sm:py-16 first:pt-10 last:pb-2"
@@ -38,20 +37,10 @@ export function ProjectCard({ project, language, reversed = false }: ProjectCard
         />
       </div>
 
-      {/* Alternating 12-column split: Narrative & Domain Visual */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start mb-8">
-        <div
-          className={`lg:col-span-7 space-y-4 text-[length:var(--text-body)] text-zinc-400 leading-relaxed max-w-[65ch] ${
-            reversed ? "lg:order-2" : "lg:order-1"
-          }`}
-        >
-          <p className="text-zinc-300">{project.utility[language]}</p>
-          <p>{project.description[language]}</p>
-        </div>
-
-        <div className={`lg:col-span-5 ${reversed ? "lg:order-1" : "lg:order-2"}`}>
-          <ProjectPreview projectId={project.id} language={language} />
-        </div>
+      {/* Narrative */}
+      <div className="space-y-4 text-[length:var(--text-body)] text-zinc-400 leading-relaxed max-w-[65ch] mb-8">
+        <p className="text-zinc-300">{project.utility[language]}</p>
+        <p>{project.description[language]}</p>
       </div>
 
       <ProjectFeatures

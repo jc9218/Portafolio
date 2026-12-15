@@ -164,8 +164,8 @@ export default function Hero() {
           {/* Plain typographic availability & focus line */}
           <p className="text-[length:var(--text-sm)] text-zinc-400 leading-relaxed">
             {language === "es"
-              ? `${personal.location} · Remoto global (UTC-5) · Español nativo, Inglés B1 · Next.js, Headless Commerce, IA y AWS`
-              : `${personal.location} · Remote global (UTC-5) · Native Spanish, English B1 · Next.js, Headless Commerce, AI & AWS`}
+              ? `${personal.location} · Remoto global (UTC-5) · Español nativo, Inglés B2 · Next.js, Headless Commerce, IA y AWS`
+              : `${personal.location} · Remote global (UTC-5) · Native Spanish, English B2 · Next.js, Headless Commerce, AI & AWS`}
           </p>
         </div>
       </div>
