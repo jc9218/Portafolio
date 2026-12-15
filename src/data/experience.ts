@@ -9,8 +9,8 @@ export const EXPERIENCES_DATA: JobExperience[] = [
       en: "Technical Lead / Senior Full Stack Developer",
     },
     period: {
-      es: "Julio 2021 – Agosto 2026",
-      en: "July 2021 – August 2026",
+      es: "Julio 2021 - Agosto 2026",
+      en: "July 2021 - August 2026",
     },
     location: {
       es: "Remoto / Colombia",
@@ -117,8 +117,8 @@ export const EXPERIENCES_DATA: JobExperience[] = [
       en: "Full Stack Web Developer",
     },
     period: {
-      es: "Enero 2018 – Mayo 2021",
-      en: "January 2018 – May 2021",
+      es: "Enero 2018 - Mayo 2021",
+      en: "January 2018 - May 2021",
     },
     location: "Cali, Colombia",
     summary: {
@@ -165,8 +165,8 @@ export const EXPERIENCES_DATA: JobExperience[] = [
       en: "Web Developer",
     },
     period: {
-      es: "Mayo 2015 – Diciembre 2017",
-      en: "May 2015 – December 2017",
+      es: "Mayo 2015 - Diciembre 2017",
+      en: "May 2015 - December 2017",
     },
     location: "Cali, Colombia",
     summary: {

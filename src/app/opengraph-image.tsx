@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 import { SITE_URL } from "@/config/site";
 
 export const alt =
-  "Juan Camilo López Espitia — Desarrollador Full Stack & Líder Técnico";
+  "Juan Camilo López Espitia | Desarrollador Full Stack & Líder Técnico";
 
 export const size = {
   width: 1200,

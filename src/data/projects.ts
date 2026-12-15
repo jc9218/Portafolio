@@ -3,7 +3,7 @@ import { PersonalProject } from "./types";
 export const PERSONAL_PROJECTS: PersonalProject[] = [
   {
     id: "kom-trainer",
-    name: "KOM Trainer — AI Cycling Coach",
+    name: "KOM Trainer: AI Cycling Coach",
     badge: {
       es: "Proyecto Destacado • AI & Sports Tech",
       en: "Featured Project • AI & Sports Tech",
@@ -56,7 +56,7 @@ export const PERSONAL_PROJECTS: PersonalProject[] = [
   },
   {
     id: "polyva",
-    name: "Polyva — AI-Powered Language Learning",
+    name: "Polyva: AI-Powered Language Learning",
     badge: {
       es: "Proyecto Destacado • AI & EdTech",
       en: "Featured Project • AI & EdTech",
@@ -108,7 +108,7 @@ export const PERSONAL_PROJECTS: PersonalProject[] = [
   },
   {
     id: "multimodal-rag",
-    name: "Multimodal RAG — Spatial Document Engine",
+    name: "Multimodal RAG: Spatial Document Engine",
     badge: {
       es: "Proyecto Destacado • AI & Multimodal Search",
       en: "Featured Project • AI & Multimodal Search",
