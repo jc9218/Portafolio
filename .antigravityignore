@@ -1,0 +1,39 @@
+# Dependencies & Yarn 4 Berry
+node_modules/
+.yarn/
+.pnp.*
+yarn.lock
+
+# Next.js 16 & TypeScript incremental builds
+.next/
+out/
+build/
+*.tsbuildinfo
+next-env.d.ts
+
+# Vercel & local secrets
+.vercel/
+.env
+.env.*
+!.env.example
+*.pem
+
+# Git, logs & OS artifacts
+.git/
+*.log
+.DS_Store
+
+# Binary & font assets
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.avif
+*.gif
+*.ico
+*.woff
+*.woff2
+*.ttf
+*.otf
+*.pdf
+*.zip
