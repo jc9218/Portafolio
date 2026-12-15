@@ -3,7 +3,7 @@
 import React from "react";
 import { useLanguage } from "@/context/LanguageContext";
 import { PORTFOLIO_DATA } from "@/data/portfolio";
-import { COPYRIGHT_YEAR } from "@/config/site";
+import { APP_VERSION, COPYRIGHT_YEAR } from "@/config/site";
 import { ArrowUp } from "lucide-react";
 import Logo from "@/components/Logo";
 
@@ -77,7 +77,15 @@ export default function Footer() {
             © {COPYRIGHT_YEAR} Juan Camilo López Espitia · {personal.location}
           </p>
           <p>
-            Next.js 16 · React 19 · Tailwind CSS v4 · TypeScript · Antigravity
+            Next.js 16 · React 19 · Tailwind CSS v4 · TypeScript · Antigravity ·{" "}
+            <a
+              href={`https://github.com/jc9218/Portafolio/releases/tag/v${APP_VERSION}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-[var(--accent-soft)] transition-colors duration-150"
+            >
+              v{APP_VERSION}
+            </a>
           </p>
         </div>
       </div>

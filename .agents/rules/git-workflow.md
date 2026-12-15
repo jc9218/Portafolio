@@ -20,3 +20,7 @@ description: "Apply when creating git commits, updating dependencies, changing r
 - Use Yarn 4 Berry (`yarn@4.19.0` via Corepack) with `.yarnrc.yml` (`nodeLinker: node-modules`, `enableScripts: false`, `npmMinimalAgeGate: 4320`).
 - Respect TypeScript 6 pinning (`typescript@^6.0.3` in `package.json`, `< 7.0.0` in `.github/dependabot.yml`) when updating dependencies (`yarn update:deps` / `.github/workflows/dependency-updates.yml`).
 - Never commit `.env*` (except `.env.example`), scratch files, or editor backups; keep the directory tree in `README.md` synchronized when adding, renaming, or removing files/sections.
+
+## Release & Versioning
+- On every push to `main`, evaluate if a new SemVer release (`vMAJOR.MINOR.PATCH`) is warranted: `feat` → minor, `fix`/`perf`/`style` → patch, `docs`/`chore(repo)`/`ci` → skip unless bundled with user-facing changes.
+- When releasing: bump `version` in `package.json` (read by `APP_VERSION` in `src/config/site.ts`), commit, push, and run `gh release create vX.Y.Z --generate-notes`.
