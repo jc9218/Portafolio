@@ -23,29 +23,29 @@
 html[data-season="christmas"] {
   --background: #06120d;
   --surface: #091a13;
-  --surface-elevated: #0d231a;
-  --border-subtle: rgba(229, 190, 83, 0.22);
-  --accent: #e5be53;
-  --accent-soft: #f5d882;
-  --accent-tint: rgba(229, 190, 83, 0.18);
-  --accent-contrast: #06120d;
-  --hero-glow: rgba(229, 190, 83, 0.18);
-  --hero-glow-secondary: rgba(220, 38, 38, 0.12);
-  --grid-color: rgba(229, 190, 83, 0.045);
+  --surface-elevated: #0e241b;
+  --border-subtle: rgba(225, 29, 72, 0.24);
+  --accent: #e11d48;
+  --accent-soft: #fb7185;
+  --accent-tint: rgba(225, 29, 72, 0.16);
+  --accent-contrast: #ffffff;
+  --hero-glow: rgba(225, 29, 72, 0.16);
+  --hero-glow-secondary: rgba(16, 185, 129, 0.12);
+  --grid-color: rgba(226, 232, 240, 0.035);
 }
 
 html[data-season="new-year"] {
   --background: #070914;
   --surface: #0b0f20;
   --surface-elevated: #111730;
-  --border-subtle: rgba(245, 208, 97, 0.24);
-  --accent: #f5d061;
-  --accent-soft: #fef08a;
-  --accent-tint: rgba(245, 208, 97, 0.18);
+  --border-subtle: rgba(147, 197, 253, 0.24);
+  --accent: #93c5fd;
+  --accent-soft: #dbeafe;
+  --accent-tint: rgba(147, 197, 253, 0.16);
   --accent-contrast: #070914;
-  --hero-glow: rgba(245, 208, 97, 0.2);
-  --hero-glow-secondary: rgba(148, 163, 184, 0.14);
-  --grid-color: rgba(245, 208, 97, 0.045);
+  --hero-glow: rgba(147, 197, 253, 0.18);
+  --hero-glow-secondary: rgba(226, 232, 240, 0.12);
+  --grid-color: rgba(147, 197, 253, 0.045);
 }
 
 html[data-season="halloween"] {

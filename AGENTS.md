@@ -188,7 +188,8 @@ Portafolio/
 │   │   ├── skills.ts                # Categorized technical skills
 │   │   └── types.ts                 # Strict domain interfaces and literal union types
 │   └── hooks/
-│       └── useClipboard.ts          # Decoupled clipboard hook, fallback & lazy confetti (DIP / SRP)
+│       ├── useClipboard.ts          # Decoupled clipboard hook, fallback & lazy confetti (DIP / SRP)
+│       └── useSeasonalPalette.ts    # SSR-safe seasonal palette resolver hook
 ├── .env.example                     # Template for environment variables (NEXT_PUBLIC_SITE_URL)
 ├── .yarnrc.yml                      # Yarn Berry configuration (nodeLinker: node-modules)
 ├── AGENTS.md                        # Engineering standards, git hygiene & AI agent rules

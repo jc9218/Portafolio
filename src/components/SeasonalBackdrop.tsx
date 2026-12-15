@@ -82,7 +82,7 @@ export function SeasonalBackdrop() {
                 animationDuration: flake.duration,
                 animationDelay: flake.delay,
                 opacity: flake.opacity,
-                color: idx % 3 === 0 ? "var(--accent-soft)" : "#e2e8f0",
+                color: idx % 2 === 0 ? "#f8fafc" : "#cbd5e1",
               }}
               fill="none"
               stroke="currentColor"

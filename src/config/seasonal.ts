@@ -32,11 +32,11 @@ const SEASONAL_PALETTES: Record<SeasonalThemeId, SeasonalPalette> = {
   christmas: {
     id: "christmas",
     background: "#06120d",
-    surface: "#0b1e16",
-    accent: "#e5be53",
-    accentSoft: "#f5d882",
-    accentTint: "rgba(229, 190, 83, 0.18)",
-    confettiColors: ["#e5be53", "#f5d882", "#10b981", "#ef4444", "#ffffff"],
+    surface: "#091a13",
+    accent: "#e11d48",
+    accentSoft: "#fb7185",
+    accentTint: "rgba(225, 29, 72, 0.16)",
+    confettiColors: ["#e11d48", "#fb7185", "#10b981", "#e2e8f0", "#ffffff"],
     greeting: {
       es: "Edición de Navidad · Felices fiestas",
       en: "Christmas Edition · Happy Holidays",
@@ -45,11 +45,11 @@ const SEASONAL_PALETTES: Record<SeasonalThemeId, SeasonalPalette> = {
   "new-year": {
     id: "new-year",
     background: "#070914",
-    surface: "#0f1326",
-    accent: "#f5d061",
-    accentSoft: "#fef08a",
-    accentTint: "rgba(245, 208, 97, 0.18)",
-    confettiColors: ["#f5d061", "#fef08a", "#e2e8f0", "#ffffff"],
+    surface: "#0b0f20",
+    accent: "#93c5fd",
+    accentSoft: "#dbeafe",
+    accentTint: "rgba(147, 197, 253, 0.16)",
+    confettiColors: ["#93c5fd", "#dbeafe", "#e2e8f0", "#ffffff"],
     greeting: {
       es: "Edición de Año Nuevo · Próspero año",
       en: "New Year Edition · Best wishes ahead",
@@ -58,11 +58,11 @@ const SEASONAL_PALETTES: Record<SeasonalThemeId, SeasonalPalette> = {
   halloween: {
     id: "halloween",
     background: "#0e0712",
-    surface: "#180d20",
+    surface: "#140a1a",
     accent: "#f97316",
     accentSoft: "#fb923c",
     accentTint: "rgba(249, 115, 22, 0.18)",
-    confettiColors: ["#f97316", "#fb923c", "#a855f7", "#fde047"],
+    confettiColors: ["#f97316", "#fb923c", "#a855f7", "#e9d5ff"],
     greeting: {
       es: "Edición de Halloween",
       en: "Halloween Edition",
