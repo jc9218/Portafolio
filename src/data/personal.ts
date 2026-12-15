@@ -105,13 +105,13 @@ export const LANGUAGES_DATA: LanguageProficiency[] = [
       en: "English",
     },
     level: {
-      es: "B1 Intermedio",
-      en: "B1 Intermediate",
+      es: "B2 Intermedio Alto",
+      en: "B2 Upper-Intermediate",
     },
     detail: {
       es: "Comprensión fluida de documentación técnica, comunicación escrita asíncrona en equipos globales y participación en reuniones de seguimiento.",
       en: "Solid reading comprehension of technical documentation, async written collaboration in global teams, and participation in technical syncs.",
     },
-    proficiencyPercent: 50,
+    proficiencyPercent: 70,
   },
 ];
