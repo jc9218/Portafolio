@@ -147,6 +147,7 @@ Portafolio/
 │   │   ├── Metrics.tsx              # Quantitative impact cards (+10 yrs, 2-4 devs, 99.9% uptime)
 │   │   ├── Navbar.tsx               # Fixed glassmorphism navbar with segmented ES/EN switcher
 │   │   ├── PortfolioTechStack.tsx   # Showcase of the technologies powering this website
+│   │   ├── SeasonalTheme.tsx        # Sober seasonal palette initializer (Christmas, New Year, Autumn)
 │   │   ├── SkillsSection.tsx        # Categorized technical competencies matrix
 │   │   ├── SkipLink.tsx             # Bilingual keyboard skip-to-content accessibility link
 │   │   ├── TechIcon.tsx             # Server-compatible SVG icon renderer
@@ -173,6 +174,7 @@ Portafolio/
 │   │       ├── SectionHeader.tsx    # Shared section kicker, heading & description
 │   │       └── TechBadge.tsx        # Reusable technology pill with brand icon
 │   ├── config/
+│   │   ├── seasonal.ts              # Calendar-driven seasonal theme resolver
 │   │   └── site.ts                  # Single source of truth for canonical site URL & dates
 │   ├── context/
 │   │   └── LanguageContext.tsx      # Global bilingual state with localStorage persistence
