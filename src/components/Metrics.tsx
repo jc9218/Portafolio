@@ -29,9 +29,9 @@ export default function Metrics() {
               <dd className="text-[length:var(--text-heading)] font-bold text-[var(--accent-soft)] tracking-[-0.025em] tabular-nums mb-1.5">
                 {typeof metric.value === "string" ? metric.value : metric.value[language]}
               </dd>
-              <p className="text-[length:var(--text-sm)] text-zinc-400 leading-relaxed">
+              <dd className="text-[length:var(--text-sm)] text-zinc-400 leading-relaxed">
                 {metric.detail[language]}
-              </p>
+              </dd>
             </div>
           ))}
         </dl>

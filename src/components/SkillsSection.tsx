@@ -68,6 +68,7 @@ export default function SkillsSection() {
             type="button"
             role="tab"
             aria-selected={selectedCategory === "all"}
+            aria-controls="skills-tabpanel"
             onClick={() => setSelectedCategory("all")}
             className={`relative whitespace-nowrap py-3 text-[length:var(--text-sm)] font-medium transition-colors duration-150 cursor-pointer shrink-0 ${
               selectedCategory === "all"
@@ -92,6 +93,7 @@ export default function SkillsSection() {
                 type="button"
                 role="tab"
                 aria-selected={active}
+                aria-controls="skills-tabpanel"
                 onClick={() => setSelectedCategory(cat.title.en)}
                 className={`relative whitespace-nowrap py-3 text-[length:var(--text-sm)] font-medium transition-colors duration-150 cursor-pointer shrink-0 ${
                   active
@@ -112,7 +114,7 @@ export default function SkillsSection() {
         </div>
 
         {/* 1px-divided editorial directory */}
-        <div className="divide-y divide-zinc-800/80">
+        <div id="skills-tabpanel" role="tabpanel" className="divide-y divide-zinc-800/80">
           {visibleCategories.map((category) => (
             <div
               key={category.title.en}

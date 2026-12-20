@@ -88,7 +88,7 @@ export default function Hero() {
               href={`mailto:${personal.email}`}
               className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-[var(--accent)] hover:bg-[var(--accent-soft)] text-[var(--accent-contrast)] font-semibold text-sm transition-colors duration-150 shadow-sm min-h-[44px]"
             >
-              <Mail className="w-4 h-4 text-zinc-950" aria-hidden="true" />
+              <Mail className="w-4 h-4" aria-hidden="true" />
               <span>{language === "es" ? "Contactar por correo" : "Contact via email"}</span>
               <ArrowUpRight className="w-4 h-4 opacity-80" aria-hidden="true" />
             </a>

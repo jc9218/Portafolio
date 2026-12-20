@@ -129,7 +129,7 @@ export function getSeasonalPalette(date: Date = new Date()): SeasonalPalette {
 export function resolveClientSeasonalTheme(): SeasonalThemeId {
   if (typeof window !== "undefined") {
     const param = new URLSearchParams(window.location.search).get("season");
-    if (param && param in SEASONAL_PALETTES) {
+    if (param && Object.prototype.hasOwnProperty.call(SEASONAL_PALETTES, param)) {
       return param as SeasonalThemeId;
     }
   }
