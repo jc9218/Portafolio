@@ -20,7 +20,7 @@ export default function ErrorPage({
   }, [error]);
 
   return (
-    <div className="min-h-screen bg-[#090a0f] text-zinc-100 flex flex-col items-center justify-center px-4 text-center">
+    <div className="min-h-screen bg-[var(--background)] text-zinc-100 flex flex-col items-center justify-center px-4 text-center">
       <Logo className="w-12 h-12 mb-6" />
       <h1 className="text-3xl sm:text-4xl font-bold text-white tracking-tight mb-3">
         {language === "es"

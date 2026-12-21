@@ -93,15 +93,16 @@ export function useClipboard(options: UseClipboardOptions = {}): UseClipboardRet
 
       if (enableConfetti) {
         try {
-          const [{ default: confetti }, { getSeasonalPalette }] = await Promise.all([
-            import("canvas-confetti"),
-            import("@/config/seasonal"),
-          ]);
+          const [{ default: confetti }, { getSeasonalPaletteById, resolveClientSeasonalTheme }] =
+            await Promise.all([
+              import("canvas-confetti"),
+              import("@/config/seasonal"),
+            ]);
           confetti({
             particleCount: 28,
             spread: 60,
             origin: { y: 0.85 },
-            colors: getSeasonalPalette().confettiColors,
+            colors: getSeasonalPaletteById(resolveClientSeasonalTheme()).confettiColors,
             ticks: 120,
             disableForReducedMotion: true,
           });

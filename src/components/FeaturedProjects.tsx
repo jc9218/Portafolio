@@ -35,12 +35,11 @@ export default function FeaturedProjects() {
         />
 
         <div className="divide-y divide-zinc-800/80 border-t border-zinc-800/80">
-          {personalProjects.map((project, index) => (
+          {personalProjects.map((project) => (
             <ProjectCard
               key={project.id}
               project={project}
               language={language}
-              reversed={index % 2 === 1}
             />
           ))}
         </div>

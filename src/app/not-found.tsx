@@ -11,7 +11,7 @@ export default function NotFound() {
   const { language } = useLanguage();
 
   return (
-    <div className="relative min-h-screen bg-[#090a0f] text-zinc-100 flex flex-col items-center justify-center px-4 text-center">
+    <div className="relative min-h-screen bg-[var(--background)] text-zinc-100 flex flex-col items-center justify-center px-4 text-center">
       <div className="absolute top-4 right-4 sm:top-6 sm:right-8">
         <LanguageSwitcher compactMobile />
       </div>

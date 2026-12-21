@@ -207,7 +207,7 @@ export default function Navbar() {
         <div
           aria-hidden="true"
           onClick={() => setMobileMenuOpen(false)}
-          className="no-print fixed inset-0 top-16 z-40 bg-black/50 backdrop-blur-[1px] md:hidden"
+          className="no-print fixed inset-0 top-16 sm:top-18 z-40 bg-black/50 backdrop-blur-[1px] md:hidden"
         />
       )}
     </>
