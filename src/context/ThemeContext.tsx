@@ -42,6 +42,7 @@ function applyThemeToDocument(resolved: ResolvedTheme) {
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [preference, setPreferenceState] = useState<ThemePreference>("system");
   const [resolvedTheme, setResolvedTheme] = useState<ResolvedTheme>("dark");
+  const [hydrated, setHydrated] = useState(false);
 
   useEffect(() => {
     let initialPref: ThemePreference = "system";
@@ -62,10 +63,13 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     queueMicrotask(() => {
       setPreferenceState(initialPref);
       setResolvedTheme(initialResolved);
+      setHydrated(true);
     });
   }, []);
 
   useEffect(() => {
+    if (!hydrated) return;
+
     const resolved: ResolvedTheme =
       preference === "system" ? getSystemTheme() : preference;
     applyThemeToDocument(resolved);
@@ -84,7 +88,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 
     mediaQuery.addEventListener("change", handleChange);
     return () => mediaQuery.removeEventListener("change", handleChange);
-  }, [preference]);
+  }, [preference, hydrated]);
 
   const setPreference = useCallback((pref: ThemePreference) => {
     setPreferenceState(pref);
