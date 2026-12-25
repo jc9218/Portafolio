@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { Check } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 
 interface LanguageSwitcherProps {
@@ -11,11 +12,15 @@ export function LanguageSwitcher({ compactMobile = false }: LanguageSwitcherProp
   const { language, setLanguage } = useLanguage();
 
   const buttonBase = compactMobile
-    ? "min-h-[40px] min-w-[40px] md:min-h-0 md:min-w-0 px-2.5 py-1 rounded-md text-[13px] font-medium transition-[background-color,color,box-shadow] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer"
-    : "px-2.5 py-1 rounded-md text-[13px] font-medium transition-[background-color,color,box-shadow] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer";
+    ? "inline-flex items-center justify-center gap-1 min-h-[38px] min-w-[42px] md:min-h-[32px] md:min-w-0 px-2.5 py-1 rounded-full text-xs font-semibold transition-[background-color,color] duration-200 ease-[var(--md-ease-emphasized)] cursor-pointer"
+    : "inline-flex items-center justify-center gap-1 min-h-[32px] px-3 py-1 rounded-full text-xs font-semibold transition-[background-color,color] duration-200 ease-[var(--md-ease-emphasized)] cursor-pointer";
 
   return (
-    <div className="flex items-center p-0.5 rounded-lg bg-[var(--surface)] border border-[var(--border-subtle)]">
+    <div
+      className="inline-flex items-center p-0.5 rounded-full bg-[var(--md-surface-container-lowest)] border border-[var(--md-outline)]"
+      role="group"
+      aria-label={language === "es" ? "Selector de idioma" : "Language selector"}
+    >
       <button
         type="button"
         onClick={() => setLanguage("es")}
@@ -23,11 +28,12 @@ export function LanguageSwitcher({ compactMobile = false }: LanguageSwitcherProp
         aria-pressed={language === "es"}
         className={`${buttonBase} ${
           language === "es"
-            ? "bg-[var(--surface-elevated)] text-[var(--accent-soft)] shadow-sm"
-            : "text-zinc-400 hover:text-zinc-200"
+            ? "bg-[var(--md-secondary-container)] text-[var(--md-on-secondary-container)]"
+            : "text-[var(--md-on-surface-variant)] hover:text-[var(--md-on-surface)]"
         }`}
       >
-        ES
+        {language === "es" && <Check className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />}
+        <span>ES</span>
       </button>
       <button
         type="button"
@@ -36,11 +42,12 @@ export function LanguageSwitcher({ compactMobile = false }: LanguageSwitcherProp
         aria-pressed={language === "en"}
         className={`${buttonBase} ${
           language === "en"
-            ? "bg-[var(--surface-elevated)] text-[var(--accent-soft)] shadow-sm"
-            : "text-zinc-400 hover:text-zinc-200"
+            ? "bg-[var(--md-secondary-container)] text-[var(--md-on-secondary-container)]"
+            : "text-[var(--md-on-surface-variant)] hover:text-[var(--md-on-surface)]"
         }`}
       >
-        EN
+        {language === "en" && <Check className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />}
+        <span>EN</span>
       </button>
     </div>
   );

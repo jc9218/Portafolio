@@ -1,19 +1,46 @@
 @import "tailwindcss";
 
 :root {
-  --background: #090a0f;
-  --surface: #0d0f15;
-  --surface-elevated: #11131a;
-  --border-subtle: rgba(39, 39, 42, 0.85);
-  --foreground: #f4f4f5;
-  --muted: #a1a1aa;
-  --accent: #10b981;
-  --accent-soft: #34d399;
-  --accent-tint: rgba(16, 185, 129, 0.16);
-  --accent-contrast: #090a0f;
-  --hero-glow: rgba(16, 185, 129, 0.08);
-  --hero-glow-secondary: rgba(16, 185, 129, 0.03);
-  --grid-color: rgba(255, 255, 255, 0.03);
+  /* Material Design 3 dark tonal surface ladder */
+  --md-surface: #0b0d12;
+  --md-surface-container-lowest: #07090d;
+  --md-surface-container-low: #11141c;
+  --md-surface-container: #161a24;
+  --md-surface-container-high: #1d2230;
+  --md-surface-container-highest: #262c3d;
+  --md-on-surface: #f2f4f8;
+  --md-on-surface-variant: #a6aec0;
+  --md-outline: #434a5c;
+  --md-outline-variant: rgba(148, 163, 184, 0.16);
+  --md-primary: #34d399;
+  --md-on-primary: #042016;
+  --md-primary-container: rgba(16, 185, 129, 0.18);
+  --md-on-primary-container: #a7f3d0;
+  --md-secondary-container: rgba(52, 211, 153, 0.14);
+  --md-on-secondary-container: #6ee7b7;
+
+  /* M3 Shape & Motion tokens */
+  --md-shape-sm: 8px;
+  --md-shape-md: 12px;
+  --md-shape-lg: 20px;
+  --md-shape-xl: 28px;
+  --md-shape-full: 9999px;
+  --md-ease-emphasized: cubic-bezier(0.2, 0, 0, 1);
+
+  /* Legacy aliases mapped to M3 roles */
+  --background: var(--md-surface);
+  --surface: var(--md-surface-container-low);
+  --surface-elevated: var(--md-surface-container-high);
+  --border-subtle: var(--md-outline-variant);
+  --foreground: var(--md-on-surface);
+  --muted: var(--md-on-surface-variant);
+  --accent: var(--md-primary);
+  --accent-soft: var(--md-on-primary-container);
+  --accent-tint: var(--md-primary-container);
+  --accent-contrast: var(--md-on-primary);
+  --hero-glow: rgba(16, 185, 129, 0.12);
+  --hero-glow-secondary: rgba(16, 185, 129, 0.05);
+  --grid-color: rgba(255, 255, 255, 0.025);
   --text-heading: clamp(1.75rem, 2.8vw, 2.375rem);
   --text-body: 1rem;
   --text-sm: 0.875rem;
@@ -21,59 +48,83 @@
 
 /* Festive seasonal themes: transform background, surfaces, borders, and atmosphere */
 html[data-season="christmas"] {
-  --background: #06120d;
-  --surface: #091a13;
-  --surface-elevated: #0e241b;
-  --border-subtle: rgba(225, 29, 72, 0.24);
-  --accent: #e11d48;
-  --accent-soft: #fb7185;
-  --accent-tint: rgba(225, 29, 72, 0.16);
-  --accent-contrast: #ffffff;
-  --hero-glow: rgba(225, 29, 72, 0.16);
+  --md-surface: #06120d;
+  --md-surface-container-lowest: #040c09;
+  --md-surface-container-low: #0a1b14;
+  --md-surface-container: #0f241b;
+  --md-surface-container-high: #152f24;
+  --md-surface-container-highest: #1d3c2e;
+  --md-outline: rgba(251, 113, 133, 0.42);
+  --md-outline-variant: rgba(251, 113, 133, 0.2);
+  --md-primary: #fb7185;
+  --md-on-primary: #2b040c;
+  --md-primary-container: rgba(225, 29, 72, 0.22);
+  --md-on-primary-container: #fecdd3;
+  --md-secondary-container: rgba(225, 29, 72, 0.16);
+  --md-on-secondary-container: #fda4af;
+  --hero-glow: rgba(225, 29, 72, 0.18);
   --hero-glow-secondary: rgba(16, 185, 129, 0.12);
-  --grid-color: rgba(226, 232, 240, 0.035);
+  --grid-color: rgba(226, 232, 240, 0.03);
 }
 
 html[data-season="new-year"] {
-  --background: #070914;
-  --surface: #0b0f20;
-  --surface-elevated: #111730;
-  --border-subtle: rgba(147, 197, 253, 0.24);
-  --accent: #93c5fd;
-  --accent-soft: #dbeafe;
-  --accent-tint: rgba(147, 197, 253, 0.16);
-  --accent-contrast: #070914;
+  --md-surface: #070914;
+  --md-surface-container-lowest: #04060e;
+  --md-surface-container-low: #0c1022;
+  --md-surface-container: #121830;
+  --md-surface-container-high: #192140;
+  --md-surface-container-highest: #222c52;
+  --md-outline: rgba(147, 197, 253, 0.42);
+  --md-outline-variant: rgba(147, 197, 253, 0.2);
+  --md-primary: #93c5fd;
+  --md-on-primary: #07142b;
+  --md-primary-container: rgba(147, 197, 253, 0.18);
+  --md-on-primary-container: #dbeafe;
+  --md-secondary-container: rgba(147, 197, 253, 0.15);
+  --md-on-secondary-container: #bfdbfe;
   --hero-glow: rgba(147, 197, 253, 0.18);
-  --hero-glow-secondary: rgba(226, 232, 240, 0.12);
-  --grid-color: rgba(147, 197, 253, 0.045);
+  --hero-glow-secondary: rgba(226, 232, 240, 0.1);
+  --grid-color: rgba(147, 197, 253, 0.04);
 }
 
 html[data-season="halloween"] {
-  --background: #0e0712;
-  --surface: #140a1a;
-  --surface-elevated: #1c0f24;
-  --border-subtle: rgba(249, 115, 22, 0.26);
-  --accent: #f97316;
-  --accent-soft: #fb923c;
-  --accent-tint: rgba(249, 115, 22, 0.18);
-  --accent-contrast: #0e0712;
+  --md-surface: #0e0712;
+  --md-surface-container-lowest: #08040b;
+  --md-surface-container-low: #150b1c;
+  --md-surface-container: #1d1026;
+  --md-surface-container-high: #261633;
+  --md-surface-container-highest: #311d42;
+  --md-outline: rgba(249, 115, 22, 0.42);
+  --md-outline-variant: rgba(249, 115, 22, 0.22);
+  --md-primary: #fb923c;
+  --md-on-primary: #290e02;
+  --md-primary-container: rgba(249, 115, 22, 0.2);
+  --md-on-primary-container: #fed7aa;
+  --md-secondary-container: rgba(249, 115, 22, 0.16);
+  --md-on-secondary-container: #fdba74;
   --hero-glow: rgba(249, 115, 22, 0.2);
-  --hero-glow-secondary: rgba(168, 85, 247, 0.16);
-  --grid-color: rgba(249, 115, 22, 0.045);
+  --hero-glow-secondary: rgba(168, 85, 247, 0.14);
+  --grid-color: rgba(249, 115, 22, 0.04);
 }
 
 html[data-season="valentine"] {
-  --background: #12070c;
-  --surface: #190a11;
-  --surface-elevated: #220e17;
-  --border-subtle: rgba(251, 113, 133, 0.24);
-  --accent: #fb7185;
-  --accent-soft: #fda4af;
-  --accent-tint: rgba(251, 113, 133, 0.18);
-  --accent-contrast: #12070c;
+  --md-surface: #12070c;
+  --md-surface-container-lowest: #0a0407;
+  --md-surface-container-low: #190a11;
+  --md-surface-container: #220e17;
+  --md-surface-container-high: #2c131e;
+  --md-surface-container-highest: #381827;
+  --md-outline: rgba(251, 113, 133, 0.42);
+  --md-outline-variant: rgba(251, 113, 133, 0.22);
+  --md-primary: #fb7185;
+  --md-on-primary: #2b040c;
+  --md-primary-container: rgba(251, 113, 133, 0.2);
+  --md-on-primary-container: #ffe4e6;
+  --md-secondary-container: rgba(251, 113, 133, 0.15);
+  --md-on-secondary-container: #fda4af;
   --hero-glow: rgba(251, 113, 133, 0.18);
-  --hero-glow-secondary: rgba(244, 63, 94, 0.12);
-  --grid-color: rgba(251, 113, 133, 0.04);
+  --hero-glow-secondary: rgba(244, 63, 94, 0.1);
+  --grid-color: rgba(251, 113, 133, 0.035);
 }
 
 @keyframes seasonal-fall {
@@ -207,6 +258,65 @@ button:focus-visible {
   box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
 }
 
+/* Apple HIG Layout & Material Design 3 Surfaces */
+.hig-container {
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-left: max(1.25rem, env(safe-area-inset-left));
+  padding-right: max(1.25rem, env(safe-area-inset-right));
+}
+
+@media (min-width: 640px) {
+  .hig-container {
+    padding-left: max(2rem, env(safe-area-inset-left));
+    padding-right: max(2rem, env(safe-area-inset-right));
+  }
+}
+
+@media (min-width: 1024px) {
+  .hig-container {
+    padding-left: max(3rem, env(safe-area-inset-left));
+    padding-right: max(3rem, env(safe-area-inset-right));
+  }
+}
+
+.hig-glass {
+  background: color-mix(in srgb, var(--md-surface-container) 78%, transparent);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border-bottom: 1px solid var(--md-outline-variant);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.36);
+}
+
+.m3-card-tonal {
+  background: var(--md-surface-container-low);
+  border: 1px solid var(--md-outline-variant);
+  border-radius: var(--md-shape-xl);
+}
+
+.m3-subcard-tonal {
+  background: var(--md-surface-container);
+  border: 1px solid var(--md-outline-variant);
+  border-radius: var(--md-shape-lg);
+}
+
+.m3-state-layer {
+  transition:
+    background-color 180ms var(--md-ease-emphasized),
+    color 180ms var(--md-ease-emphasized),
+    border-color 180ms var(--md-ease-emphasized),
+    transform 160ms var(--md-ease-emphasized),
+    filter 160ms var(--md-ease-emphasized);
+}
+
+.m3-state-layer:hover {
+  background-color: color-mix(in srgb, var(--md-on-surface) 6%, transparent);
+}
+
+.m3-state-layer:active {
+  background-color: color-mix(in srgb, var(--md-on-surface) 10%, transparent);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -252,9 +362,12 @@ button:focus-visible {
   }
 
   article,
-  .card-elevated {
+  .card-elevated,
+  .m3-card-tonal,
+  .m3-subcard-tonal {
     background: #ffffff !important;
     border-color: #d4d4d8 !important;
+    border-radius: 8px !important;
     box-shadow: none !important;
     break-inside: avoid;
   }

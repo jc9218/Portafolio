@@ -23,22 +23,23 @@ export default function PortfolioTechStack() {
     <section
       id="tech-stack"
       aria-labelledby="tech-stack-heading"
-      className="scroll-mt-20 py-16 sm:py-24 border-b border-zinc-800/80"
+      className="scroll-mt-20 py-14 sm:py-20"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="hig-container">
         <SectionHeader
           headingId="tech-stack-heading"
+          eyebrow={language === "es" ? "Arquitectura Web" : "Site Architecture"}
           title={language === "es" ? "Stack y especificaciones del sitio" : "Site stack & specifications"}
           description={
             language === "es"
               ? "Especificación técnica de las herramientas y servicios utilizados para construir y servir este portafolio."
               : "Technical specifications of the tooling and runtime infrastructure powering this portfolio website."
           }
-          className="max-w-3xl mb-10 sm:mb-12"
+          className="max-w-3xl mb-8"
         />
 
-        {/* Architectural 2-column ledger separated by 1px borders */}
-        <dl className="grid grid-cols-1 md:grid-cols-2 border-t border-zinc-800/80">
+        {/* Grouped 2-column ledger inside M3 tonal card */}
+        <dl className="m3-card-tonal overflow-hidden grid grid-cols-1 md:grid-cols-2">
           {thisSiteTechStack.map((tech, index) => {
             const techName = typeof tech.name === "string" ? tech.name : tech.name[language];
             const techKey = typeof tech.name === "string" ? tech.name : tech.name.en;
@@ -50,24 +51,24 @@ export default function PortfolioTechStack() {
             return (
               <div
                 key={techKey}
-                className={`py-5 sm:py-6 border-b border-zinc-800/80 ${
-                  isRightCol ? "md:pl-8 md:border-l md:border-zinc-800/80" : "md:pr-8"
+                className={`p-5 sm:p-6 border-b border-[var(--md-outline-variant)] ${
+                  isRightCol ? "md:border-l md:border-[var(--md-outline-variant)]" : ""
                 }`}
               >
-                <dt className="flex items-center justify-between gap-3 mb-1.5">
-                  <span className="flex items-center gap-2.5 text-[length:var(--text-body)] font-semibold text-white">
+                <dt className="flex items-center justify-between gap-3 mb-2">
+                  <span className="flex items-center gap-2.5 text-[length:var(--text-body)] font-semibold text-[var(--md-on-surface)]">
                     {hasTechIcon ? (
-                      <TechIcon name={techName} className="w-4 h-4 text-zinc-300 shrink-0" />
+                      <TechIcon name={techName} className="w-4 h-4 text-[var(--md-on-surface-variant)] shrink-0" />
                     ) : (
-                      <IconComponent className="w-4 h-4 text-[var(--accent-soft)] shrink-0" aria-hidden="true" />
+                      <IconComponent className="w-4 h-4 text-[var(--md-primary)] shrink-0" aria-hidden="true" />
                     )}
                     <span>{techName}</span>
                   </span>
-                  <span className="text-[length:var(--text-sm)] text-zinc-400 shrink-0">
+                  <span className="text-xs font-medium px-2.5 py-0.5 rounded-full bg-[var(--md-surface-container-high)] text-[var(--md-on-surface-variant)] shrink-0">
                     {tech.category[language]}
                   </span>
                 </dt>
-                <dd className="text-[length:var(--text-sm)] text-zinc-400 leading-relaxed max-w-[65ch]">
+                <dd className="text-[length:var(--text-sm)] text-[var(--md-on-surface-variant)] leading-relaxed max-w-[65ch]">
                   {tech.description[language]}
                 </dd>
               </div>

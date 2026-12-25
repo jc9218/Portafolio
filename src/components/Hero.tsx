@@ -7,6 +7,7 @@ import { useSeasonalPalette } from "@/hooks/useSeasonalPalette";
 import { Copy, Check, Mail, ArrowUpRight, Printer, Snowflake, Sparkles, Moon, Heart } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "@/components/Icons";
 import { useClipboard } from "@/hooks/useClipboard";
+import { M3Button } from "@/components/ui/M3Button";
 
 export default function Hero() {
   const { language } = useLanguage();
@@ -42,7 +43,7 @@ export default function Hero() {
   return (
     <section
       aria-labelledby="hero-heading"
-      className="relative overflow-hidden pt-28 pb-14 sm:pt-36 sm:pb-20 border-b border-[var(--border-subtle)]"
+      className="relative overflow-hidden pt-28 pb-12 sm:pt-36 sm:pb-16"
     >
       {/* Subtle architectural grid & radial spotlight bleeding to y=0 */}
       <div
@@ -55,11 +56,11 @@ export default function Hero() {
         style={{ background: "var(--hero-glow)" }}
       />
 
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="relative hig-container">
         <div className="max-w-5xl">
           {seasonPalette?.greeting && SeasonIcon && (
-            <p className="no-print inline-flex items-center gap-2 text-[length:var(--text-sm)] font-medium text-[var(--accent-soft)] mb-4">
-              <SeasonIcon className="w-4 h-4 shrink-0" aria-hidden="true" />
+            <p className="no-print inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[var(--md-primary-container)] text-[var(--md-on-primary-container)] text-xs font-semibold mb-5">
+              <SeasonIcon className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
               <span>{seasonPalette.greeting[language]}</span>
             </p>
           )}
@@ -67,102 +68,93 @@ export default function Hero() {
           {/* Full-width monumental display H1 */}
           <h1
             id="hero-heading"
-            className="text-[clamp(2.65rem,6.4vw,5.25rem)] font-bold tracking-[-0.035em] text-white leading-[0.98] mb-4 sm:mb-5"
+            className="text-[clamp(2.65rem,6.4vw,5.25rem)] font-bold tracking-[-0.035em] text-[var(--md-on-surface)] leading-[0.98] mb-4 sm:mb-5"
           >
             {personal.name}
           </h1>
 
           {/* Role subtitle */}
-          <p className="text-[length:var(--text-heading)] font-medium text-[var(--accent-soft)] tracking-[-0.02em] leading-[1.2] mb-5">
+          <p className="text-[length:var(--text-heading)] font-medium text-[var(--md-primary)] tracking-[-0.02em] leading-[1.2] mb-5">
             {personal.title[language]}
           </p>
 
           {/* Concise value proposition (<= 25 words, <= 65ch) */}
-          <p className="text-[length:var(--text-body)] text-zinc-300 leading-relaxed max-w-[65ch] mb-7 sm:mb-8">
+          <p className="text-[length:var(--text-body)] text-[var(--md-on-surface-variant)] leading-relaxed max-w-[65ch] mb-8 sm:mb-9">
             {heroCopy}
           </p>
 
-          {/* Single Primary CTA + understated inline utility actions */}
-          <div className="no-print flex flex-wrap items-center gap-x-6 gap-y-3 mb-8 sm:mb-10">
-            <a
-              href={`mailto:${personal.email}`}
-              className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-[var(--accent)] hover:bg-[var(--accent-soft)] text-[var(--accent-contrast)] font-semibold text-sm transition-colors duration-150 shadow-sm min-h-[44px]"
-            >
+          {/* M3 Action Hierarchy: 1 Filled + 1 Tonal + Text utility actions */}
+          <div className="no-print flex flex-wrap items-center gap-3 mb-8 sm:mb-10">
+            <M3Button variant="filled" href={`mailto:${personal.email}`}>
               <Mail className="w-4 h-4" aria-hidden="true" />
               <span>{language === "es" ? "Contactar por correo" : "Contact via email"}</span>
               <ArrowUpRight className="w-4 h-4 opacity-80" aria-hidden="true" />
-            </a>
+            </M3Button>
 
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[length:var(--text-sm)] text-zinc-400">
-              <button
-                type="button"
-                onClick={handleCopyEmail}
-                className="inline-flex items-center gap-1.5 py-2 hover:text-white transition-colors duration-150 cursor-pointer min-h-[44px]"
-              >
-                {copied ? (
-                  <>
-                    <Check className="w-4 h-4 text-[var(--accent-soft)]" aria-hidden="true" />
-                    <span className="text-[var(--accent-soft)] font-medium">
-                      {language === "es" ? "Correo copiado" : "Email copied"}
-                    </span>
-                  </>
-                ) : copyError ? (
-                  <span className="text-amber-300 font-medium">
-                    {language === "es" ? "No se pudo copiar" : "Copy failed"}
-                  </span>
-                ) : (
-                  <>
-                    <Copy className="w-4 h-4 text-zinc-400 shrink-0" aria-hidden="true" />
-                    <span>{personal.email}</span>
-                  </>
-                )}
-              </button>
-              <span role="status" aria-live="polite" className="sr-only">
-                {copied
+            <M3Button variant="tonal" onClick={handleCopyEmail}>
+              {copied ? (
+                <>
+                  <Check className="w-4 h-4" aria-hidden="true" />
+                  <span>{language === "es" ? "Correo copiado" : "Email copied"}</span>
+                </>
+              ) : copyError ? (
+                <span className="text-amber-300">
+                  {language === "es" ? "No se pudo copiar" : "Copy failed"}
+                </span>
+              ) : (
+                <>
+                  <Copy className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  <span>{personal.email}</span>
+                </>
+              )}
+            </M3Button>
+            <span role="status" aria-live="polite" className="sr-only">
+              {copied
+                ? language === "es"
+                  ? "Correo copiado al portapapeles"
+                  : "Email copied to clipboard"
+                : copyError
                   ? language === "es"
-                    ? "Correo copiado al portapapeles"
-                    : "Email copied to clipboard"
-                  : copyError
-                    ? language === "es"
-                      ? "No se pudo copiar el correo"
-                      : "Failed to copy email"
-                    : ""}
-              </span>
+                    ? "No se pudo copiar el correo"
+                    : "Failed to copy email"
+                  : ""}
+            </span>
 
-              <button
-                type="button"
-                onClick={handlePrintCv}
-                className="inline-flex items-center gap-1.5 py-2 hover:text-white transition-colors duration-150 cursor-pointer min-h-[44px]"
-                title={language === "es" ? "Imprimir o guardar perfil como PDF" : "Print or save profile as PDF"}
-              >
-                <Printer className="w-4 h-4 text-[var(--accent-soft)]" aria-hidden="true" />
-                <span>{language === "es" ? "Guardar CV" : "Save CV"}</span>
-              </button>
+            <M3Button
+              variant="text"
+              onClick={handlePrintCv}
+              className="px-4"
+              title={language === "es" ? "Imprimir o guardar perfil como PDF" : "Print or save profile as PDF"}
+            >
+              <Printer className="w-4 h-4 text-[var(--md-primary)]" aria-hidden="true" />
+              <span>{language === "es" ? "Guardar CV" : "Save CV"}</span>
+            </M3Button>
 
-              <a
-                href={personal.linkedin}
-                target="_blank"
-                rel="me noopener noreferrer"
-                className="inline-flex items-center gap-1.5 py-2 hover:text-white transition-colors duration-150 min-h-[44px]"
-              >
-                <LinkedinIcon className="w-4 h-4" />
-                <span>LinkedIn</span>
-              </a>
+            <M3Button
+              variant="text"
+              href={personal.linkedin}
+              target="_blank"
+              rel="me noopener noreferrer"
+              className="px-4"
+            >
+              <LinkedinIcon className="w-4 h-4" />
+              <span>LinkedIn</span>
+            </M3Button>
 
-              <a
-                href={personal.github}
-                target="_blank"
-                rel="me noopener noreferrer"
-                className="inline-flex items-center gap-1.5 py-2 hover:text-white transition-colors duration-150 min-h-[44px]"
-              >
-                <GithubIcon className="w-4 h-4" />
-                <span>GitHub</span>
-              </a>
-            </div>
+            <M3Button
+              variant="text"
+              href={personal.github}
+              target="_blank"
+              rel="me noopener noreferrer"
+              className="px-4"
+            >
+              <GithubIcon className="w-4 h-4" />
+              <span>GitHub</span>
+            </M3Button>
           </div>
 
           {/* Plain typographic availability & focus line */}
-          <p className="text-[length:var(--text-sm)] text-zinc-400 leading-relaxed">
+          <p className="text-[length:var(--text-sm)] text-[var(--md-on-surface-variant)] leading-relaxed">
             {language === "es"
               ? `${personal.location} · Remoto global (UTC-5) · Español nativo, Inglés B2 · Next.js, Headless Commerce, IA y AWS`
               : `${personal.location} · Remote global (UTC-5) · Native Spanish, English B2 · Next.js, Headless Commerce, AI & AWS`}

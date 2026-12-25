@@ -10,10 +10,13 @@ export function ProjectTechStack({ technologies }: ProjectTechStackProps) {
   if (!technologies || technologies.length === 0) return null;
 
   return (
-    <div className="pt-4 border-t border-zinc-800/70 flex flex-wrap items-center gap-x-4 gap-y-2 text-[length:var(--text-sm)] text-zinc-400">
+    <div className="flex flex-wrap items-center gap-2 pt-1">
       {technologies.map((tech) => (
-        <span key={tech} className="inline-flex items-center gap-1.5">
-          <TechIcon name={tech} className="w-3.5 h-3.5 text-zinc-400 shrink-0" />
+        <span
+          key={tech}
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--md-shape-sm)] bg-[var(--md-surface-container-lowest)] border border-[var(--md-outline-variant)] text-xs text-[var(--md-on-surface-variant)]"
+        >
+          <TechIcon name={tech} className="w-3.5 h-3.5 text-[var(--md-on-surface-variant)] shrink-0" />
           <span>{tech}</span>
         </span>
       ))}

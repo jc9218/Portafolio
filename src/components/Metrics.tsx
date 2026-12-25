@@ -9,27 +9,24 @@ export default function Metrics() {
   const { metrics } = PORTFOLIO_DATA;
 
   return (
-    <section
-      aria-labelledby="metrics-heading"
-      className="border-b border-[var(--border-subtle)] bg-[var(--surface)]"
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section aria-labelledby="metrics-heading" className="pb-12 sm:pb-16">
+      <div className="hig-container">
         <h2 id="metrics-heading" className="sr-only">
           {language === "es" ? "Métricas de impacto" : "Impact metrics"}
         </h2>
-        <dl className="grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-7 py-8 lg:py-0 lg:gap-0 lg:divide-x divide-[var(--border-subtle)]">
+        <dl className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {metrics.map((metric, index) => (
             <div
               key={index}
-              className="lg:py-9 lg:px-6 lg:first:pl-0 lg:last:pr-0"
+              className="m3-card-tonal p-6 flex flex-col justify-between gap-2"
             >
-              <dt className="text-[length:var(--text-body)] font-semibold text-zinc-100 mb-1">
+              <dt className="text-[length:var(--text-sm)] font-medium text-[var(--md-on-surface-variant)]">
                 {metric.label[language]}
               </dt>
-              <dd className="text-[length:var(--text-heading)] font-bold text-[var(--accent-soft)] tracking-[-0.025em] tabular-nums mb-1.5">
+              <dd className="text-[length:var(--text-heading)] font-bold text-[var(--md-primary)] tracking-[-0.025em] tabular-nums leading-none my-1">
                 {typeof metric.value === "string" ? metric.value : metric.value[language]}
               </dd>
-              <dd className="text-[length:var(--text-sm)] text-zinc-400 leading-relaxed">
+              <dd className="text-[length:var(--text-sm)] text-[var(--md-on-surface-variant)] leading-relaxed">
                 {metric.detail[language]}
               </dd>
             </div>

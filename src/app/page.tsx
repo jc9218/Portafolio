@@ -13,7 +13,7 @@ import { SeasonalBackdrop } from "@/components/SeasonalBackdrop";
 
 export default function Home() {
   return (
-    <div className="relative min-h-screen bg-[var(--background)] text-zinc-100 flex flex-col selection:bg-[var(--accent-tint)] selection:text-[var(--accent-soft)]">
+    <div className="relative min-h-screen bg-[var(--md-surface)] text-[var(--md-on-surface)] flex flex-col selection:bg-[var(--md-primary-container)] selection:text-[var(--md-on-primary-container)]">
       <SeasonalBackdrop />
       <SkipLink />
 

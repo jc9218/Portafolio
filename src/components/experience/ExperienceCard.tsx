@@ -4,11 +4,12 @@ import React, { useState } from "react";
 import { ChevronDown, ChevronUp } from "lucide-react";
 import { ExperienceCardProps } from "./types";
 import { ProjectExperienceItem } from "./ProjectExperienceItem";
+import { M3Button } from "@/components/ui/M3Button";
 
 /**
  * Single Responsibility Principle (SRP) & Interface Segregation Principle (ISP):
- * Renders an individual career milestone in an asymmetric 2-column editorial split,
- * eliminating nested card cages and duplicate stack pill rows.
+ * Renders an individual career milestone in an Apple Sticky Split-View inside an
+ * M3 tonal card with concentric nested deliverables.
  */
 export function ExperienceCard({
   experience,
@@ -25,34 +26,39 @@ export function ExperienceCard({
   const projectCount = experience.projects.length;
 
   return (
-    <article className="py-10 sm:py-12 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-start">
+    <article className="m3-card-tonal p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
       {/* Left Column: Organization, Role, Period & Location */}
-      <div className="lg:col-span-4 lg:sticky lg:top-24">
-        <h3 className="text-[length:var(--text-body)] font-bold text-white mb-1">
+      <div className="lg:col-span-4 lg:sticky lg:top-24 space-y-1.5">
+        {defaultExpanded && (
+          <span className="inline-flex px-2.5 py-1 rounded-full text-xs font-semibold bg-[var(--md-primary-container)] text-[var(--md-on-primary-container)] mb-1">
+            {language === "es" ? "Actual" : "Current"}
+          </span>
+        )}
+        <h3 className="text-lg font-bold text-[var(--md-on-surface)] tracking-tight">
           {experience.company}
         </h3>
-        <p className="text-[length:var(--text-body)] font-medium text-[var(--accent-soft)] mb-2">
+        <p className="text-[length:var(--text-sm)] font-semibold text-[var(--md-primary)]">
           {experience.role[language]}
         </p>
-        <p className="text-[length:var(--text-sm)] text-zinc-400 tabular-nums">
+        <p className="text-[length:var(--text-sm)] text-[var(--md-on-surface-variant)] tabular-nums">
           {experience.period[language]} · {locationText}
         </p>
       </div>
 
       {/* Right Column: Summary & Deliverables */}
-      <div className="lg:col-span-8">
-        <p className="text-[length:var(--text-body)] text-zinc-300 leading-relaxed max-w-[65ch] mb-6">
+      <div className="lg:col-span-8 space-y-5">
+        <p className="text-[length:var(--text-body)] text-[var(--md-on-surface-variant)] leading-relaxed max-w-[65ch]">
           {experience.summary[language]}
         </p>
 
         {projectCount > 0 && (
           <div>
             {!defaultExpanded && (
-              <button
-                type="button"
+              <M3Button
+                variant="tonal"
                 onClick={() => setProjectsExpanded((prev) => !prev)}
-                aria-expanded={projectsExpanded}
-                className="no-print inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-[var(--surface-elevated)] hover:bg-[var(--surface)] border border-[var(--border-subtle)] text-[length:var(--text-sm)] font-medium text-zinc-200 hover:text-[var(--accent-soft)] transition-colors duration-150 cursor-pointer min-h-[44px]"
+                ariaExpanded={projectsExpanded}
+                className="no-print px-4 text-[length:var(--text-sm)]"
               >
                 <span>
                   {language === "es"
@@ -60,15 +66,15 @@ export function ExperienceCard({
                     : `${projectsExpanded ? "Hide" : "View"} ${projectCount} key ${projectCount === 1 ? "project" : "projects"}`}
                 </span>
                 {projectsExpanded ? (
-                  <ChevronUp className="w-4 h-4 text-zinc-400" aria-hidden="true" />
+                  <ChevronUp className="w-4 h-4" aria-hidden="true" />
                 ) : (
-                  <ChevronDown className="w-4 h-4 text-zinc-400" aria-hidden="true" />
+                  <ChevronDown className="w-4 h-4" aria-hidden="true" />
                 )}
-              </button>
+              </M3Button>
             )}
 
             <div
-              className={`divide-y divide-zinc-800/70 ${!defaultExpanded ? "mt-6" : ""} ${
+              className={`space-y-4 ${!defaultExpanded ? "mt-5" : ""} ${
                 projectsExpanded ? "block" : "hidden print:block"
               }`}
             >

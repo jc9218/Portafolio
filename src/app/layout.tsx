@@ -17,10 +17,11 @@ const geistMono = Geist_Mono({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#090a0f",
+  themeColor: "#0b0d12",
   colorScheme: "dark",
   width: "device-width",
   initialScale: 1,
+  viewportFit: "cover",
 };
 
 const googleVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION;
@@ -140,7 +141,7 @@ export default function RootLayout({
       lang="es"
       className={`${geistSans.variable} ${geistMono.variable} scroll-smooth dark`}
     >
-      <body className="min-h-screen bg-[var(--background)] text-zinc-100 antialiased selection:bg-[var(--accent-tint)] selection:text-[var(--accent-soft)] font-sans">
+      <body className="min-h-screen bg-[var(--md-surface)] text-[var(--md-on-surface)] antialiased selection:bg-[var(--md-primary-container)] selection:text-[var(--md-on-primary-container)] font-sans">
         <SeasonalTheme />
         <JsonLd />
         <LanguageProvider>{children}</LanguageProvider>

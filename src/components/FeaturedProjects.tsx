@@ -21,11 +21,12 @@ export default function FeaturedProjects() {
     <section
       id="projects"
       aria-labelledby="projects-heading"
-      className="scroll-mt-20 py-16 sm:py-24 border-b border-zinc-800/80"
+      className="scroll-mt-20 py-14 sm:py-20"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="hig-container">
         <SectionHeader
           headingId="projects-heading"
+          eyebrow={language === "es" ? "Ingeniería Independiente" : "Independent Engineering"}
           title={language === "es" ? "Proyectos personales" : "Personal projects"}
           description={
             language === "es"
@@ -34,7 +35,7 @@ export default function FeaturedProjects() {
           }
         />
 
-        <div className="divide-y divide-zinc-800/80 border-t border-zinc-800/80">
+        <div className="space-y-6">
           {personalProjects.map((project) => (
             <ProjectCard
               key={project.id}
