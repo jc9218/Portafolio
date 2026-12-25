@@ -41,12 +41,51 @@
   --hero-glow: rgba(16, 185, 129, 0.12);
   --hero-glow-secondary: rgba(16, 185, 129, 0.05);
   --grid-color: rgba(255, 255, 255, 0.025);
+  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.36);
+  --seasonal-flake-a: #f8fafc;
+  --seasonal-flake-b: #cbd5e1;
+  --seasonal-spark-b: #e2e8f0;
+  --seasonal-backdrop-opacity: 1;
   --text-heading: clamp(1.75rem, 2.8vw, 2.375rem);
   --text-body: 1rem;
   --text-sm: 0.875rem;
+  color-scheme: dark;
 }
 
-/* Festive seasonal themes: transform background, surfaces, borders, and atmosphere */
+html[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+/* Material Design 3 light tonal surface ladder */
+html[data-theme="light"] {
+  color-scheme: light;
+  --md-surface: #f5f7fa;
+  --md-surface-container-lowest: #ffffff;
+  --md-surface-container-low: #ffffff;
+  --md-surface-container: #f0f3f7;
+  --md-surface-container-high: #e6ebf2;
+  --md-surface-container-highest: #dce2ec;
+  --md-on-surface: #111622;
+  --md-on-surface-variant: #4a5468;
+  --md-outline: #9aa4b8;
+  --md-outline-variant: rgba(15, 23, 42, 0.11);
+  --md-primary: #047857;
+  --md-on-primary: #ffffff;
+  --md-primary-container: rgba(4, 120, 87, 0.12);
+  --md-on-primary-container: #065f46;
+  --md-secondary-container: rgba(4, 120, 87, 0.1);
+  --md-on-secondary-container: #065f46;
+  --hero-glow: rgba(16, 185, 129, 0.14);
+  --hero-glow-secondary: rgba(16, 185, 129, 0.08);
+  --grid-color: rgba(15, 23, 42, 0.045);
+  --glass-shadow: 0 8px 28px rgba(15, 23, 42, 0.08);
+  --seasonal-flake-a: #64748b;
+  --seasonal-flake-b: #94a3b8;
+  --seasonal-spark-b: #64748b;
+  --seasonal-backdrop-opacity: 0.6;
+}
+
+/* Festive seasonal themes (dark): transform background, surfaces, borders, and atmosphere */
 html[data-season="christmas"] {
   --md-surface: #06120d;
   --md-surface-container-lowest: #040c09;
@@ -65,6 +104,28 @@ html[data-season="christmas"] {
   --hero-glow: rgba(225, 29, 72, 0.18);
   --hero-glow-secondary: rgba(16, 185, 129, 0.12);
   --grid-color: rgba(226, 232, 240, 0.03);
+}
+
+html[data-theme="light"][data-season="christmas"] {
+  --md-surface: #f7f4f5;
+  --md-surface-container-lowest: #ffffff;
+  --md-surface-container-low: #ffffff;
+  --md-surface-container: #f4ecee;
+  --md-surface-container-high: #ecdfe3;
+  --md-surface-container-highest: #e3d2d7;
+  --md-outline: rgba(190, 18, 60, 0.36);
+  --md-outline-variant: rgba(190, 18, 60, 0.14);
+  --md-primary: #be123c;
+  --md-on-primary: #ffffff;
+  --md-primary-container: rgba(190, 18, 60, 0.11);
+  --md-on-primary-container: #881337;
+  --md-secondary-container: rgba(190, 18, 60, 0.09);
+  --md-on-secondary-container: #9f1239;
+  --hero-glow: rgba(225, 29, 72, 0.12);
+  --hero-glow-secondary: rgba(16, 185, 129, 0.09);
+  --grid-color: rgba(136, 19, 55, 0.04);
+  --seasonal-flake-a: #9f1239;
+  --seasonal-flake-b: #047857;
 }
 
 html[data-season="new-year"] {
@@ -87,6 +148,26 @@ html[data-season="new-year"] {
   --grid-color: rgba(147, 197, 253, 0.04);
 }
 
+html[data-theme="light"][data-season="new-year"] {
+  --md-surface: #f4f6fb;
+  --md-surface-container-lowest: #ffffff;
+  --md-surface-container-low: #ffffff;
+  --md-surface-container: #edf1f8;
+  --md-surface-container-high: #e1e8f5;
+  --md-surface-container-highest: #d3def0;
+  --md-outline: rgba(29, 78, 216, 0.34);
+  --md-outline-variant: rgba(29, 78, 216, 0.13);
+  --md-primary: #1d4ed8;
+  --md-on-primary: #ffffff;
+  --md-primary-container: rgba(29, 78, 216, 0.11);
+  --md-on-primary-container: #1e3a8a;
+  --md-secondary-container: rgba(29, 78, 216, 0.09);
+  --md-on-secondary-container: #1e40af;
+  --hero-glow: rgba(59, 130, 246, 0.14);
+  --hero-glow-secondary: rgba(99, 102, 241, 0.08);
+  --grid-color: rgba(30, 58, 138, 0.04);
+}
+
 html[data-season="halloween"] {
   --md-surface: #0e0712;
   --md-surface-container-lowest: #08040b;
@@ -107,6 +188,26 @@ html[data-season="halloween"] {
   --grid-color: rgba(249, 115, 22, 0.04);
 }
 
+html[data-theme="light"][data-season="halloween"] {
+  --md-surface: #faf6f3;
+  --md-surface-container-lowest: #ffffff;
+  --md-surface-container-low: #ffffff;
+  --md-surface-container: #f5ede8;
+  --md-surface-container-high: #ede0d7;
+  --md-surface-container-highest: #e3d1c4;
+  --md-outline: rgba(194, 65, 12, 0.36);
+  --md-outline-variant: rgba(194, 65, 12, 0.14);
+  --md-primary: #c2410c;
+  --md-on-primary: #ffffff;
+  --md-primary-container: rgba(194, 65, 12, 0.11);
+  --md-on-primary-container: #7c2d12;
+  --md-secondary-container: rgba(194, 65, 12, 0.09);
+  --md-on-secondary-container: #9a3412;
+  --hero-glow: rgba(249, 115, 22, 0.12);
+  --hero-glow-secondary: rgba(168, 85, 247, 0.08);
+  --grid-color: rgba(124, 45, 18, 0.04);
+}
+
 html[data-season="valentine"] {
   --md-surface: #12070c;
   --md-surface-container-lowest: #0a0407;
@@ -125,6 +226,26 @@ html[data-season="valentine"] {
   --hero-glow: rgba(251, 113, 133, 0.18);
   --hero-glow-secondary: rgba(244, 63, 94, 0.1);
   --grid-color: rgba(251, 113, 133, 0.035);
+}
+
+html[data-theme="light"][data-season="valentine"] {
+  --md-surface: #fbf5f7;
+  --md-surface-container-lowest: #ffffff;
+  --md-surface-container-low: #ffffff;
+  --md-surface-container: #f5ebef;
+  --md-surface-container-high: #eedde4;
+  --md-surface-container-highest: #e4cdd7;
+  --md-outline: rgba(190, 18, 60, 0.34);
+  --md-outline-variant: rgba(190, 18, 60, 0.14);
+  --md-primary: #be123c;
+  --md-on-primary: #ffffff;
+  --md-primary-container: rgba(190, 18, 60, 0.11);
+  --md-on-primary-container: #881337;
+  --md-secondary-container: rgba(190, 18, 60, 0.09);
+  --md-on-secondary-container: #9f1239;
+  --hero-glow: rgba(244, 63, 94, 0.12);
+  --hero-glow-secondary: rgba(251, 113, 133, 0.08);
+  --grid-color: rgba(136, 19, 55, 0.035);
 }
 
 @keyframes seasonal-fall {
@@ -285,7 +406,7 @@ button:focus-visible {
   backdrop-filter: blur(20px) saturate(180%);
   -webkit-backdrop-filter: blur(20px) saturate(180%);
   border-bottom: 1px solid var(--md-outline-variant);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.36);
+  box-shadow: var(--glass-shadow);
 }
 
 .m3-card-tonal {

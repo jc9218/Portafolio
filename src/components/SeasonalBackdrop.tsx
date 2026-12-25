@@ -56,6 +56,7 @@ export function SeasonalBackdrop() {
     <div
       aria-hidden="true"
       className="no-print pointer-events-none fixed inset-0 overflow-hidden z-0"
+      style={{ opacity: "var(--seasonal-backdrop-opacity)" }}
     >
       {/* Top festive dual ambient glow */}
       <div
@@ -82,7 +83,7 @@ export function SeasonalBackdrop() {
                 animationDuration: flake.duration,
                 animationDelay: flake.delay,
                 opacity: flake.opacity,
-                color: idx % 2 === 0 ? "#f8fafc" : "#cbd5e1",
+                color: idx % 2 === 0 ? "var(--seasonal-flake-a)" : "var(--seasonal-flake-b)",
               }}
               fill="none"
               stroke="currentColor"
@@ -122,7 +123,7 @@ export function SeasonalBackdrop() {
                 animationDuration: fw.duration,
                 animationDelay: fw.delay,
                 opacity: fw.opacity,
-                color: idx % 2 === 0 ? "var(--accent-soft)" : "#e2e8f0",
+                color: idx % 2 === 0 ? "var(--accent-soft)" : "var(--seasonal-spark-b)",
               }}
               fill="none"
               stroke="currentColor"

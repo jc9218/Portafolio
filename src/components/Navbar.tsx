@@ -5,6 +5,7 @@ import { useLanguage } from "@/context/LanguageContext";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 import Logo from "@/components/Logo";
 import { LanguageSwitcher } from "@/components/ui/LanguageSwitcher";
+import { ThemeSwitcher } from "@/components/ui/ThemeSwitcher";
 import { M3Button } from "@/components/ui/M3Button";
 
 export default function Navbar() {
@@ -122,7 +123,8 @@ export default function Navbar() {
           </nav>
 
           {/* Actions */}
-          <div className="hidden md:flex items-center gap-3 shrink-0">
+          <div className="hidden md:flex items-center gap-2.5 shrink-0">
+            <ThemeSwitcher />
             <LanguageSwitcher />
 
             <M3Button
@@ -137,7 +139,8 @@ export default function Navbar() {
           </div>
 
           {/* Mobile Nav Header */}
-          <div className="flex md:hidden items-center gap-2 sm:gap-3 shrink-0">
+          <div className="flex md:hidden items-center gap-2 shrink-0">
+            <ThemeSwitcher compactMobile />
             <LanguageSwitcher compactMobile />
 
             <button
