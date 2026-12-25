@@ -62,7 +62,7 @@ export default function OpenGraphImage() {
                 backgroundColor: palette.accent,
               }}
             />
-            <span>Cali, Colombia · Remoto</span>
+            <span>Colombia · Remoto</span>
           </div>
 
           <div

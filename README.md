@@ -195,7 +195,7 @@ This repository follows strict software engineering hygiene:
 - **LinkedIn:** [linkedin.com/in/juan-camilo-lopez-espitia](https://linkedin.com/in/juan-camilo-lopez-espitia)
 - **GitHub:** [github.com/jc9218](https://github.com/jc9218)
 - **Email:** [juancamilolopez10a@gmail.com](mailto:juancamilolopez10a@gmail.com)
-- **Location:** Cali, Colombia
+- **Location:** Colombia
 
 ---
 

@@ -109,7 +109,7 @@ export const EXPERIENCES_DATA: JobExperience[] = [
       es: "Enero 2018 - Mayo 2021",
       en: "January 2018 - May 2021",
     },
-    location: "Cali, Colombia",
+    location: "Colombia",
     summary: {
       es: "Diseño y desarrollo integral de aplicaciones web listas para producción desde cero, aprovisionamiento cloud en AWS y modelado de datos relacionales de alta complejidad.",
       en: "Designed and developed comprehensive, production-ready web applications from scratch using Laravel, Angular, and vanilla JavaScript, managing AWS infrastructure and SQL data pipelines.",
@@ -157,7 +157,7 @@ export const EXPERIENCES_DATA: JobExperience[] = [
       es: "Mayo 2015 - Diciembre 2017",
       en: "May 2015 - December 2017",
     },
-    location: "Cali, Colombia",
+    location: "Colombia",
     summary: {
       es: "Desarrollo y mantenimiento de software web institucional seguro de alta utilidad, administración de servidores Linux y optimización de bases de datos relacionales.",
       en: "Developed and maintained high-utility, highly secure institutional web software utilizing structured PHP and JavaScript architectures across Linux nodes.",

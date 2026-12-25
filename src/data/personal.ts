@@ -12,7 +12,7 @@ export const PERSONAL_INFO: PersonalInfo = {
     es: "Desarrollador Full Stack & Líder Técnico",
     en: "Fullstack Developer & Technical Lead",
   },
-  location: "Cali, Colombia",
+  location: "Colombia",
   email: "juancamilolopez10a@gmail.com",
   linkedin: "https://linkedin.com/in/juan-camilo-lopez-espitia",
   github: "https://github.com/jc9218",
@@ -80,7 +80,7 @@ export const EDUCATION_DATA: EducationInfo = {
   },
   institution: "Universidad del Valle",
   year: "2017",
-  location: "Cali, Colombia",
+  location: "Colombia",
 };
 
 export const LANGUAGES_DATA: LanguageProficiency[] = [

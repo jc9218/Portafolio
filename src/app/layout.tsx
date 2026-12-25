@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     template: "%s | Juan Camilo López Espitia",
   },
   description:
-    "Desarrollador Full Stack & Líder Técnico (+10 años) en Next.js, React, comercio headless (Ibexa DXP, Commerce Layer), IA y AWS. Cali, Colombia / Remoto.",
+    "Desarrollador Full Stack & Líder Técnico (+10 años) en Next.js, React, comercio headless (Ibexa DXP, Commerce Layer), IA y AWS. Colombia / Remoto.",
   applicationName: "Juan Camilo López Espitia Portfolio",
   authors: [{ name: "Juan Camilo López Espitia", url: SITE_URL }],
   generator: "Next.js",
@@ -62,7 +62,7 @@ export const metadata: Metadata = {
     "AWS",
     "Vercel",
     "PostgreSQL",
-    "Desarrollador Cali Colombia",
+    "Desarrollador Colombia",
     "Remote Senior Developer",
     "KOM Trainer",
     "Polyva",
@@ -124,10 +124,7 @@ export const metadata: Metadata = {
     creator: "@jc9218",
   },
   other: {
-    "geo.region": "CO-VAC",
-    "geo.placename": "Cali",
-    "geo.position": "3.4516;-76.5320",
-    ICBM: "3.4516, -76.5320",
+    "geo.region": "CO",
   },
 };
 

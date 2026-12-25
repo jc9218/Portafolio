@@ -65,13 +65,11 @@ export default function JsonLd() {
         ],
         address: {
           "@type": "PostalAddress",
-          addressLocality: "Cali",
-          addressRegion: "Valle del Cauca",
           addressCountry: "CO",
         },
         workLocation: {
           "@type": "Place",
-          name: "Cali, Colombia (Remote Worldwide)",
+          name: "Colombia (Remote Worldwide)",
         },
         alumniOf: {
           "@type": "CollegeOrUniversity",
