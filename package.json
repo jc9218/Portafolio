@@ -33,7 +33,8 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
-    "update:deps": "yarn up \"*\" \"@*/*\" && yarn up \"typescript@^6.0.3\" && yarn install"
+    "test": "node --test",
+    "update:deps": "yarn up -R \"*\" \"@*/*\" && yarn up \"typescript@^6.0.3\" && yarn install"
   },
   "dependencies": {
     "canvas-confetti": "^1.9.4",

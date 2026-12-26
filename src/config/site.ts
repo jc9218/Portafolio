@@ -1,5 +1,3 @@
-import packageJson from "../../package.json";
-
 const DEFAULT_SITE_URL = "https://jclopezespitia.sytes.net";
 
 function parseSiteUrl(rawUrl: string | undefined): string {
@@ -23,7 +21,7 @@ export const SITE_URL = parseSiteUrl(process.env.NEXT_PUBLIC_SITE_URL);
 
 export const SITE_LAST_UPDATED = "2026-12-06";
 export const COPYRIGHT_YEAR = 2026;
-export const APP_VERSION = packageJson.version;
+export const APP_VERSION = process.env.NEXT_PUBLIC_APP_VERSION ?? "0.0.0";
 
 /**
  * Helper to construct absolute canonical URLs for SEO, OpenGraph, sitemap, and assets.
