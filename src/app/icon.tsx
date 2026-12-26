@@ -6,6 +6,7 @@ export const size = {
   height: 64,
 };
 
+export const revalidate = 3600;
 export const contentType = "image/png";
 
 export default function AppIcon() {

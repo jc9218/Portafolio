@@ -10,6 +10,7 @@ export const size = {
   height: 630,
 };
 
+export const revalidate = 3600;
 export const contentType = "image/png";
 
 const siteHost = new URL(SITE_URL).host;

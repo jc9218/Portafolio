@@ -132,7 +132,7 @@ export const metadata: Metadata = {
   },
 };
 
-const THEME_INIT_SCRIPT = `(function(){try{var p=localStorage.getItem("portfolio_theme");var m=window.matchMedia("(prefers-color-scheme: dark)").matches;var r=(p==="light"||p==="dark")?p:(m?"dark":"light");var d=document.documentElement;d.dataset.theme=r;d.classList.toggle("dark",r==="dark");}catch(e){}})();`;
+const THEME_INIT_SCRIPT = `(function(){try{var p=localStorage.getItem("portfolio_theme");var m=window.matchMedia("(prefers-color-scheme: dark)").matches;var r=(p==="light"||p==="dark")?p:(m?"dark":"light");var d=document.documentElement;d.dataset.theme=r;d.classList.toggle("dark",r==="dark");var valid={christmas:1,"new-year":1,halloween:1,valentine:1,"default":1};var q=new URLSearchParams(window.location.search).get("season");var s=(q&&Object.prototype.hasOwnProperty.call(valid,q))?q:"";if(!s){var parts=new Intl.DateTimeFormat("en-US",{timeZone:"America/Bogota",month:"numeric",day:"numeric"}).formatToParts(new Date());var mo=Number((parts.find(function(x){return x.type==="month";})||{}).value);var da=Number((parts.find(function(x){return x.type==="day";})||{}).value);if(mo===2&&da>=10&&da<=16)s="valentine";else if((mo===10&&da>=20)||(mo===11&&da<=2))s="halloween";else if(mo===12&&da>=1&&da<=26)s="christmas";else if((mo===12&&da>=27)||(mo===1&&da<=6))s="new-year";else s="default";}if(s&&s!=="default")d.dataset.season=s;else delete d.dataset.season;}catch(e){}})();`;
 
 export default function RootLayout({
   children,

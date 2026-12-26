@@ -14,23 +14,38 @@ function buildFaviconDataUri(backgroundHex: string, accentHex: string): string {
  */
 export function SeasonalTheme() {
   useEffect(() => {
-    const palette = getSeasonalPaletteById(resolveClientSeasonalTheme());
-    if (palette.id === "default") {
-      delete document.documentElement.dataset.season;
-    } else {
-      document.documentElement.dataset.season = palette.id;
-    }
+    const syncSeason = () => {
+      const palette = getSeasonalPaletteById(resolveClientSeasonalTheme());
+      if (palette.id === "default") {
+        delete document.documentElement.dataset.season;
+      } else {
+        document.documentElement.dataset.season = palette.id;
+      }
 
-    const faviconHref = buildFaviconDataUri(palette.background, palette.accent);
-    let link = document.querySelector<HTMLLinkElement>('link[rel="icon"][data-seasonal="true"]');
-    if (!link) {
-      link = document.createElement("link");
-      link.rel = "icon";
-      link.type = "image/svg+xml";
-      link.dataset.seasonal = "true";
-      document.head.appendChild(link);
-    }
-    link.href = faviconHref;
+      const faviconHref = buildFaviconDataUri(palette.background, palette.accent);
+      const existingIcons = document.querySelectorAll<HTMLLinkElement>('link[rel="icon"]');
+      if (existingIcons.length > 0) {
+        const primary = existingIcons[0];
+        primary.type = "image/svg+xml";
+        primary.removeAttribute("sizes");
+        primary.dataset.seasonal = "true";
+        primary.href = faviconHref;
+        for (let i = 1; i < existingIcons.length; i += 1) {
+          existingIcons[i].remove();
+        }
+      } else {
+        const link = document.createElement("link");
+        link.rel = "icon";
+        link.type = "image/svg+xml";
+        link.dataset.seasonal = "true";
+        link.href = faviconHref;
+        document.head.appendChild(link);
+      }
+    };
+
+    syncSeason();
+    window.addEventListener("popstate", syncSeason);
+    return () => window.removeEventListener("popstate", syncSeason);
   }, []);
 
   return null;

@@ -268,11 +268,47 @@ export const TECH_ICONS: Record<string, IconDefinition> = {
       "M11.9 1.036c-.015-.986-1.26-1.41-1.874-.637L.764 12.05C-.33 13.427.65 15.455 2.409 15.455h9.579l.113 7.51c.014.985 1.259 1.408 1.873.636l9.262-11.653c1.093-1.375.113-3.403-1.645-3.403h-9.642z",
     ],
   },
+  "cloudflare": {
+    paths: [
+      "M16.509 16.905c.148-.508.093-.973-.148-1.312-.222-.317-.6-.508-1.057-.529l-8.67-.106a.17.17 0 0 1-.148-.085.19.19 0 0 1-.02-.17c.04-.126.17-.21.295-.21l8.755-.107c1.035-.042 2.156-.888 2.558-1.923l.507-1.312c.021-.063.042-.126.021-.19-.57-2.579-2.875-4.502-5.623-4.502-2.536 0-4.693 1.627-5.475 3.889a2.572 2.572 0 0 0-1.797-.486 2.583 2.583 0 0 0-2.24 2.241c-.043.317-.022.634.042.93A3.837 3.837 0 0 0 0 16.46a3.85 3.85 0 0 0 .063.698c.021.106.106.19.211.19h15.814c.127 0 .254-.084.296-.21l.125-.233ZM19.448 11.425c-.084 0-.169 0-.253.021-.064 0-.106.042-.127.106l-.338 1.184c-.148.508-.085.973.148 1.311.211.317.592.508 1.057.53l1.839.105c.063 0 .106.021.127.064a.19.19 0 0 1 .02.169c-.041.126-.168.211-.295.211l-1.924.106c-1.035.042-2.156.888-2.558 1.924l-.127.338c-.02.063.022.126.085.126h6.406c.084 0 .148-.063.169-.148.106-.402.169-.824.169-1.268-.021-2.643-2.178-4.778-4.4-4.778Z",
+    ],
+  },
+  "algolia": {
+    stroke: true,
+    paths: [
+      "M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16Z",
+      "m21 21-4.35-4.35",
+    ],
+  },
+  "sendgrid": {
+    stroke: true,
+    paths: [
+      "M4 6h16v12H4z",
+      "m4 7 8 6 8-6",
+    ],
+  },
+  "formio": {
+    stroke: true,
+    paths: [
+      "M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2",
+      "M9 5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v0a2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2Z",
+      "M9 12h6M9 16h4",
+    ],
+  },
+  "gemini": {
+    paths: [
+      "M12 2c.6 5.2 4.8 9.4 10 10-5.2.6-9.4 4.8-10 10-.6-5.2-4.8-9.4-10-10 5.2-.6 9.4-4.8 10-10Z",
+    ],
+  },
 };
 
 export const ICON_MATCHER_RULES: IconMatcherRule[] = [
-  // 1. High-priority exact or multi-word matches
-  { key: "aws_vercel", match: (n) => n.includes("aws & vercel") || n.includes("cloud") },
+  // 1. High-priority exact or multi-word brand matches
+  { key: "cloudflare", match: (n) => n.includes("cloudflare") },
+  { key: "algolia", match: (n) => n.includes("algolia") },
+  { key: "sendgrid", match: (n) => n.includes("sendgrid") },
+  { key: "formio", match: (n) => n.includes("formio") },
+  { key: "gemini", match: (n) => n.includes("gemini") || n.includes("genai") },
   { key: "commercelayer", match: (n) => n.includes("commerce layer") || n.includes("commercelayer") },
   { key: "ibexa", match: (n) => n.includes("ibexa") },
   { key: "contentful", match: (n) => n.includes("contentful") },
@@ -295,6 +331,7 @@ export const ICON_MATCHER_RULES: IconMatcherRule[] = [
   { key: "vue", match: (n) => /\bvue\b/.test(n) || n.includes("vue.js") },
   { key: "graphql", match: (n) => n.includes("graphql") },
   { key: "docker", match: (n) => n.includes("docker") },
+  { key: "aws_vercel", match: (n) => n.includes("aws & vercel") },
   { key: "aws", match: (n) => /\baws\b/.test(n) || n.includes("amazon") },
   { key: "vercel", match: (n) => n.includes("vercel") },
   { key: "postgresql", match: (n) => n.includes("postgres") || n.includes("neon") },
@@ -343,6 +380,7 @@ export const ICON_MATCHER_RULES: IconMatcherRule[] = [
   { key: "agile", match: (n) => n.includes("agile") || n.includes("scrum") },
   { key: "debt", match: (n) => n.includes("deuda") || n.includes("debt") },
 
-  // 7. Security
+  // 7. Security & generic cloud fallback
   { key: "security", match: (n) => n.includes("security") || n.includes("seguridad") || n.includes("header") },
+  { key: "aws_vercel", match: (n) => n.includes("cloud") },
 ];

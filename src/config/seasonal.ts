@@ -22,10 +22,10 @@ export interface SeasonalPalette {
 const SEASONAL_PALETTES: Record<SeasonalThemeId, SeasonalPalette> = {
   default: {
     id: "default",
-    background: "#090a0f",
-    surface: "#11131a",
-    accent: "#10b981",
-    accentSoft: "#34d399",
+    background: "#0b0d12",
+    surface: "#11141c",
+    accent: "#34d399",
+    accentSoft: "#a7f3d0",
     accentTint: "rgba(16, 185, 129, 0.16)",
     confettiColors: ["#10b981", "#34d399", "#6ee7b7", "#a7f3d0"],
   },
@@ -83,17 +83,40 @@ const SEASONAL_PALETTES: Record<SeasonalThemeId, SeasonalPalette> = {
   },
 };
 
+const SEASONAL_TIME_ZONE = "America/Bogota";
+
+function getMonthDayInTimeZone(date: Date, timeZone: string): { month: number; day: number } {
+  try {
+    const parts = new Intl.DateTimeFormat("en-US", {
+      timeZone,
+      month: "numeric",
+      day: "numeric",
+    }).formatToParts(date);
+    const month = Number(parts.find((p) => p.type === "month")?.value);
+    const day = Number(parts.find((p) => p.type === "day")?.value);
+    if (Number.isInteger(month) && Number.isInteger(day)) {
+      return { month, day };
+    }
+  } catch {
+    // Fall back to local date parts if Intl timezone lookup is unavailable
+  }
+  return { month: date.getMonth() + 1, day: date.getDate() };
+}
+
 /**
- * Resolves the active seasonal theme automatically from the current calendar date:
+ * Resolves the active seasonal theme automatically from the current calendar date
+ * in America/Bogota (UTC-5):
  * - Feb 10 - Feb 16: "valentine"
  * - Oct 20 - Nov 2:  "halloween"
  * - Dec 1  - Dec 26: "christmas"
  * - Dec 27 - Jan 6:  "new-year"
  * - Remainder:       "default"
  */
-export function getSeasonalTheme(date: Date = new Date()): SeasonalThemeId {
-  const month = date.getMonth() + 1;
-  const day = date.getDate();
+export function getSeasonalTheme(
+  date: Date = new Date(),
+  timeZone: string = SEASONAL_TIME_ZONE
+): SeasonalThemeId {
+  const { month, day } = getMonthDayInTimeZone(date, timeZone);
 
   if (month === 2 && day >= 10 && day <= 16) {
     return "valentine";

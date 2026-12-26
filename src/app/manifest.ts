@@ -8,8 +8,8 @@ export default function manifest(): MetadataRoute.Manifest {
       "Portafolio profesional de Juan Camilo López Espitia: Desarrollador Full Stack y Líder Técnico (+10 años) en Next.js, comercio headless, IA y cloud.",
     start_url: "/",
     display: "standalone",
-    background_color: "#090a0f",
-    theme_color: "#090a0f",
+    background_color: "#0b0d12",
+    theme_color: "#0b0d12",
     lang: "es",
     icons: [
       {

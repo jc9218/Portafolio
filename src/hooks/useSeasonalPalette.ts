@@ -8,7 +8,11 @@ import {
   SeasonalThemeId,
 } from "@/config/seasonal";
 
-const emptySubscribe = () => () => {};
+function subscribeSeason(callback: () => void): () => void {
+  if (typeof window === "undefined") return () => {};
+  window.addEventListener("popstate", callback);
+  return () => window.removeEventListener("popstate", callback);
+}
 
 /**
  * SSR-safe hook resolving the active seasonal palette on the client
@@ -16,7 +20,7 @@ const emptySubscribe = () => () => {};
  */
 export function useSeasonalPalette(): SeasonalPalette {
   const seasonId = useSyncExternalStore<SeasonalThemeId>(
-    emptySubscribe,
+    subscribeSeason,
     () => resolveClientSeasonalTheme(),
     () => "default"
   );
