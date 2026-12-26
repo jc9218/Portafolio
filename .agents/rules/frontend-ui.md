@@ -23,7 +23,7 @@ description: "Next.js 16 App Router, React 19, Tailwind CSS v4, SOLID UI, i18n, 
 - Preserve keyboard accessibility (`SkipLink`, semantic heading hierarchy with `headingId`, `:focus-visible` outlines, `aria-hidden` on decorative SVGs).
 
 ## Modular SOLID Component Structure
-- Reuse shared primitives in `src/components/ui/` (`SectionHeader`, `TechBadge`, `LanguageSwitcher`).
-- Use `lucide-react` for UI icons, `src/components/Icons.tsx` for social vectors, and `TechIcon` (register new brand SVGs/matchers in `src/components/icons/tech-icons.data.ts`).
+- Reuse shared primitives in `src/components/ui/` (`SectionHeader`, `TechBadge`, `LanguageSwitcher`, `ThemeSwitcher`, `M3Button`).
+- Use `lucide-react` for UI icons, `src/components/Icons.tsx` for social vectors, and `TechIcon` (register new brand SVGs/matchers in `src/components/icons/tech-icons.data.ts`, keeping generic fallback matchers at the bottom).
 - Keep fine-grained prop interfaces in `src/components/projects/types.ts` and `src/components/experience/types.ts` (ISP).
-- Extend project preview widgets via `PROJECT_PREVIEW_REGISTRY` in `src/components/projects/previews/registry.tsx` implementing `ProjectPreviewProps` (OCP/DIP) without modifying `ProjectCard` or `FeaturedProjects`.
+- Use semantic M3 error tokens (`--md-error`, `--md-error-container`, `--md-on-error-container`) and never hardcode dark-only zinc/white text on themed surfaces (`error.tsx`, `not-found.tsx`, `SkipLink.tsx`).

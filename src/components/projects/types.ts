@@ -5,10 +5,6 @@ import { Language, PersonalProject } from "@/data/portfolio";
  * Fine-grained prop interfaces ensuring components only depend on the data they strictly consume.
  */
 
-export interface ProjectPreviewProps {
-  language: Language;
-}
-
 export interface ProjectActionsProps {
   githubUrl?: string;
   liveUrl?: string;

@@ -33,10 +33,10 @@
 | **Framework** | [Next.js 16 (App Router)](https://nextjs.org/) | Server Components, routing, metadata API, and Turbopack bundler |
 | **UI Library** | [React 19](https://react.dev/) | Declarative component architecture & client interactivity hooks |
 | **Language** | [TypeScript 6 (Strict Mode)](https://www.typescriptlang.org/) | End-to-end static typing for content models and UI props |
-| **Styling** | [Tailwind CSS v4](https://tailwindcss.com/) | CSS-first utility engine with editorial dark slate design tokens |
+| **Styling** | [Tailwind CSS v4](https://tailwindcss.com/) | CSS-first utility engine with Material Design 3 dark, light, and seasonal design tokens |
 | **Iconography** | [Lucide React](https://lucide.dev/) + Custom Vector SVGs | Zero-overhead monochrome brand icons (`TechIcon.tsx`) and UI glyphs |
 | **Package Manager** | [Yarn 4 (Berry)](https://yarnpkg.com/) | Deterministic dependency resolution via Corepack |
-| **CI/CD & Hosting** | GitHub Actions + [Vercel Edge Network](https://vercel.com/) | Automated linting, typechecking, dependency updates, and global CDN |
+| **CI/CD & Hosting** | GitHub Actions + [Vercel Edge Network](https://vercel.com/) | Automated linting, typechecking, regression tests, dependency updates, and global CDN |
 
 ---
 
@@ -52,21 +52,21 @@ Portafolio/
 │   │   ├── gemini-frontend-design/  # UI/UX craft, typography, layout & visual critique rules
 │   │   └── solid-principles/        # SOLID architectural principles & refactoring guidelines
 │   └── workflows/
-│       ├── ci.yml                   # Quality Gate: ESLint, TypeScript check & production build
+│       ├── ci.yml                   # Quality Gate: Audit, typegen, ESLint, TypeScript, tests & build
 │       └── dependency-updates.yml   # Automated weekly dependency maintenance PR workflow
 ├── public/
 │   └── googlecf4418c4927fee54.html  # Google Search Console ownership verification file
 ├── src/
 │   ├── app/
-│   │   ├── apple-icon.tsx           # Dynamic 180x180 PNG Apple Touch Icon
-│   │   ├── error.tsx                # Bilingual App Router error boundary
-│   │   ├── global-error.tsx         # Root fallback error boundary
-│   │   ├── globals.css              # Tailwind CSS v4 imports and dark editorial theme tokens
-│   │   ├── icon.tsx                 # Dynamic seasonal 64x64 PNG app icon route
-│   │   ├── layout.tsx               # Root layout, Geist typography, OpenGraph & LanguageProvider
+│   │   ├── apple-icon.tsx           # Dynamic 180x180 PNG Apple Touch Icon (ISR)
+│   │   ├── error.tsx                # Bilingual themed App Router error boundary
+│   │   ├── global-error.tsx         # Bilingual root fallback error boundary
+│   │   ├── globals.css              # Tailwind CSS v4 imports and M3 dark/light/seasonal tokens
+│   │   ├── icon.tsx                 # Dynamic seasonal 64x64 PNG app icon route (ISR)
+│   │   ├── layout.tsx               # Root layout, Geist typography, pre-paint theme/season init & SEO
 │   │   ├── manifest.ts              # Dynamic Web App Manifest route
-│   │   ├── not-found.tsx            # Branded bilingual 404 Not Found page
-│   │   ├── opengraph-image.tsx      # Dynamic 1200x630 PNG OpenGraph social card
+│   │   ├── not-found.tsx            # Branded bilingual themed 404 Not Found page
+│   │   ├── opengraph-image.tsx      # Dynamic 1200x630 PNG OpenGraph social card (ISR)
 │   │   ├── page.tsx                 # Main portfolio page orchestrating all sections
 │   │   ├── robots.ts                # Dynamic robots.txt generation
 │   │   ├── sitemap.ts               # Dynamic XML sitemap generation
@@ -82,40 +82,37 @@ Portafolio/
 │   │   ├── JsonLd.tsx               # Schema.org JSON-LD structured data graph
 │   │   ├── Logo.tsx                 # Custom SVG brand monogram (bicycle chainring + code brackets)
 │   │   ├── Metrics.tsx              # Quantitative career impact indicators (+10 yrs, 99.9% uptime)
-│   │   ├── Navbar.tsx               # Fixed glassmorphism navigation & segmented ES/EN switcher
+│   │   ├── Navbar.tsx               # Fixed glassmorphism navigation, rAF progress bar & switchers
 │   │   ├── PortfolioTechStack.tsx   # Architectural overview of the technologies powering this site
 │   │   ├── SeasonalBackdrop.tsx     # Festive holiday ambient atmosphere overlay
-│   │   ├── SeasonalTheme.tsx        # Calendar-driven seasonal tokens & dynamic favicon
-│   │   ├── SkillsSection.tsx        # Categorized technical competencies matrix
+│   │   ├── SeasonalTheme.tsx        # Calendar-driven seasonal tokens & dynamic favicon sync
+│   │   ├── SkillsSection.tsx        # Categorized technical competencies matrix with print-safe filter
 │   │   ├── SkipLink.tsx             # Bilingual keyboard skip-to-content accessibility link
-│   │   ├── TechIcon.tsx             # Server-compatible SVG icon renderer
+│   │   ├── TechIcon.tsx             # Brand SVG icon renderer
 │   │   ├── experience/              # Modular SOLID experience timeline components
 │   │   │   ├── ExperienceCard.tsx   # Milestone card presentation (SRP / ISP)
 │   │   │   ├── ProjectExperienceItem.tsx # Enterprise client deliverable highlight
 │   │   │   └── types.ts             # Segregated interfaces for experience components
 │   │   ├── icons/                   # Declarative technology SVG definitions & matcher rules
-│   │   │   └── tech-icons.data.ts   # SVG path definitions and regex-based icon matchers
+│   │   │   └── tech-icons.data.ts   # SVG path definitions and prioritized icon matchers
 │   │   ├── projects/                # Modular SOLID project showcase components
 │   │   │   ├── ProjectActions.tsx   # Action CTAs (repo on left, app on right)
 │   │   │   ├── ProjectCard.tsx      # Single responsibility project card layout
 │   │   │   ├── ProjectFeatures.tsx  # Key capabilities checklist (ISP)
 │   │   │   ├── ProjectTechStack.tsx # Technology badge list (ISP)
-│   │   │   ├── types.ts             # Segregated interfaces for project components
-│   │   │   └── previews/            # Open/Closed preview registry & widgets
-│   │   │       ├── KomTrainerPreview.tsx # Banister model telemetry widget (LSP)
-│   │   │       ├── MultimodalRagPreview.tsx # Multimodal RAG pipeline widget (LSP)
-│   │   │       ├── PolyvaPreview.tsx    # AI conversational tutor & FSRS widget (LSP)
-│   │   │       ├── ProjectPreviewWidget.tsx # Shared telemetry/architecture preview shell
-│   │   │       └── registry.tsx         # Open/Closed registry host component (OCP / DIP)
+│   │   │   └── types.ts             # Segregated interfaces for project components
 │   │   └── ui/                      # Shared UI primitives
 │   │       ├── LanguageSwitcher.tsx # Reusable segmented ES/EN language switcher
+│   │       ├── M3Button.tsx         # Material Design 3 button/link primitive
 │   │       ├── SectionHeader.tsx    # Shared section kicker, heading & description
-│   │       └── TechBadge.tsx        # Reusable technology pill with brand icon
+│   │       ├── TechBadge.tsx        # Reusable technology pill with brand icon
+│   │       └── ThemeSwitcher.tsx    # System/light/dark theme preference toggle
 │   ├── config/
-│   │   ├── seasonal.ts              # Calendar-driven seasonal theme resolver
-│   │   └── site.ts                  # Single source of truth for canonical domain & stable dates
+│   │   ├── seasonal.ts              # Calendar-driven seasonal theme resolver (America/Bogota)
+│   │   └── site.ts                  # Single source of truth for canonical domain & env config
 │   ├── context/
-│   │   └── LanguageContext.tsx      # Reactive bilingual state provider with localStorage sync
+│   │   ├── LanguageContext.tsx      # Reactive bilingual state provider (useSyncExternalStore)
+│   │   └── ThemeContext.tsx         # Reactive theme provider (useSyncExternalStore + aria-live)
 │   ├── data/
 │   │   ├── experience.ts            # Career trajectory & enterprise deliverables
 │   │   ├── personal.ts              # Personal info, metrics, education & languages
@@ -125,10 +122,12 @@ Portafolio/
 │   │   ├── skills.ts                # Categorized technical skills
 │   │   └── types.ts                 # Strict domain interfaces and literal union types
 │   └── hooks/
-│       ├── useClipboard.ts
-│       └── useSeasonalPalette.ts          # Decoupled clipboard hook, fallback & lazy confetti (DIP / SRP)
+│       ├── useClipboard.ts          # Decoupled clipboard hook, focus restore & lazy confetti
+│       └── useSeasonalPalette.ts    # SSR-safe seasonal palette hook with popstate sync
+├── tests/
+│   └── portfolio.test.mjs           # Automated regression tests (security, a11y, seasonal, i18n)
 ├── .antigravityignore               # Context exclusions for AI agents (node_modules, .next, lockfiles, binaries)
-├── .env.example                     # Environment variable template (NEXT_PUBLIC_SITE_URL)
+├── .env.example                     # Environment variable template (NEXT_PUBLIC_*)
 ├── .yarnrc.yml                      # Yarn 4 configuration (nodeLinker: node-modules)
 ├── AGENTS.md                        # Engineering standards, git hygiene & AI agent rules
 ├── LICENSE                          # MIT License

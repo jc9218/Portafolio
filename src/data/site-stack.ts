@@ -44,8 +44,8 @@ export const SITE_TECH_STACK: SiteTechItem[] = [
       en: "Styling Engine",
     },
     description: {
-      es: "Motor CSS moderno v4 con @import 'tailwindcss' y variables de diseño para tema oscuro.",
-      en: "Modern v4 engine utilizing @import 'tailwindcss' and design tokens for deep dark mode.",
+      es: "Motor CSS moderno v4 con @import 'tailwindcss' y variables semánticas para temas oscuro, claro y estacionales.",
+      en: "Modern v4 engine utilizing @import 'tailwindcss' and semantic design tokens for dark, light, and seasonal themes.",
     },
     badge: "Tailwind v4",
   },

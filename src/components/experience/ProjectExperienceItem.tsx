@@ -1,5 +1,5 @@
 import React from "react";
-import { TechIcon } from "@/components/TechIcon";
+import { TechBadge } from "@/components/ui/TechBadge";
 import { ProjectExperienceItemProps } from "./types";
 
 /**
@@ -42,13 +42,7 @@ export function ProjectExperienceItem({ project, language }: ProjectExperienceIt
       {/* M3 compact assist chips */}
       <div className="flex flex-wrap items-center gap-2 pt-1">
         {project.technologies.map((tech) => (
-          <span
-            key={tech}
-            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[var(--md-shape-sm)] bg-[var(--md-surface-container-lowest)] border border-[var(--md-outline-variant)] text-xs text-[var(--md-on-surface-variant)]"
-          >
-            <TechIcon name={tech} className="w-3.5 h-3.5 text-[var(--md-on-surface-variant)] shrink-0" />
-            <span>{tech}</span>
-          </span>
+          <TechBadge key={tech} name={tech} />
         ))}
       </div>
     </div>
