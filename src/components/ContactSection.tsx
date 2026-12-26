@@ -72,7 +72,7 @@ export default function ContactSection() {
                     <span>{language === "es" ? "Copiado" : "Copied"}</span>
                   </>
                 ) : copyError ? (
-                  <span className="text-amber-300">
+                  <span className="text-[var(--md-error)]">
                     {language === "es" ? "No se pudo copiar" : "Copy failed"}
                   </span>
                 ) : (

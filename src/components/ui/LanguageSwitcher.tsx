@@ -12,7 +12,7 @@ export function LanguageSwitcher({ compactMobile = false }: LanguageSwitcherProp
   const { language, setLanguage } = useLanguage();
 
   const buttonBase = compactMobile
-    ? "inline-flex items-center justify-center gap-1 min-h-[38px] min-w-[42px] md:min-h-[32px] md:min-w-0 px-2.5 py-1 rounded-full text-xs font-semibold transition-[background-color,color] duration-200 ease-[var(--md-ease-emphasized)] cursor-pointer"
+    ? "inline-flex items-center justify-center gap-1 min-h-[44px] min-w-[44px] md:min-h-[32px] md:min-w-0 px-2.5 py-1 rounded-full text-xs font-semibold transition-[background-color,color] duration-200 ease-[var(--md-ease-emphasized)] cursor-pointer"
     : "inline-flex items-center justify-center gap-1 min-h-[32px] px-3 py-1 rounded-full text-xs font-semibold transition-[background-color,color] duration-200 ease-[var(--md-ease-emphasized)] cursor-pointer";
 
   return (

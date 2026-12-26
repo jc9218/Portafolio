@@ -57,9 +57,9 @@ export default function Hero() {
       />
 
       <div className="relative hig-container">
-        <div className="max-w-5xl">
+        <div className="relative max-w-5xl">
           {seasonPalette?.greeting && SeasonIcon && (
-            <p className="no-print inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[var(--md-primary-container)] text-[var(--md-on-primary-container)] text-xs font-semibold mb-5">
+            <p className="no-print absolute -top-11 left-0 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[var(--md-primary-container)] text-[var(--md-on-primary-container)] text-xs font-semibold">
               <SeasonIcon className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
               <span>{seasonPalette.greeting[language]}</span>
             </p>
@@ -98,7 +98,7 @@ export default function Hero() {
                   <span>{language === "es" ? "Correo copiado" : "Email copied"}</span>
                 </>
               ) : copyError ? (
-                <span className="text-amber-300">
+                <span className="text-[var(--md-error)]">
                   {language === "es" ? "No se pudo copiar" : "Copy failed"}
                 </span>
               ) : (

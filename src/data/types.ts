@@ -53,6 +53,7 @@ export interface JobExperience {
   role: LocalizedString;
   period: LocalizedString;
   location: LocalizedString | string;
+  isCurrent?: boolean;
   summary: LocalizedString;
   projects: ProjectExperience[];
   technologies: string[];

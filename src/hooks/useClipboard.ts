@@ -15,6 +15,7 @@ export interface UseClipboardReturn {
 
 function legacyCopyText(text: string): boolean {
   if (typeof document === "undefined") return false;
+  const previousActive = document.activeElement as HTMLElement | null;
   const textarea = document.createElement("textarea");
   textarea.value = text;
   textarea.setAttribute("readonly", "");
@@ -29,6 +30,7 @@ function legacyCopyText(text: string): boolean {
     return false;
   } finally {
     document.body.removeChild(textarea);
+    previousActive?.focus({ preventScroll: true });
   }
 }
 
@@ -41,9 +43,12 @@ export function useClipboard(options: UseClipboardOptions = {}): UseClipboardRet
   const [copied, setCopied] = useState<boolean>(false);
   const [error, setError] = useState<boolean>(false);
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const isMountedRef = useRef<boolean>(true);
 
   useEffect(() => {
+    isMountedRef.current = true;
     return () => {
+      isMountedRef.current = false;
       if (timeoutRef.current) {
         clearTimeout(timeoutRef.current);
       }
@@ -51,10 +56,12 @@ export function useClipboard(options: UseClipboardOptions = {}): UseClipboardRet
   }, []);
 
   const scheduleReset = useCallback(() => {
+    if (!isMountedRef.current) return;
     if (timeoutRef.current) {
       clearTimeout(timeoutRef.current);
     }
     timeoutRef.current = setTimeout(() => {
+      if (!isMountedRef.current) return;
       setCopied(false);
       setError(false);
       timeoutRef.current = null;
@@ -78,6 +85,10 @@ export function useClipboard(options: UseClipboardOptions = {}): UseClipboardRet
         }
       } catch {
         success = legacyCopyText(text);
+      }
+
+      if (!isMountedRef.current) {
+        return success;
       }
 
       if (!success) {

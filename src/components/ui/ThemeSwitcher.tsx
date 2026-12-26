@@ -36,23 +36,18 @@ export function ThemeSwitcher({ compactMobile = false }: ThemeSwitcherProps) {
       : `Theme: ${currentLabel}. ${nextAction}`;
 
   return (
-    <>
-      <button
-        type="button"
-        onClick={cycleTheme}
-        aria-label={ariaLabel}
-        title={`${currentLabel} · ${nextAction}`}
-        className={`inline-flex items-center justify-center rounded-full bg-[var(--md-surface-container-lowest)] border border-[var(--md-outline)] text-[var(--md-on-surface-variant)] hover:text-[var(--md-primary)] hover:border-[var(--md-primary)] transition-[background-color,color,border-color,transform] duration-200 ease-[var(--md-ease-emphasized)] active:scale-95 cursor-pointer ${
-          compactMobile
-            ? "min-h-[42px] min-w-[42px]"
-            : "min-h-[38px] min-w-[38px]"
-        }`}
-      >
-        <Icon className="w-4 h-4 shrink-0" aria-hidden="true" />
-      </button>
-      <span role="status" aria-live="polite" className="sr-only">
-        {language === "es" ? `Tema activo: ${currentLabel}` : `Active theme: ${currentLabel}`}
-      </span>
-    </>
+    <button
+      type="button"
+      onClick={cycleTheme}
+      aria-label={ariaLabel}
+      title={`${currentLabel} · ${nextAction}`}
+      className={`inline-flex items-center justify-center rounded-full bg-[var(--md-surface-container-lowest)] border border-[var(--md-outline)] text-[var(--md-on-surface-variant)] hover:text-[var(--md-primary)] hover:border-[var(--md-primary)] transition-[background-color,color,border-color,transform] duration-200 ease-[var(--md-ease-emphasized)] active:scale-95 cursor-pointer ${
+        compactMobile
+          ? "min-h-[44px] min-w-[44px]"
+          : "min-h-[38px] min-w-[38px]"
+      }`}
+    >
+      <Icon className="w-4 h-4 shrink-0" aria-hidden="true" />
+    </button>
   );
 }

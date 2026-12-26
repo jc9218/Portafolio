@@ -13,6 +13,7 @@ export interface M3ButtonProps {
   ariaLabel?: string;
   ariaCurrent?: React.AriaAttributes["aria-current"];
   ariaExpanded?: boolean;
+  ariaControls?: string;
   title?: string;
   children: React.ReactNode;
 }
@@ -39,6 +40,7 @@ export function M3Button({
   ariaLabel,
   ariaCurrent,
   ariaExpanded,
+  ariaControls,
   title,
   children,
 }: M3ButtonProps): React.ReactElement {
@@ -54,6 +56,8 @@ export function M3Button({
         rel={rel}
         aria-label={ariaLabel}
         aria-current={ariaCurrent}
+        aria-expanded={ariaExpanded}
+        aria-controls={ariaControls}
         title={title}
         onClick={onClick}
         className={composedClassName}
@@ -68,7 +72,9 @@ export function M3Button({
       type={type}
       onClick={onClick}
       aria-label={ariaLabel}
+      aria-current={ariaCurrent}
       aria-expanded={ariaExpanded}
+      aria-controls={ariaControls}
       title={title}
       className={composedClassName}
     >

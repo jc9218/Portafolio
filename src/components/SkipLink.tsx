@@ -9,7 +9,7 @@ export default function SkipLink() {
   return (
     <a
       href="#main-content"
-      className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-zinc-100 focus:text-zinc-950 focus:font-medium focus:text-sm"
+      className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-full focus:bg-[var(--md-primary)] focus:text-[var(--md-on-primary)] focus:font-semibold focus:text-sm focus:shadow-lg"
     >
       {language === "es" ? "Ir al contenido principal" : "Skip to main content"}
     </a>

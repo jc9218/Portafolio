@@ -24,12 +24,13 @@ export function ExperienceCard({
       : experience.location[language];
 
   const projectCount = experience.projects.length;
+  const projectsPanelId = `experience-projects-${experience.id}`;
 
   return (
     <article className="m3-card-tonal p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
       {/* Left Column: Organization, Role, Period & Location */}
       <div className="lg:col-span-4 lg:sticky lg:top-24 space-y-1.5">
-        {defaultExpanded && (
+        {experience.isCurrent && (
           <span className="inline-flex px-2.5 py-1 rounded-full text-xs font-semibold bg-[var(--md-primary-container)] text-[var(--md-on-primary-container)] mb-1">
             {language === "es" ? "Actual" : "Current"}
           </span>
@@ -58,6 +59,7 @@ export function ExperienceCard({
                 variant="tonal"
                 onClick={() => setProjectsExpanded((prev) => !prev)}
                 ariaExpanded={projectsExpanded}
+                ariaControls={projectsPanelId}
                 className="no-print px-4 text-[length:var(--text-sm)]"
               >
                 <span>
@@ -74,6 +76,7 @@ export function ExperienceCard({
             )}
 
             <div
+              id={projectsPanelId}
               className={`space-y-4 ${!defaultExpanded ? "mt-5" : ""} ${
                 projectsExpanded ? "block" : "hidden print:block"
               }`}
