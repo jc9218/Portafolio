@@ -18,7 +18,7 @@ description: "Apply when creating git commits, updating dependencies, changing r
 
 ## Package Manager & Repo Hygiene
 - Use Yarn 4 Berry (`yarn@4.19.0` via Corepack) with `.yarnrc.yml` (`nodeLinker: node-modules`, `enableScripts: false`, `npmMinimalAgeGate: 4320`).
-- Respect TypeScript 6 pinning (`typescript@^6.0.3` in `package.json`, `< 7.0.0` in `.github/dependabot.yml`) when updating dependencies (`yarn update:deps` / `.github/workflows/dependency-updates.yml`).
+- Respect TypeScript 6 pinning (`typescript@^6.0.3` in `package.json`, `< 7.0.0` in `.github/dependabot.yml`) when updating dependencies (`yarn update:deps`).
 - Never commit `.env*` (except `.env.example`), scratch files, or editor backups; keep the directory tree in `README.md` synchronized when adding, renaming, or removing files/sections.
 
 ## Release & Versioning

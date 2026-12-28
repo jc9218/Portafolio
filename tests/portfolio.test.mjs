@@ -24,7 +24,7 @@ function listFiles(dir) {
 }
 
 test("H-01: GitHub Actions workflows pin SHAs, disable persist-credentials, and limit permissions", () => {
-  for (const wf of [".github/workflows/ci.yml", ".github/workflows/dependency-updates.yml"]) {
+  for (const wf of [".github/workflows/ci.yml"]) {
     const content = readFile(wf);
     const usesMatches = [...content.matchAll(/^\s*uses:\s*(\S+)/gm)].map((m) => m[1]);
     assert.ok(usesMatches.length > 0, `${wf} should declare uses: steps`);
@@ -39,10 +39,6 @@ test("H-01: GitHub Actions workflows pin SHAs, disable persist-credentials, and 
     assert.match(content, /timeout-minutes:\s*\d+/, `${wf} must define timeout-minutes`);
     assert.match(content, /concurrency:/, `${wf} must define concurrency`);
   }
-
-  const depsWf = readFile(".github/workflows/dependency-updates.yml");
-  assert.match(depsWf, /^permissions:\s*\{\}/m, "dependency-updates.yml must default to empty permissions");
-  assert.doesNotMatch(depsWf, /corepack use yarn@latest/, "must not pull floating yarn@latest");
 });
 
 test("H-02: No hardcoded dark-only zinc/white/amber text on themed error/not-found/skip surfaces", () => {

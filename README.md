@@ -52,8 +52,7 @@ Portafolio/
 │   │   ├── gemini-frontend-design/  # UI/UX craft, typography, layout & visual critique rules
 │   │   └── solid-principles/        # SOLID architectural principles & refactoring guidelines
 │   └── workflows/
-│       ├── ci.yml                   # Quality Gate: Audit, typegen, ESLint, TypeScript, tests & build
-│       └── dependency-updates.yml   # Automated weekly dependency maintenance PR workflow
+│       └── ci.yml                   # Quality Gate: Audit, typegen, ESLint, TypeScript, tests & build
 ├── public/
 │   └── googlecf4418c4927fee54.html  # Google Search Console ownership verification file
 ├── src/
