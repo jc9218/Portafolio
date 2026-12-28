@@ -33,6 +33,9 @@ jobs:
       - name: Enable Corepack & pinned Yarn Berry
         run: corepack enable
 
+      - name: Install dependencies (immutable lockfile)
+        run: yarn install --immutable
+
       - name: Update compatible dependencies
         run: yarn update:deps
 
